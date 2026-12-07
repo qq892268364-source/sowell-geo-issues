@@ -1230,7 +1230,26 @@
 
       articleIssues: [],
 
-      systemIssues: []
+      systemIssues: [
+        {
+          id: "SYS-01",
+          date: "2026-12-07",
+          reporter: "",
+          status: "unresolved",
+          title: "知识库上传资料切换企业时，出现其他企业的信息",
+          description: "在「知识与内容 → 知识库」上传资料并切换企业时，列表短暂串出其他企业的资料（并提示「品牌不属于所选企业」）；来回切换企业后该异常信息不再出现。",
+          articleUrl: "",
+          images: [
+            {
+              src: "images/sys-20261207-01.jpg",
+              caption: "问题截图 · 切换企业串出其他企业资料"
+            }
+          ],
+          techNote: "待技术排查修复。",
+          confirmDate: "",
+          confirmImages: []
+        }
+      ]
     };
     // =====================================================================
 
@@ -1522,7 +1541,7 @@
     window.addEventListener("resize", updateAllThumbs);
 
     updateMetrics();
-    switchSection("article");
+    switchSection(DATA.articleIssues.length > 0 ? "article" : (DATA.systemIssues.length > 0 ? "system" : "article"));
   </script>
 </body>
 </html>
