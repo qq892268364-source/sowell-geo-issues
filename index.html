@@ -1332,9 +1332,14 @@
           date: "2026-12-07",
           reporter: "",
           title: "文章内出现错码的制表符",
-          description: "生成的文章正文中出现异常错码的制表符，影响阅读与排版。",
+          description: "生成的文章正文中出现未正确渲染的 Markdown 表格制表符源码（如 |---|---|），直接暴露在正文中影响阅读与排版。",
           articleUrl: "",
-          images: [],
+          images: [
+            {
+              src: "images/art-04-01.jpg",
+              caption: "系统显示截图 · 正文暴露制表符源码"
+            }
+          ],
           solution: "待补充"
         },
         {
