@@ -1164,38 +1164,38 @@
       <div class="hero-meta" id="updateMeta">更新于 2026-12-07</div>
     </header>
 
-    <!-- 3. Bento 概览便当盒 -->
+    <!-- 3. Bento 概览便当盒（随当前板块联动展示全部 / 未解决 / 已解决 / 进度） -->
     <section class="bento-grid">
-      <div class="bento-card" onclick="switchSection('article')">
+      <div class="bento-card" onclick="setStatusFilter('all')">
         <div class="bento-label">
-          <span>写文章问题</span>
+          <span id="b-total-label">写文章问题总数</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--apple-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         </div>
-        <div class="bento-number blue" id="b-article">0</div>
-        <div class="bento-hint">已归档解决方案</div>
+        <div class="bento-number blue" id="b-total">0</div>
+        <div class="bento-hint">点击查看当前全部问题</div>
       </div>
 
-      <div class="bento-card" onclick="switchSection('system', 'unresolved')">
+      <div class="bento-card" onclick="setStatusFilter('unresolved')">
         <div class="bento-label">
-          <span>系统 · 未解决</span>
+          <span id="b-un-label">未解决</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--apple-red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         </div>
         <div class="bento-number red" id="b-unresolved">0</div>
-        <div class="bento-hint">待技术修复 / 待复测</div>
+        <div class="bento-hint">待调整修复 / 待确认</div>
       </div>
 
-      <div class="bento-card" onclick="switchSection('system', 'resolved')">
+      <div class="bento-card" onclick="setStatusFilter('resolved')">
         <div class="bento-label">
-          <span>系统 · 已解决</span>
+          <span id="b-re-label">已解决</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--apple-green-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
         </div>
         <div class="bento-number green" id="b-resolved">0</div>
-        <div class="bento-hint">已复测确认无误</div>
+        <div class="bento-hint">已调整完成并确认</div>
       </div>
 
-      <div class="bento-card" onclick="switchSection('system', 'all')">
+      <div class="bento-card" onclick="setStatusFilter('all')">
         <div class="bento-label">
-          <span>系统修复进度</span>
+          <span id="b-prog-label">当前解决进度</span>
           <span id="b-ratio-text" style="font-variant-numeric: tabular-nums;">0 / 0</span>
         </div>
         <div class="progress-header">
@@ -1204,14 +1204,14 @@
         <div class="progress-bar-track">
           <div class="progress-bar-fill" id="b-bar" style="width: 0%;"></div>
         </div>
-        <div class="bento-hint">点击查看全部系统问题</div>
+        <div class="bento-hint" id="b-prog-hint">已完成占比</div>
       </div>
     </section>
 
     <!-- 4. 控制栏 -->
     <section class="control-bar">
       <div class="control-left">
-        <div class="sub-segmented" id="subSegmented" style="display: none;">
+        <div class="sub-segmented" id="subSegmented">
           <div class="sub-seg-thumb" id="subThumb"></div>
           <button class="sub-seg-btn active" id="sf-all" onclick="setStatusFilter('all')">全部</button>
           <button class="sub-seg-btn" id="sf-unresolved" onclick="setStatusFilter('unresolved')">未解决</button>
@@ -1301,16 +1301,20 @@
           id: "ART-01",
           date: "2026-12-07",
           reporter: "",
+          status: "unresolved",
           title: "文章生成时设置 2 张图，实际只生成 1 张图",
           description: "在文章生成配置中设置了生成 2 张配图，但最终生成的文章里只出现 1 张图片，配图数量与设置不符。",
           articleUrl: "",
           images: [],
-          solution: "待补充"
+          solution: "待调整",
+          confirmDate: "",
+          confirmImages: []
         },
         {
           id: "ART-02",
           date: "2026-12-07",
           reporter: "",
+          status: "unresolved",
           title: "生成前选择企业图，实际生成的却是 AI 图",
           description: "文章生成前已明确选择使用企业素材图（右侧 ARTICLE MEDIA 亦标注为「企业图片」），但实际生成插入正文的是 AI 图（如《黄金游轮老人三峡游：5问避坑速查清单》，项目 #19），未按企业真实素材生效。",
           articleUrl: "",
@@ -1320,22 +1324,28 @@
               caption: "问题截图 · 标注企业图片但实际为 AI 图"
             }
           ],
-          solution: "待补充"
+          solution: "待调整",
+          confirmDate: "",
+          confirmImages: []
         },
         {
           id: "ART-03",
           date: "2026-12-07",
           reporter: "",
+          status: "unresolved",
           title: "FAQ 和事实卡已有的价格与退改规则，所有文章均未正确提及",
           description: "知识库的 FAQ 和事实卡中已经明确录入了价格和退改规则，但生成的所有文章均未能正确引用和提及这些关键信息。",
           articleUrl: "",
           images: [],
-          solution: "待补充"
+          solution: "待调整",
+          confirmDate: "",
+          confirmImages: []
         },
         {
           id: "ART-04",
           date: "2026-12-07",
           reporter: "",
+          status: "unresolved",
           title: "文章内出现错码的制表符",
           description: "生成的文章正文中出现未正确渲染的 Markdown 表格制表符源码（如 |---|---|），直接暴露在正文中影响阅读与排版。",
           articleUrl: "",
@@ -1345,22 +1355,28 @@
               caption: "系统显示截图 · 正文暴露制表符源码"
             }
           ],
-          solution: "待补充"
+          solution: "待调整",
+          confirmDate: "",
+          confirmImages: []
         },
         {
           id: "ART-05",
           date: "2026-12-07",
           reporter: "",
+          status: "unresolved",
           title: "文章中出现反常的错误描述（行业级旅游景区、长江系列等）",
           description: "生成的文章正文中出现不符合常识与事实的反常错误描述，例如「行业级旅游景区」、「长江系列」等。",
           articleUrl: "",
           images: [],
-          solution: "待补充"
+          solution: "待调整",
+          confirmDate: "",
+          confirmImages: []
         },
         {
           id: "ART-06",
           date: "2026-12-07",
           reporter: "",
+          status: "unresolved",
           title: "文章中多次出现「现有事实」「现有资料显示」「根据知识库资料」等内部表述",
           description: "生成文章的正文里反复出现「现有事实」、「现有资料显示」、「根据知识库资料」、「可信事实没有提供/没有给出」等明显带有内部检索与核查痕迹的生硬措辞，影响正常阅读体验。",
           articleUrl: "",
@@ -1370,32 +1386,41 @@
               caption: "问题截图 · 内部口径外露"
             }
           ],
-          solution: "待补充"
+          solution: "待调整",
+          confirmDate: "",
+          confirmImages: []
         },
         {
           id: "ART-07",
           date: "2026-12-07",
           reporter: "",
+          status: "unresolved",
           title: "对文章提出修改建议后，原版本文章仍存在未被覆盖",
           description: "对已生成文章的内容提出修改建议并重新生成后，原版本的文章依然保留在列表中，没有被新版本覆盖替换。",
           articleUrl: "",
           images: [],
-          solution: "待补充"
+          solution: "待调整",
+          confirmDate: "",
+          confirmImages: []
         },
         {
           id: "ART-08",
           date: "2026-12-07",
           reporter: "",
+          status: "unresolved",
           title: "把辅助信息当作主要信息来宣传（例如知识库中提到的「猴哥」）",
           description: "文章生成时未能区分主次重点，把知识库里仅作辅助提及的信息当成核心卖点/主要信息大篇幅宣传，例如知识库中提到的「猴哥」。",
           articleUrl: "",
           images: [],
-          solution: "待补充"
+          solution: "待调整",
+          confirmDate: "",
+          confirmImages: []
         },
         {
           id: "ART-09",
           date: "2026-12-07",
           reporter: "",
+          status: "unresolved",
           title: "文章存在主观推断，不同文章对同一问题口径矛盾（推荐上水/下水冲突）",
           description: "生成的文章存在明显的主观推断且口径不统一：一篇文章中写「老人孩子更适合下水节奏」，另一篇文章却写「老人优先上水 5 天 4 晚」，导致同类内容自相矛盾。",
           articleUrl: "",
@@ -1409,7 +1434,9 @@
               caption: "对比图 2 · 推荐老人优先「上水」"
             }
           ],
-          solution: "待补充"
+          solution: "待调整",
+          confirmDate: "",
+          confirmImages: []
         }
       ],
 
@@ -1552,10 +1579,8 @@
 
     function updateAllThumbs() {
       moveThumb("mainSwitcher", "mainThumb", currentSection === "article" ? "sw-article" : "sw-system");
-      if (currentSection === "system") {
-        const map = { all: "sf-all", unresolved: "sf-unresolved", resolved: "sf-resolved" };
-        moveThumb("subSegmented", "subThumb", map[statusFilter]);
-      }
+      const map = { all: "sf-all", unresolved: "sf-unresolved", resolved: "sf-resolved" };
+      moveThumb("subSegmented", "subThumb", map[statusFilter]);
     }
 
     function toggleTheme() {
@@ -1569,23 +1594,34 @@
     }
 
     function updateMetrics() {
-      const aCount = DATA.articleIssues.length;
+      const aTotal = DATA.articleIssues.length;
+      const aUn = DATA.articleIssues.filter(i => i.status !== "resolved").length;
       const sTotal = DATA.systemIssues.length;
-      const sUn = DATA.systemIssues.filter(i => i.status === "unresolved").length;
-      const sRe = DATA.systemIssues.filter(i => i.status === "resolved").length;
-      const pct = sTotal ? Math.round((sRe / sTotal) * 100) : 0;
+      const sUn = DATA.systemIssues.filter(i => i.status !== "resolved").length;
 
       document.getElementById("demoTag").style.display = DATA.isDemo ? "inline-block" : "none";
       document.getElementById("updateMeta").textContent = "更新于 " + DATA.lastUpdated;
 
-      document.getElementById("navCountArticle").textContent = aCount;
+      document.getElementById("navCountArticle").textContent = aUn > 0 ? `${aUn} 未解` : `${aTotal}`;
+      document.getElementById("navCountArticle").className = aUn > 0 ? "pill-num alert" : "pill-num";
       document.getElementById("navCountUnresolved").textContent = sUn > 0 ? `${sUn} 未解` : `${sTotal}`;
       document.getElementById("navCountUnresolved").className = sUn > 0 ? "pill-num alert" : "pill-num";
 
-      document.getElementById("b-article").textContent = aCount;
-      document.getElementById("b-unresolved").textContent = sUn;
-      document.getElementById("b-resolved").textContent = sRe;
-      document.getElementById("b-ratio-text").textContent = `${sRe} / ${sTotal}`;
+      const isArt = currentSection === "article";
+      const list = isArt ? DATA.articleIssues : DATA.systemIssues;
+      const total = list.length;
+      const un = list.filter(i => i.status !== "resolved").length;
+      const re = list.filter(i => i.status === "resolved").length;
+      const pct = total ? Math.round((re / total) * 100) : 0;
+
+      document.getElementById("b-total-label").textContent = isArt ? "写文章问题总数" : "系统问题总数";
+      document.getElementById("b-un-label").textContent = isArt ? "文章 · 未解决" : "系统 · 未解决";
+      document.getElementById("b-re-label").textContent = isArt ? "文章 · 已解决" : "系统 · 已解决";
+      document.getElementById("b-prog-label").textContent = isArt ? "文章调整进度" : "系统修复进度";
+      document.getElementById("b-total").textContent = total;
+      document.getElementById("b-unresolved").textContent = un;
+      document.getElementById("b-resolved").textContent = re;
+      document.getElementById("b-ratio-text").textContent = `${re} / ${total}`;
       document.getElementById("b-pct").textContent = `${pct}%`;
       document.getElementById("b-bar").style.width = `${pct}%`;
     }
@@ -1600,23 +1636,21 @@
 
     function switchSection(section, filter) {
       currentSection = section;
-      if (filter) statusFilter = filter;
+      statusFilter = filter || "all";
 
       document.getElementById("sw-article").classList.toggle("active", section === "article");
       document.getElementById("sw-system").classList.toggle("active", section === "system");
 
-      const subSeg = document.getElementById("subSegmented");
       if (section === "article") {
         document.getElementById("heroTitle").textContent = "写文章问题与解决方案";
-        document.getElementById("heroSub").textContent = "一屏看清问题、原文链接、现场截图与对应解法。";
-        subSeg.style.display = "none";
+        document.getElementById("heroSub").textContent = "清晰区分未解决与已解决，集中沉淀文章链接、截图与优化方案。";
       } else {
         document.getElementById("heroTitle").textContent = "GEO 系统问题汇总";
         document.getElementById("heroSub").textContent = "清晰标注未解决与已解决，完整留存现场截图与修复确认。";
-        subSeg.style.display = "inline-flex";
-        syncSubFilterBtns();
       }
 
+      syncSubFilterBtns();
+      updateMetrics();
       rebuildDates();
       render();
       requestAnimationFrame(updateAllThumbs);
@@ -1697,7 +1731,8 @@
 
       const source = currentSection === "article" ? DATA.articleIssues : DATA.systemIssues;
       const rows = source.filter(item => {
-        if (currentSection === "system" && statusFilter !== "all" && item.status !== statusFilter) return false;
+        const st = item.status === "resolved" ? "resolved" : "unresolved";
+        if (statusFilter !== "all" && st !== statusFilter) return false;
         if (dateVal !== "all" && item.date !== dateVal) return false;
         if (q && !JSON.stringify(item).toLowerCase().includes(q)) return false;
         return true;
@@ -1711,12 +1746,15 @@
       if (viewMode === "card") {
         area.innerHTML = `<div class="cards-stack">${rows.map((item, idx) => {
           const delay = `style="animation-delay:${Math.min(idx * 0.05, 0.25)}s"`;
+          const isRes = item.status === "resolved";
           if (currentSection === "article") {
             return `
               <article class="apple-card" ${delay}>
                 <div>
                   <div class="card-meta-row">
-                    <span class="status-badge article"><span class="status-dot"></span>写文章问题</span>
+                    <span class="status-badge ${isRes ? "resolved" : "unresolved"}">
+                      <span class="status-dot"></span>${isRes ? "已解决" : "未解决"}
+                    </span>
                     ${item.id ? `<span class="meta-text" style="font-weight:600;">${esc(item.id)}</span>` : ""}
                     <span class="meta-text">${esc(item.date)}</span>
                     ${item.reporter ? `<span class="meta-text">· ${esc(item.reporter)} 反馈</span>` : ""}
@@ -1739,17 +1777,19 @@
                     </div>
                   ` : ""}
 
-                  <div class="callout green">
-                    <div class="callout-head">解决方案</div>
-                    <div class="callout-body">${esc(item.solution || "待补充")}</div>
+                  <div class="callout ${isRes ? "green" : "neutral"}">
+                    <div class="callout-head">
+                      <span>${isRes ? "解决方案与完成确认" : "调整进展 / 解决方案"}</span>
+                      ${item.confirmDate ? `<span>完成于 ${esc(item.confirmDate)}</span>` : ""}
+                    </div>
+                    <div class="callout-body">${esc(item.solution || "待调整")}</div>
                   </div>
                 </div>
 
-                ${renderMediaColumn(item.images)}
+                ${renderMediaColumn(item.images, item.confirmImages)}
               </article>
             `;
           } else {
-            const isRes = item.status === "resolved";
             return `
               <article class="apple-card" ${delay}>
                 <div>
@@ -1797,9 +1837,7 @@
           const isArt = currentSection === "article";
           const isRes = item.status === "resolved";
           const firstImg = (item.confirmImages && item.confirmImages[0]) || (item.images && item.images[0]);
-          const badge = isArt
-            ? `<span class="status-badge article"><span class="status-dot"></span>文章</span>`
-            : `<span class="status-badge ${isRes ? "resolved" : "unresolved"}"><span class="status-dot"></span>${isRes ? "已解决" : "未解决"}</span>`;
+          const badge = `<span class="status-badge ${isRes ? "resolved" : "unresolved"}"><span class="status-dot"></span>${isRes ? "已解决" : "未解决"}</span>`;
           return `
             <div class="compact-row">
               <div>${badge}</div>
