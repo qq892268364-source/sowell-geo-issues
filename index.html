@@ -1232,6 +1232,24 @@
 
       systemIssues: [
         {
+          id: "SYS-05",
+          date: "2026-12-07",
+          reporter: "",
+          status: "unresolved",
+          title: "刚绑定的账号容易掉线，导致授权失败与分发失败",
+          description: "在「分发执行 → 账号管理 / 分发任务」中，刚完成绑定的平台账号（如 douyin，Playwright 浏览器路径）极易掉线并出现授权失败，导致分发任务执行失败（如活动 DC-20261207-7BC4F97A 发布/验证 0/0，状态显示失败）。",
+          articleUrl: "",
+          images: [
+            {
+              src: "images/sys-20261207-05.jpg",
+              caption: "问题截图 · 分发任务失败现场"
+            }
+          ],
+          techNote: "待技术排查账号授权掉线原因并修复。",
+          confirmDate: "",
+          confirmImages: []
+        },
+        {
           id: "SYS-04",
           date: "2026-12-07",
           reporter: "",
