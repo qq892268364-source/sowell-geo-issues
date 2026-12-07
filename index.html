@@ -1019,11 +1019,78 @@
       background: rgba(0, 0, 0, 0.04);
     }
 
-    .ql-body img {
+    .ql-body img,
+    .ql-body video {
       max-width: 100%;
       max-height: 75vh;
       border-radius: 12px;
       display: block;
+      background: #000000;
+    }
+
+    .video-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--hairline-strong);
+      background: #000000;
+      box-shadow: var(--shadow-card);
+    }
+
+    .video-card video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      background: #000000;
+    }
+
+    .video-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .video-caption {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .video-zoom-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: inherit;
+      background: var(--apple-blue-soft);
+      color: var(--apple-blue);
+      cursor: pointer;
+    }
+
+    .video-zoom-btn:hover {
+      background: var(--apple-blue);
+      color: #ffffff;
+    }
+
+    .compact-video-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 82px;
+      height: 52px;
+      border-radius: 10px;
+      background: var(--apple-blue-soft);
+      color: var(--apple-blue);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--hairline-strong);
+      cursor: pointer;
     }
 
     @media (max-width: 920px) {
@@ -1182,6 +1249,7 @@
       </div>
       <div class="ql-body">
         <img id="qlImg" src="" alt="高清预览" />
+        <video id="qlVideo" controls playsinline style="display: none;"></video>
       </div>
     </div>
   </div>
@@ -1231,6 +1299,25 @@
       articleIssues: [],
 
       systemIssues: [
+        {
+          id: "SYS-06",
+          date: "2026-12-07",
+          reporter: "",
+          status: "unresolved",
+          title: "操作在途任务先选某企业再切回「全部」时，页面信息全部清空",
+          description: "操作在途任务时，先点击筛选某个企业，然后再点击切回「全部」，页面内容会全部清除且不显示任何信息，需要技术调整修复。",
+          articleUrl: "",
+          images: [
+            {
+              type: "video",
+              src: "images/sys-20261207-06.mp4",
+              caption: "问题录屏 · 在途任务切换企业回全部后页面清空"
+            }
+          ],
+          techNote: "待技术排查修复。",
+          confirmDate: "",
+          confirmImages: []
+        },
         {
           id: "SYS-05",
           date: "2026-12-07",
@@ -1450,22 +1537,40 @@
       }
     }
 
+    function isVideoItem(media) {
+      if (!media || !media.src) return false;
+      return media.type === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(media.src);
+    }
+
     function renderMediaColumn(images, confirmImages) {
       const all = [...(images || []), ...(confirmImages || [])];
       if (!all.length) {
-        return `<div class="no-shot">暂无附带截图</div>`;
+        return `<div class="no-shot">暂无附带截图 / 录屏</div>`;
       }
       return `
         <div class="media-col">
-          ${all.map(img => `
-            <div class="shot-card" onclick="openQuickLook('${img.src}', '${esc(img.caption || "截图预览")}')">
-              <img src="${img.src}" alt="${esc(img.caption || "截图")}" />
-              <div class="shot-footer">
-                <span class="shot-tag ${img.isConfirm ? "ok" : ""}">${esc(img.caption || "问题截图")}</span>
-                <span class="shot-zoom-tip">点击放大</span>
+          ${all.map(img => {
+            if (isVideoItem(img)) {
+              return `
+                <div class="video-card">
+                  <video src="${img.src}" controls playsinline preload="metadata"></video>
+                  <div class="video-bar">
+                    <span class="video-caption">${esc(img.caption || "问题录屏")}</span>
+                    <button class="video-zoom-btn" onclick="openQuickLook('${img.src}', '${esc(img.caption || "录屏播放")}', true)">放大观看</button>
+                  </div>
+                </div>
+              `;
+            }
+            return `
+              <div class="shot-card" onclick="openQuickLook('${img.src}', '${esc(img.caption || "截图预览")}', false)">
+                <img src="${img.src}" alt="${esc(img.caption || "截图")}" />
+                <div class="shot-footer">
+                  <span class="shot-tag ${img.isConfirm ? "ok" : ""}">${esc(img.caption || "问题截图")}</span>
+                  <span class="shot-zoom-tip">点击放大</span>
+                </div>
               </div>
-            </div>
-          `).join("")}
+            `;
+          }).join("")}
         </div>
       `;
     }
@@ -1590,7 +1695,10 @@
               </div>
               <div style="font-size:13px;color:var(--ink-2);">${esc(isArt ? item.solution : item.techNote)}</div>
               <div>
-                ${firstImg ? `<div class="compact-thumb" onclick="openQuickLook('${firstImg.src}', '${esc(firstImg.caption || item.title)}')"><img src="${firstImg.src}" alt="缩略图" /></div>` : `<span class="meta-text">无图</span>`}
+                ${firstImg ? (isVideoItem(firstImg)
+                  ? `<div class="compact-video-badge" onclick="openQuickLook('${firstImg.src}', '${esc(firstImg.caption || item.title)}', true)">▶ 录屏</div>`
+                  : `<div class="compact-thumb" onclick="openQuickLook('${firstImg.src}', '${esc(firstImg.caption || item.title)}', false)"><img src="${firstImg.src}" alt="缩略图" /></div>`
+                ) : `<span class="meta-text">无图</span>`}
               </div>
             </div>
           `;
@@ -1598,13 +1706,30 @@
       }
     }
 
-    function openQuickLook(src, title) {
-      document.getElementById("qlImg").src = src;
-      document.getElementById("qlTitle").textContent = title || "截图预览";
+    function openQuickLook(src, title, isVideo) {
+      const imgEl = document.getElementById("qlImg");
+      const vidEl = document.getElementById("qlVideo");
+      document.getElementById("qlTitle").textContent = title || (isVideo ? "录屏播放" : "截图预览");
+      if (isVideo) {
+        imgEl.style.display = "none";
+        imgEl.src = "";
+        vidEl.style.display = "block";
+        vidEl.src = src;
+        vidEl.play().catch(() => {});
+      } else {
+        vidEl.pause();
+        vidEl.style.display = "none";
+        vidEl.src = "";
+        imgEl.style.display = "block";
+        imgEl.src = src;
+      }
       document.getElementById("quicklook").classList.add("open");
     }
 
     function closeQuickLook() {
+      const vidEl = document.getElementById("qlVideo");
+      vidEl.pause();
+      vidEl.src = "";
       document.getElementById("quicklook").classList.remove("open");
     }
 
