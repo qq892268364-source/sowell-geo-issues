@@ -1225,82 +1225,12 @@
 
     // ==================== 数据区（日常更新只维护这里） ====================
     const DATA = {
-      isDemo: true,
+      isDemo: false,
       lastUpdated: "2026-12-07",
 
-      articleIssues: [
-        {
-          date: "2026-12-07",
-          reporter: "小张",
-          title: "生成的文章配图在发布页不显示",
-          description: "正文内容正常生成，但文中插入的配图全部显示裂图，切换浏览器查看依然空白。",
-          articleUrl: "https://example.com/geo/article/demo-001",
-          images: [
-            {
-              src: makeMockScreen("GEO 发文后台 · 文章预览", "配图异常", "#0071e3", "文章正文配图加载失败", "WebP 图片在目标发布渠道不兼容导致显示空白", false),
-              caption: "问题截图 · 配图裂图"
-            }
-          ],
-          solution: "原图使用了 WebP 格式导致渠道不兼容。将图片转为 JPG 格式重新上传后，发布页配图即恢复正常。"
-        },
-        {
-          date: "2026-12-07",
-          reporter: "小李",
-          title: "文章标题超出平台字数上限导致发布失败",
-          description: "系统自动生成的标题共 42 字，点击提交发布时被渠道规则直接拦截。",
-          articleUrl: "https://example.com/geo/article/demo-002",
-          images: [
-            {
-              src: makeMockScreen("GEO 发文后台 · 提交校验", "规则拦截", "#ff9500", "标题字数超出 30 字上限", "当前标题 42 字，渠道要求不得超过 30 字", false),
-              caption: "问题截图 · 标题字数超限"
-            }
-          ],
-          solution: "删去多余修饰副标题，将标题精简至 30 字以内后重新提交，文章顺利发布。"
-        }
-      ],
+      articleIssues: [],
 
-      systemIssues: [
-        {
-          date: "2026-12-07",
-          reporter: "小王",
-          status: "unresolved",
-          title: "点击「一键发布」按钮后持续转圈无响应",
-          description: "连续点击 3 次一键发布，界面始终卡在加载转圈状态，刷新后台发现文章并未发出。",
-          articleUrl: "https://example.com/geo/article/demo-003",
-          images: [
-            {
-              src: makeMockScreen("GEO 系统 · 一键发布", "未解决 Bug", "#ff3b30", "接口超时 · 发布按钮一直加载中", "控制台提示 Request Timeout，等待技术修复", false),
-              caption: "系统问题截图"
-            }
-          ],
-          techNote: "已同步给技术团队排查发布接口超时问题，等待修复上线通知。",
-          confirmDate: "",
-          confirmImages: []
-        },
-        {
-          date: "2026-12-06",
-          reporter: "小陈",
-          status: "resolved",
-          title: "后台导出文章时中文标题变成乱码",
-          description: "点击导出文章后，下载的文档文件名和正文首行中文标题全部显示为乱码字符。",
-          articleUrl: "",
-          images: [
-            {
-              src: makeMockScreen("GEO 系统 · 导出文章", "修复前现场", "#ff3b30", "导出文件名与首行中文乱码", "未指定 UTF-8 BOM 导致本地打开乱码", false),
-              caption: "修复前 · 乱码截图"
-            }
-          ],
-          techNote: "技术于 12月7日 修复了导出接口 UTF-8 编码问题；我已复测导出 3 篇文章，中文标题全部正常，确认已解决。",
-          confirmDate: "2026-12-07",
-          confirmImages: [
-            {
-              src: makeMockScreen("GEO 系统 · 复测验收", "已确认解决", "#167931", "导出中文标题显示完全正常", "2026-12-07 实测 3 篇文章导出均无乱码", true),
-              caption: "2026-12-07 复测确认截图",
-              isConfirm: true
-            }
-          ]
-        }
-      ]
+      systemIssues: []
     };
     // =====================================================================
 
