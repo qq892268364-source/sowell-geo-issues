@@ -1232,6 +1232,24 @@
 
       systemIssues: [
         {
+          id: "SYS-02",
+          date: "2026-12-07",
+          reporter: "",
+          status: "unresolved",
+          title: "智能生成题库探测问题数量不对，且关闭弹窗后无记录",
+          description: "在「知识与内容 → 题库与品类词」使用「智能生成题库」功能时，探测生成的问题数量与设定不一致；且点击右上角叉号关闭弹窗后，无生成记录、无法恢复进度（尽管弹窗提示可关闭弹窗由后台继续生成）。",
+          articleUrl: "",
+          images: [
+            {
+              src: "images/sys-20261207-02.jpg",
+              caption: "问题截图 · 智能生成题库弹窗"
+            }
+          ],
+          techNote: "待技术排查修复。",
+          confirmDate: "",
+          confirmImages: []
+        },
+        {
           id: "SYS-01",
           date: "2026-12-07",
           reporter: "",
@@ -1425,6 +1443,7 @@
                 <div>
                   <div class="card-meta-row">
                     <span class="status-badge article"><span class="status-dot"></span>写文章问题</span>
+                    ${item.id ? `<span class="meta-text" style="font-weight:600;">${esc(item.id)}</span>` : ""}
                     <span class="meta-text">${esc(item.date)}</span>
                     ${item.reporter ? `<span class="meta-text">· ${esc(item.reporter)} 反馈</span>` : ""}
                   </div>
@@ -1464,6 +1483,7 @@
                     <span class="status-badge ${isRes ? "resolved" : "unresolved"}">
                       <span class="status-dot"></span>${isRes ? "已解决" : "未解决"}
                     </span>
+                    ${item.id ? `<span class="meta-text" style="font-weight:600;">${esc(item.id)}</span>` : ""}
                     <span class="meta-text">${esc(item.date)}</span>
                     ${item.reporter ? `<span class="meta-text">· ${esc(item.reporter)} 反馈</span>` : ""}
                   </div>
