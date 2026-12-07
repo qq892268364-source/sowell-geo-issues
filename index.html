@@ -1093,22 +1093,202 @@
       cursor: pointer;
     }
 
-    @media (max-width: 920px) {
+    /* ==========================================================================
+       全端自适应响应式布局（大屏 / 笔记本 / 平板 / 手机）
+       ========================================================================== */
+    @media (min-width: 1440px) {
+      .glass-nav,
+      .container {
+        max-width: 1200px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .glass-nav-wrap {
+        padding: 12px 16px 0;
+      }
+      .container {
+        padding: 28px 18px 64px;
+      }
       .bento-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
       }
       .apple-card {
         grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px;
       }
-      .nav-brand, .nav-actions {
+      .nav-brand,
+      .nav-actions {
         min-width: auto;
       }
       .hero-title {
+        font-size: 34px;
+      }
+      .compact-row {
+        grid-template-columns: 88px 92px minmax(0, 1fr) 86px;
+      }
+      .compact-row > div:nth-child(4) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .glass-nav-wrap {
+        padding: 10px 12px 0;
+      }
+      .glass-nav {
+        height: auto;
+        border-radius: 22px;
+        padding: 10px 14px;
+        flex-wrap: wrap;
+        row-gap: 10px;
+      }
+      .nav-brand {
+        order: 1;
+      }
+      .nav-logo-img {
+        height: 26px;
+      }
+      [data-theme="dark"] .nav-logo-img {
+        height: 22px;
+      }
+      .nav-actions {
+        order: 2;
+      }
+      .main-switcher {
+        order: 3;
+        width: 100%;
+        display: flex;
+      }
+      .switcher-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+
+      .container {
+        padding: 22px 14px 56px;
+      }
+      .hero {
+        margin-bottom: 20px;
+        gap: 10px;
+      }
+      .hero-title {
+        font-size: 26px;
+      }
+      .hero-sub {
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .hero-meta {
+        text-align: left;
+        font-size: 12px;
+      }
+
+      .bento-grid {
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .bento-card {
+        border-radius: 18px;
+        padding: 15px 16px;
+        min-height: 112px;
+      }
+      .bento-label {
+        font-size: 12px;
+      }
+      .bento-number {
         font-size: 32px;
+        margin: 8px 0 4px;
+      }
+      .progress-pct {
+        font-size: 26px;
+      }
+
+      .control-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .control-left {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .sub-segmented {
+        flex: 1;
+        display: flex;
+      }
+      .sub-seg-btn {
+        flex: 1;
+        text-align: center;
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+      .apple-select {
+        height: 34px;
+        font-size: 12px;
+        padding: 0 28px 0 12px;
+      }
+      .control-right {
+        width: 100%;
+        display: flex;
+        gap: 8px;
+      }
+      .search-pill {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+      }
+
+      .cards-stack {
+        gap: 14px;
+      }
+      .apple-card {
+        border-radius: 20px;
+        padding: 18px 16px;
+        gap: 16px;
+      }
+      .card-title {
+        font-size: 18px;
+      }
+      .card-desc {
+        font-size: 14px;
+        margin-bottom: 14px;
+      }
+      .link-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .link-btns {
+        justify-content: flex-end;
+      }
+      .callout {
+        padding: 13px 14px;
+        border-radius: 14px;
+      }
+
+      .compact-list {
+        border-radius: 18px;
       }
       .compact-row {
         grid-template-columns: 1fr;
         gap: 8px;
+        padding: 14px 16px;
+      }
+
+      .quicklook {
+        padding: 12px;
+      }
+      .quicklook-window {
+        border-radius: 16px;
+      }
+      .ql-body {
+        padding: 10px;
       }
     }
   </style>
@@ -1890,7 +2070,9 @@
       if (e.key === "Escape") closeQuickLook();
     });
 
-    window.addEventListener("resize", updateAllThumbs);
+    window.addEventListener("resize", () => requestAnimationFrame(updateAllThumbs));
+    window.addEventListener("orientationchange", () => setTimeout(updateAllThumbs, 120));
+    window.addEventListener("load", () => requestAnimationFrame(updateAllThumbs));
 
     updateMetrics();
     switchSection(DATA.articleIssues.length > 0 ? "article" : (DATA.systemIssues.length > 0 ? "system" : "article"));
