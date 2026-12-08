@@ -241,6 +241,150 @@
     .pill-btn:active { transform: scale(0.96); }
     .pill-btn.icon-only { width: 32px; padding: 0; }
 
+    .pill-btn.add-btn {
+      background: var(--text);
+      color: var(--surface);
+      font-weight: 600;
+      padding: 0 15px;
+    }
+
+    .pill-btn.add-btn:hover { opacity: 0.88; background: var(--text); }
+
+    .gh-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-4);
+      flex-shrink: 0;
+    }
+
+    .gh-dot.connected {
+      background: var(--green);
+      box-shadow: 0 0 0 3px var(--green-bg);
+    }
+
+    .modal-sheet.wide { max-width: 580px; }
+
+    .modal-body.scroll {
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+
+    .field textarea {
+      min-height: 82px;
+      padding: 10px 12px;
+      border: 1px solid var(--hairline-2);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+
+    .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-bg);
+    }
+
+    .upload-zone {
+      border: 1.5px dashed var(--hairline-2);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s;
+    }
+
+    .upload-zone:hover, .upload-zone.drag {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+    }
+
+    .upload-zone p {
+      font-size: 13px;
+      color: var(--text-2);
+      margin: 0;
+    }
+
+    .upload-zone small {
+      display: block;
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--text-3);
+    }
+
+    .upload-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .upload-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+    }
+
+    .upload-item img {
+      width: 48px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+
+    .upload-item input {
+      flex: 1;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .upload-rm {
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 6px;
+    }
+
+    .upload-rm:hover { color: var(--red-text); }
+
+    .gh-guide {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--hairline);
+      font-size: 13px;
+      color: var(--text-body);
+      line-height: 1.65;
+    }
+
+    .gh-guide a {
+      color: var(--accent-link);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .gh-guide a:hover { text-decoration: underline; }
+
     /* ── 2. Executive Hero + Titanium Progress Banner ── */
     .container {
       max-width: var(--max-w);
@@ -1436,6 +1580,11 @@
       </div>
 
       <div class="nav-right">
+        <button type="button" class="pill-btn add-btn" onclick="openAddModal()">+ 新增问题</button>
+        <button type="button" class="pill-btn hide-sm" id="ghStatusBtn" onclick="openGhModal()" title="配置 GitHub 直连，网页修改自动发布到线上">
+          <span class="gh-dot" id="ghDot"></span>
+          <span id="ghBtnText">GitHub 直连</span>
+        </button>
         <button type="button" class="pill-btn hide-sm" onclick="toggleViewMode()">
           <span id="viewBtnLabel">极简清单</span>
         </button>
@@ -1581,10 +1730,132 @@
       </div>
 
       <div class="modal-foot">
-        <button type="button" class="btn-text-danger" onclick="resetSingleOverride()">恢复线上默认</button>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <button type="button" class="btn-text-danger" onclick="resetSingleOverride()">恢复默认</button>
+          <button type="button" class="btn-text-danger" id="deleteIssueBtn" onclick="deleteCurrentIssue()">删除此条</button>
+        </div>
         <div style="display:flex;gap:8px;">
           <button type="button" class="btn-secondary" onclick="closeModal()">取消</button>
-          <button type="button" class="btn-primary" onclick="saveModal()">保存标注</button>
+          <button type="button" class="btn-primary" id="saveModalBtn" onclick="saveModal()">保存标注</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5B. Add New Issue Modal -->
+  <div class="modal-backdrop" id="addModal" onclick="if(event.target===this)closeAddModal()">
+    <div class="modal-sheet wide" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="addModalTitle">新增问题并同步线上</h3>
+          <p id="addModalSub">填写后将自动分配编号并直接更新到 GitHub 线上链接</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeAddModal()" aria-label="关闭">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body scroll">
+        <div class="field-grid">
+          <div class="field">
+            <label for="addCategory">所属板块</label>
+            <select id="addCategory" onchange="updateNextIdPreview()">
+              <option value="article">写文章问题</option>
+              <option value="system">GEO 系统问题</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="addIdPreview">自动编号</label>
+            <input type="text" id="addIdPreview" readonly style="opacity:0.75;background:var(--bg);" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="addTitle">问题标题 *</label>
+          <input type="text" id="addTitle" placeholder="一句话说清遇到了什么问题" />
+        </div>
+
+        <div class="field">
+          <label for="addDesc">详细描述</label>
+          <textarea id="addDesc" placeholder="补充触发场景、具体表现或涉及的文章/页面…"></textarea>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="addAssignee">执行人</label>
+            <input type="text" id="addAssignee" placeholder="如：周游" />
+          </div>
+          <div class="field">
+            <label for="addPlanDate">计划完成时间</label>
+            <input type="date" id="addPlanDate" />
+          </div>
+        </div>
+
+        <div class="quick-chips">
+          <span style="font-size:11.5px;color:var(--text-3);">快捷填入：</span>
+          <button type="button" class="quick-chip" onclick="document.getElementById('addAssignee').value='周游'">周游</button>
+          <button type="button" class="quick-chip" onclick="setAddDays(2)">2 天后完成</button>
+          <button type="button" class="quick-chip" onclick="setAddDays(3)">3 天后完成</button>
+        </div>
+
+        <div class="field">
+          <label for="addUrl">参考文章链接（选填）</label>
+          <input type="url" id="addUrl" placeholder="https://..." />
+        </div>
+
+        <div class="field">
+          <label>附带截图（选填，支持多张或直接 Ctrl+V 粘贴截图）</label>
+          <div class="upload-zone" id="uploadZone" onclick="document.getElementById('addFilesInput').click()">
+            <p>点击选择图片，或直接拖拽 / <strong>Ctrl + V 粘贴截图</strong>到这里</p>
+            <small>支持 JPG / PNG / WebP，提交时自动上传到 GitHub 仓库</small>
+            <input type="file" id="addFilesInput" accept="image/*" multiple style="display:none;" onchange="handleAddFiles(this.files)" />
+          </div>
+          <div class="upload-list" id="uploadList"></div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn-text-danger" style="color:var(--accent-link);" onclick="openGhModal()">GitHub 直连设置</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-secondary" onclick="closeAddModal()">取消</button>
+          <button type="button" class="btn-primary" id="submitAddBtn" onclick="submitNewIssue()">发布并同步到 GitHub</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5C. GitHub Direct Sync Setup Modal -->
+  <div class="modal-backdrop" id="ghModal" onclick="if(event.target===this)closeGhModal()">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="ghModalTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="ghModalTitle">GitHub 直连设置（配置一次永久生效）</h3>
+          <p>配置后，你在网页里新增问题、上传截图、标记完成都会自动同步到线上，无需再发给助手</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeGhModal()" aria-label="关闭">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="gh-guide">
+          <strong>3 步开通网页直连（仅需 30 秒）：</strong><br/>
+          1. 点击打开：<a href="https://github.com/settings/tokens/new?description=SowellGEO%20Issues&scopes=public_repo" target="_blank" rel="noopener noreferrer">一键前往 GitHub 生成授权令牌 ›</a><br/>
+          2. 页面已自动勾选 <code>public_repo</code> 权限，滑到底部点绿色 <strong>Generate token</strong>；<br/>
+          3. 复制生成的 <code>ghp_...</code> 令牌粘贴到下方即可（仅保存在你本机浏览器，绝对安全不会公开）。
+        </div>
+
+        <div class="field">
+          <label for="ghTokenInput">GitHub 授权令牌（Personal Access Token）</label>
+          <input type="password" id="ghTokenInput" placeholder="粘贴 ghp_ 或 github_pat_ 开头的令牌" />
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn-text-danger" onclick="disconnectGh()">断开连接</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-secondary" onclick="closeGhModal()">取消</button>
+          <button type="button" class="btn-primary" id="saveGhBtn" onclick="saveGhToken()">验证并连接</button>
         </div>
       </div>
     </div>
@@ -2294,6 +2565,277 @@
       document.body.style.overflow = "";
     }
 
+    // ==================== GitHub 直连配置与实时同步引擎 ====================
+    const GH_OWNER = "qq892268364-source";
+    const GH_REPO = "sowell-geo-issues";
+    const GH_BRANCH = "main";
+    const GH_TOKEN_KEY = "sowell_geo_gh_token";
+    let pendingUploads = [];
+
+    function getGhToken() {
+      try { return (localStorage.getItem(GH_TOKEN_KEY) || "").trim(); } catch (e) { return ""; }
+    }
+
+    function updateGhBadge() {
+      const connected = Boolean(getGhToken());
+      const dot = document.getElementById("ghDot");
+      const txt = document.getElementById("ghBtnText");
+      if (dot) dot.classList.toggle("connected", connected);
+      if (txt) txt.textContent = connected ? "已直连 GitHub" : "GitHub 直连";
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    async function ghPutFile(repoPath, base64Content, message) {
+      const token = getGhToken();
+      if (!token) throw new Error("未配置 GitHub 授权令牌");
+      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${repoPath}`;
+      let sha = undefined;
+      try {
+        const getRes = await fetch(apiUrl + `?ref=${GH_BRANCH}&t=${Date.now()}`, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+        });
+        if (getRes.ok) {
+          const meta = await getRes.json();
+          sha = meta.sha;
+        }
+      } catch (e) {}
+
+      const body = { message, content: base64Content, branch: GH_BRANCH };
+      if (sha) body.sha = sha;
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(body)
+      });
+
+      if (!putRes.ok) {
+        const err = await putRes.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub 同步失败 (${putRes.status})`);
+      }
+      return await putRes.json();
+    }
+
+    async function pushDataJsonToGitHub(commitMsg) {
+      DATA.lastUpdated = getTodayStr();
+      const jsonStr = JSON.stringify(DATA, null, 2);
+      await ghPutFile("data.json", utf8ToBase64(jsonStr), commitMsg);
+    }
+
+    async function loadRemoteData() {
+      if (location.protocol === "file:") return;
+      try {
+        const res = await fetch(`data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && Array.isArray(remote.articleIssues) && Array.isArray(remote.systemIssues)) {
+          DATA.lastUpdated = remote.lastUpdated || DATA.lastUpdated;
+          DATA.articleIssues = remote.articleIssues;
+          DATA.systemIssues = remote.systemIssues;
+          rebuildFilters();
+          render();
+        }
+      } catch (e) {}
+    }
+
+    function openGhModal() {
+      document.getElementById("ghTokenInput").value = getGhToken();
+      document.getElementById("ghModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeGhModal() {
+      document.getElementById("ghModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    async function saveGhToken() {
+      const token = document.getElementById("ghTokenInput").value.trim();
+      if (!token) { showToast("请先粘贴 GitHub 授权令牌"); return; }
+      const btn = document.getElementById("saveGhBtn");
+      btn.disabled = true;
+      btn.textContent = "验证中…";
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}`, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+        });
+        if (!res.ok) throw new Error("令牌无效或没有仓库写入权限");
+        const repo = await res.json();
+        if (repo.permissions && !repo.permissions.push) {
+          throw new Error("该令牌缺少写入权限，请勾选 public_repo");
+        }
+        localStorage.setItem(GH_TOKEN_KEY, token);
+        updateGhBadge();
+        closeGhModal();
+        showToast("已成功直连 GitHub！现在新增和修改将自动同步线上");
+      } catch (err) {
+        showToast(err.message || "验证失败，请检查令牌");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "验证并连接";
+      }
+    }
+
+    function disconnectGh() {
+      localStorage.removeItem(GH_TOKEN_KEY);
+      updateGhBadge();
+      closeGhModal();
+      showToast("已断开 GitHub 直连");
+    }
+
+    // ==================== 新增问题弹窗与截图粘贴 ====================
+    function getNextId(category) {
+      const prefix = category === "article" ? "ART-" : "SYS-";
+      const list = category === "article" ? DATA.articleIssues : DATA.systemIssues;
+      let maxNum = 0;
+      list.forEach(item => {
+        const m = String(item.id || "").match(/(\d+)$/);
+        if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+      });
+      return prefix + String(maxNum + 1).padStart(2, "0");
+    }
+
+    function updateNextIdPreview() {
+      const cat = document.getElementById("addCategory").value;
+      document.getElementById("addIdPreview").value = getNextId(cat);
+    }
+
+    function setAddDays(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      document.getElementById("addPlanDate").value = `${y}-${m}-${day}`;
+    }
+
+    function openAddModal() {
+      pendingUploads = [];
+      document.getElementById("addCategory").value = currentSection;
+      updateNextIdPreview();
+      document.getElementById("addTitle").value = "";
+      document.getElementById("addDesc").value = "";
+      document.getElementById("addAssignee").value = "周游";
+      setAddDays(2);
+      document.getElementById("addUrl").value = "";
+      renderUploadList();
+      document.getElementById("addModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => document.getElementById("addTitle").focus(), 120);
+    }
+
+    function closeAddModal() {
+      document.getElementById("addModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function handleAddFiles(fileList) {
+      Array.from(fileList || []).forEach(file => {
+        if (!file.type.startsWith("image/")) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+          const dataUrl = e.target.result;
+          const base64 = dataUrl.split(",")[1];
+          const ext = (file.type.split("/")[1] || "png").replace("jpeg", "jpg");
+          pendingUploads.push({
+            dataUrl,
+            base64,
+            ext,
+            caption: file.name ? file.name.replace(/\.[^.]+$/, "") : "问题截图"
+          });
+          renderUploadList();
+        };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById("addFilesInput").value = "";
+    }
+
+    function renderUploadList() {
+      const box = document.getElementById("uploadList");
+      if (!pendingUploads.length) { box.innerHTML = ""; return; }
+      box.innerHTML = pendingUploads.map((u, i) => `
+        <div class="upload-item">
+          <img src="${u.dataUrl}" alt="预览" />
+          <input type="text" value="${esc(u.caption)}" placeholder="图片说明（选填）"
+                 oninput="pendingUploads[${i}].caption=this.value" />
+          <button type="button" class="upload-rm" onclick="pendingUploads.splice(${i},1);renderUploadList()" title="移除">×</button>
+        </div>
+      `).join("");
+    }
+
+    async function submitNewIssue() {
+      const cat = document.getElementById("addCategory").value;
+      const title = document.getElementById("addTitle").value.trim();
+      if (!title) { showToast("请先填写问题标题"); return; }
+
+      if (!getGhToken()) {
+        showToast("请先花 30 秒配置 GitHub 直连令牌，即可一键同步线上");
+        openGhModal();
+        return;
+      }
+
+      const btn = document.getElementById("submitAddBtn");
+      btn.disabled = true;
+      btn.textContent = "正在同步到 GitHub…";
+
+      try {
+        const newId = getNextId(cat);
+        const uploadedImages = [];
+        const stamp = Date.now();
+
+        for (let i = 0; i < pendingUploads.length; i++) {
+          const u = pendingUploads[i];
+          const filename = `images/up-${newId.toLowerCase()}-${stamp}-${i + 1}.${u.ext}`;
+          btn.textContent = `上传截图 (${i + 1}/${pendingUploads.length})…`;
+          await ghPutFile(filename, u.base64, `上传问题截图 ${newId}`);
+          uploadedImages.push({ src: filename, caption: u.caption || "问题截图" });
+        }
+
+        const newItem = {
+          id: newId,
+          date: getTodayStr(),
+          assignee: document.getElementById("addAssignee").value.trim(),
+          planDate: document.getElementById("addPlanDate").value,
+          actualDate: "",
+          verifier: "",
+          verifyDate: "",
+          status: "unresolved",
+          title,
+          description: document.getElementById("addDesc").value.trim() || title,
+          articleUrl: document.getElementById("addUrl").value.trim(),
+          images: uploadedImages,
+          solution: "",
+          techNote: ""
+        };
+
+        if (cat === "article") DATA.articleIssues.unshift(newItem);
+        else DATA.systemIssues.unshift(newItem);
+
+        btn.textContent = "更新线上数据…";
+        await pushDataJsonToGitHub(`新增问题 ${newId}: ${title}`);
+
+        closeAddModal();
+        if (currentSection !== cat) switchSection(cat);
+        else { rebuildFilters(); render(); }
+        showToast(`${newId} 已直接同步到 GitHub！约 30 秒所有人刷新可见`);
+      } catch (err) {
+        showToast("同步失败：" + (err.message || "请检查网络或令牌"));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "发布并同步到 GitHub";
+      }
+    }
+
     // ==================== 标注弹窗与同步 ====================
     function getTodayStr() {
       const now = new Date();
@@ -2303,12 +2845,12 @@
       return `${y}-${m}-${d}`;
     }
 
-    function quickMarkDone(id) {
+    async function quickMarkDone(id) {
       const base = findBaseItem(id);
       if (!base) return;
       const item = getMergedItem(base);
       const today = getTodayStr();
-      overrides[id] = {
+      const next = {
         status: "resolved",
         assignee: item.assignee || "",
         planDate: item.planDate || "",
@@ -2316,10 +2858,28 @@
         verifier: item.verifier || "",
         verifyDate: item.verifyDate || ""
       };
+
+      if (getGhToken()) {
+        Object.assign(base, next);
+        delete overrides[id];
+        saveOverrides();
+        rebuildFilters();
+        render();
+        showToast(`正在将 ${id} 同步到 GitHub…`);
+        try {
+          await pushDataJsonToGitHub(`标记 ${id} 已解决`);
+          showToast(`${id} 已标为已解决并同步到 GitHub 线上`);
+        } catch (err) {
+          showToast("GitHub 同步失败：" + err.message);
+        }
+        return;
+      }
+
+      overrides[id] = next;
       saveOverrides();
       rebuildFilters();
       render();
-      showToast(`${id} 已标记为已解决，并自动填入今日为实际完成时间`);
+      showToast(`${id} 已本地标为已解决（配置 GitHub 直连可自动同步线上）`);
     }
 
     function onStatusFieldChange() {
@@ -2347,6 +2907,8 @@
       document.getElementById("fActual").value = item.actualDate || "";
       document.getElementById("fVerifier").value = item.verifier || "";
       document.getElementById("fVerifyDate").value = item.verifyDate || "";
+      document.getElementById("deleteIssueBtn").style.display = getGhToken() ? "inline-block" : "none";
+      document.getElementById("saveModalBtn").textContent = getGhToken() ? "保存并同步 GitHub" : "保存标注";
       document.getElementById("editModal").classList.add("open");
       document.body.style.overflow = "hidden";
       if (focusField) {
@@ -2367,9 +2929,10 @@
       document.getElementById(inputId).value = getTodayStr();
     }
 
-    function saveModal() {
+    async function saveModal() {
       if (!editingId) return;
-      const base = findBaseItem(editingId);
+      const id = editingId;
+      const base = findBaseItem(id);
       const next = {
         status: document.getElementById("fStatus").value,
         assignee: document.getElementById("fAssignee").value.trim(),
@@ -2379,18 +2942,59 @@
         verifyDate: document.getElementById("fVerifyDate").value
       };
 
+      if (getGhToken()) {
+        const btn = document.getElementById("saveModalBtn");
+        btn.disabled = true;
+        btn.textContent = "同步中…";
+        try {
+          Object.assign(base, next);
+          delete overrides[id];
+          saveOverrides();
+          await pushDataJsonToGitHub(`更新 ${id} 进度与验收状态`);
+          closeModal();
+          rebuildFilters();
+          render();
+          showToast(`${id} 已保存并直接同步到 GitHub 线上`);
+        } catch (err) {
+          showToast("GitHub 同步失败：" + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "保存并同步 GitHub";
+        }
+        return;
+      }
+
       const changed = ["status", "assignee", "planDate", "actualDate", "verifier", "verifyDate"].some(
         k => (next[k] || "") !== (base[k] || "")
       );
 
-      if (changed) overrides[editingId] = next;
-      else delete overrides[editingId];
+      if (changed) overrides[id] = next;
+      else delete overrides[id];
 
       saveOverrides();
       closeModal();
       rebuildFilters();
       render();
       showToast("已保存本地标注");
+    }
+
+    async function deleteCurrentIssue() {
+      if (!editingId || !getGhToken()) return;
+      const id = editingId;
+      if (!confirm(`确定要从线上永久删除 ${id} 吗？`)) return;
+      DATA.articleIssues = DATA.articleIssues.filter(i => i.id !== id);
+      DATA.systemIssues = DATA.systemIssues.filter(i => i.id !== id);
+      delete overrides[id];
+      saveOverrides();
+      closeModal();
+      rebuildFilters();
+      render();
+      try {
+        await pushDataJsonToGitHub(`删除事项 ${id}`);
+        showToast(`${id} 已从 GitHub 线上删除`);
+      } catch (err) {
+        showToast("删除同步失败：" + err.message);
+      }
     }
 
     function resetSingleOverride() {
@@ -2464,6 +3068,8 @@
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         if (document.getElementById("lightbox").classList.contains("open")) closeLightbox();
+        else if (document.getElementById("ghModal").classList.contains("open")) closeGhModal();
+        else if (document.getElementById("addModal").classList.contains("open")) closeAddModal();
         else if (document.getElementById("editModal").classList.contains("open")) closeModal();
       } else if (document.getElementById("lightbox").classList.contains("open")) {
         if (e.key === "ArrowLeft") stepLightbox(-1);
@@ -2471,10 +3077,40 @@
       }
     });
 
-    // 初始化
+    // 支持在新增弹窗中直接 Ctrl+V 粘贴截图 & 拖拽上传
+    document.addEventListener("paste", e => {
+      if (!document.getElementById("addModal").classList.contains("open")) return;
+      const items = (e.clipboardData && e.clipboardData.items) || [];
+      const files = [];
+      for (const it of items) {
+        if (it.type && it.type.startsWith("image/")) {
+          const f = it.getAsFile();
+          if (f) files.push(f);
+        }
+      }
+      if (files.length) {
+        handleAddFiles(files);
+        showToast(`已粘贴 ${files.length} 张截图`);
+      }
+    });
+
+    const uploadZoneEl = document.getElementById("uploadZone");
+    if (uploadZoneEl) {
+      uploadZoneEl.addEventListener("dragover", e => { e.preventDefault(); uploadZoneEl.classList.add("drag"); });
+      uploadZoneEl.addEventListener("dragleave", () => uploadZoneEl.classList.remove("drag"));
+      uploadZoneEl.addEventListener("drop", e => {
+        e.preventDefault();
+        uploadZoneEl.classList.remove("drag");
+        if (e.dataTransfer && e.dataTransfer.files) handleAddFiles(e.dataTransfer.files);
+      });
+    }
+
+    // 初始化：先渲染内嵌数据，再自动拉取线上最新 data.json
+    updateGhBadge();
     rebuildFilters();
     updateSyncBar();
     render();
+    loadRemoteData();
   </script>
 </body>
 </html>
