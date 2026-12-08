@@ -1005,8 +1005,166 @@
     .media-col {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
+
+    /* 苹果风多图轮播组件 */
+    .carousel-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .carousel-stage {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.38s var(--spring);
+      will-change: transform;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      position: relative;
+    }
+
+    .carousel-slide .shot-card {
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .carousel-slide .shot-card:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .carousel-slide .video-card {
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .carousel-counter {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 5;
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      background: rgba(29, 29, 31, 0.66);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 3px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(29, 29, 31, 0.52);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s var(--spring);
+    }
+
+    .carousel-nav:hover {
+      background: rgba(29, 29, 31, 0.80);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .carousel-nav:active {
+      transform: translateY(-50%) scale(0.94);
+    }
+
+    .carousel-nav.prev { left: 10px; }
+    .carousel-nav.next { right: 10px; }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      background: var(--hairline-strong);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.26s var(--spring), background 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      width: 20px;
+      background: var(--apple-blue);
+    }
+
+    .ql-body {
+      position: relative;
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    .ql-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(29, 29, 31, 0.58);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #ffffff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s var(--spring);
+    }
+
+    .ql-nav.show {
+      display: inline-flex;
+    }
+
+    .ql-nav:hover {
+      background: rgba(29, 29, 31, 0.85);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .ql-nav.prev { left: 26px; }
+    .ql-nav.next { right: 26px; }
 
     .shot-card {
       position: relative;
@@ -1627,8 +1785,14 @@
         <button class="ql-close" onclick="closeQuickLook()">×</button>
       </div>
       <div class="ql-body">
+        <button class="ql-nav prev" id="qlPrev" onclick="stepQuickLook(-1)" aria-label="上一张">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
         <img id="qlImg" src="" alt="高清预览" />
         <video id="qlVideo" controls playsinline style="display: none;"></video>
+        <button class="ql-nav next" id="qlNext" onclick="stepQuickLook(1)" aria-label="下一张">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
       </div>
     </div>
   </div>
@@ -1701,13 +1865,14 @@
     // ==================== 数据区（日常更新只维护这里） ====================
     const DATA = {
       isDemo: false,
-      lastUpdated: "2026-12-07",
+      lastUpdated: "2026-12-08",
 
       articleIssues: [
         {
           id: "ART-01",
           date: "2026-12-07",
           reporter: "",
+          assignee: "周游 计划12月10号完成",
           status: "unresolved",
           title: "文章生成时设置 2 张图，实际只生成 1 张图",
           description: "在文章生成配置中设置了生成 2 张配图，但最终生成的文章里只出现 1 张图片，配图数量与设置不符。",
@@ -1721,6 +1886,7 @@
           id: "ART-02",
           date: "2026-12-07",
           reporter: "",
+          assignee: "周游 计划12月10号完成",
           status: "unresolved",
           title: "生成前选择企业图，实际生成的却是 AI 图",
           description: "文章生成前已明确选择使用企业素材图（右侧 ARTICLE MEDIA 亦标注为「企业图片」），但实际生成插入正文的是 AI 图（如《黄金游轮老人三峡游：5问避坑速查清单》，项目 #19），未按企业真实素材生效。",
@@ -1739,6 +1905,7 @@
           id: "ART-03",
           date: "2026-12-07",
           reporter: "",
+          assignee: "周游 计划12月10号完成",
           status: "unresolved",
           title: "FAQ 和事实卡已有的价格与退改规则，所有文章均未正确提及",
           description: "知识库的 FAQ 和事实卡中已经明确录入了价格和退改规则，但生成的所有文章均未能正确引用和提及这些关键信息。",
@@ -1752,6 +1919,7 @@
           id: "ART-04",
           date: "2026-12-07",
           reporter: "",
+          assignee: "周游 计划12月10号完成",
           status: "unresolved",
           title: "文章内出现错码的制表符",
           description: "生成的文章正文中出现未正确渲染的 Markdown 表格制表符源码（如 |---|---|），直接暴露在正文中影响阅读与排版。",
@@ -1770,6 +1938,7 @@
           id: "ART-05",
           date: "2026-12-07",
           reporter: "",
+          assignee: "周游 计划12月10号完成",
           status: "unresolved",
           title: "文章中出现反常的错误描述（行业级旅游景区、长江系列等）",
           description: "生成的文章正文中出现不符合常识与事实的反常错误描述，例如「行业级旅游景区」、「长江系列」等。",
@@ -1783,6 +1952,7 @@
           id: "ART-06",
           date: "2026-12-07",
           reporter: "",
+          assignee: "周游 计划12月10号完成",
           status: "unresolved",
           title: "文章中多次出现「现有事实」「现有资料显示」「根据知识库资料」等内部表述",
           description: "生成文章的正文里反复出现「现有事实」、「现有资料显示」、「根据知识库资料」、「可信事实没有提供/没有给出」等明显带有内部检索与核查痕迹的生硬措辞，影响正常阅读体验。",
@@ -1801,6 +1971,7 @@
           id: "ART-07",
           date: "2026-12-07",
           reporter: "",
+          assignee: "周游 计划12月10号完成",
           status: "unresolved",
           title: "对文章提出修改建议后，原版本文章仍存在未被覆盖",
           description: "对已生成文章的内容提出修改建议并重新生成后，原版本的文章依然保留在列表中，没有被新版本覆盖替换。",
@@ -1814,6 +1985,7 @@
           id: "ART-08",
           date: "2026-12-07",
           reporter: "",
+          assignee: "周游 计划12月10号完成",
           status: "unresolved",
           title: "把辅助信息当作主要信息来宣传（例如知识库中提到的「猴哥」）",
           description: "文章生成时未能区分主次重点，把知识库里仅作辅助提及的信息当成核心卖点/主要信息大篇幅宣传，例如知识库中提到的「猴哥」。",
@@ -1827,6 +1999,7 @@
           id: "ART-09",
           date: "2026-12-07",
           reporter: "",
+          assignee: "周游 计划12月10号完成",
           status: "unresolved",
           title: "文章存在主观推断，不同文章对同一问题口径矛盾（推荐上水/下水冲突）",
           description: "生成的文章存在明显的主观推断且口径不统一：一篇文章中写「老人孩子更适合下水节奏」，另一篇文章却写「老人优先上水 5 天 4 晚」，导致同类内容自相矛盾。",
@@ -1852,6 +2025,7 @@
           id: "SYS-06",
           date: "2026-12-07",
           reporter: "",
+          assignee: "周游 12月11号完成",
           status: "unresolved",
           title: "操作在途任务先选某企业再切回「全部」时，页面信息全部清空",
           description: "操作在途任务时，先点击筛选某个企业，然后再点击切回「全部」，页面内容会全部清除且不显示任何信息，需要技术调整修复。",
@@ -1871,6 +2045,7 @@
           id: "SYS-05",
           date: "2026-12-07",
           reporter: "",
+          assignee: "周游 12月11号完成",
           status: "unresolved",
           title: "刚绑定的账号容易掉线，导致授权失败与分发失败",
           description: "在「分发执行 → 账号管理 / 分发任务」中，刚完成绑定的平台账号（如 douyin，Playwright 浏览器路径）极易掉线并出现授权失败，导致分发任务执行失败（如活动 DC-20261207-7BC4F97A 发布/验证 0/0，状态显示失败）。",
@@ -1889,6 +2064,7 @@
           id: "SYS-04",
           date: "2026-12-07",
           reporter: "",
+          assignee: "周游 12月11号完成",
           status: "unresolved",
           title: "文章评分缺失，呈现时有时无的现象",
           description: "在「工作台 → 文章详情页」查看已生成文章（如《重庆GEO优化公司怎么选？森伟GEO讲清信任逻辑》，项目 #29）时，右侧质量门禁区未展示文章评分，文章评分功能出现时有时无的异常。",
@@ -1907,6 +2083,7 @@
           id: "SYS-03",
           date: "2026-12-07",
           reporter: "",
+          assignee: "周游 12月11号完成",
           status: "unresolved",
           title: "生成文章任务进行中再新建第二个任务时，第一个任务消失",
           description: "第一次生成文章任务正在进行中，此时再创建第二次生成任务，第一次的任务会从列表不见；多次刷新页面后才可能重新出现。",
@@ -1925,6 +2102,7 @@
           id: "SYS-02",
           date: "2026-12-07",
           reporter: "",
+          assignee: "周游 12月11号完成",
           status: "unresolved",
           title: "智能生成题库探测问题数量不对，且关闭弹窗后无记录",
           description: "在「知识与内容 → 题库与品类词」使用「智能生成题库」功能时，探测生成的问题数量与设定不一致；且点击右上角叉号关闭弹窗后，无生成记录、无法恢复进度（尽管弹窗提示可关闭弹窗由后台继续生成）。",
@@ -1943,6 +2121,7 @@
           id: "SYS-01",
           date: "2026-12-07",
           reporter: "",
+          assignee: "周游 12月11号完成",
           status: "unresolved",
           title: "知识库上传资料切换企业时，出现其他企业的信息",
           description: "在「知识与内容 → 知识库」上传资料并切换企业时，列表短暂串出其他企业的资料（并提示「品牌不属于所选企业」）；来回切换企业后该异常信息不再出现。",
@@ -2105,37 +2284,102 @@
       return media.type === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(media.src);
     }
 
-    function renderMediaColumn(images, confirmImages) {
-      const all = [...(images || []), ...(confirmImages || [])];
+    const carouselState = {};
+    const mediaRegistry = {};
+
+    function renderSingleSlide(img, groupKey, idx) {
+      if (isVideoItem(img)) {
+        return `
+          <div class="video-card">
+            <video src="${img.src}" controls playsinline preload="metadata"></video>
+            <div class="video-bar">
+              <span class="video-caption">${esc(img.caption || "问题录屏")}</span>
+              <button class="video-zoom-btn" onclick="openQuickLookGroup('${esc(groupKey)}', ${idx})">放大观看</button>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="shot-card" onclick="openQuickLookGroup('${esc(groupKey)}', ${idx})">
+          <img src="${img.src}" alt="${esc(img.caption || "截图")}" />
+          <div class="shot-footer">
+            <span class="shot-tag ${img.isConfirm ? "ok" : ""}">${esc(img.caption || "问题截图")}</span>
+            <span class="shot-zoom-tip">点击放大</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMediaColumn(item) {
+      const all = [...(item.images || []), ...(item.confirmImages || [])];
       if (!all.length) {
         return `<div class="no-shot">暂无附带截图 / 录屏</div>`;
       }
+      const groupKey = item.id || ("m_" + Math.random().toString(36).slice(2, 8));
+      mediaRegistry[groupKey] = all;
+
+      if (all.length === 1) {
+        return `<div class="media-col">${renderSingleSlide(all[0], groupKey, 0)}</div>`;
+      }
+
+      const cur = Math.min(carouselState[groupKey] || 0, all.length - 1);
+      carouselState[groupKey] = cur;
+
       return `
         <div class="media-col">
-          ${all.map(img => {
-            if (isVideoItem(img)) {
-              return `
-                <div class="video-card">
-                  <video src="${img.src}" controls playsinline preload="metadata"></video>
-                  <div class="video-bar">
-                    <span class="video-caption">${esc(img.caption || "问题录屏")}</span>
-                    <button class="video-zoom-btn" onclick="openQuickLook('${img.src}', '${esc(img.caption || "录屏播放")}', true)">放大观看</button>
-                  </div>
-                </div>
-              `;
-            }
-            return `
-              <div class="shot-card" onclick="openQuickLook('${img.src}', '${esc(img.caption || "截图预览")}', false)">
-                <img src="${img.src}" alt="${esc(img.caption || "截图")}" />
-                <div class="shot-footer">
-                  <span class="shot-tag ${img.isConfirm ? "ok" : ""}">${esc(img.caption || "问题截图")}</span>
-                  <span class="shot-zoom-tip">点击放大</span>
-                </div>
+          <div class="carousel-wrap" data-group="${esc(groupKey)}">
+            <div class="carousel-stage" ontouchstart="carouselTouchStart(event, '${esc(groupKey)}')" ontouchend="carouselTouchEnd(event, '${esc(groupKey)}')">
+              <span class="carousel-counter" id="cc-${esc(groupKey)}">${cur + 1} / ${all.length}</span>
+              <button type="button" class="carousel-nav prev" onclick="stepCarousel(event, '${esc(groupKey)}', -1)" aria-label="上一张">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <div class="carousel-track" id="ct-${esc(groupKey)}" style="transform: translateX(-${cur * 100}%);">
+                ${all.map((img, i) => `<div class="carousel-slide">${renderSingleSlide(img, groupKey, i)}</div>`).join("")}
               </div>
-            `;
-          }).join("")}
+              <button type="button" class="carousel-nav next" onclick="stepCarousel(event, '${esc(groupKey)}', 1)" aria-label="下一张">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+            <div class="carousel-dots" id="cd-${esc(groupKey)}">
+              ${all.map((_, i) => `<button type="button" class="carousel-dot ${i === cur ? "active" : ""}" onclick="goCarousel('${esc(groupKey)}', ${i})" aria-label="第 ${i + 1} 张"></button>`).join("")}
+            </div>
+          </div>
         </div>
       `;
+    }
+
+    function goCarousel(groupKey, index) {
+      const list = mediaRegistry[groupKey];
+      if (!list || !list.length) return;
+      const next = (index + list.length) % list.length;
+      carouselState[groupKey] = next;
+      const track = document.getElementById("ct-" + groupKey);
+      const counter = document.getElementById("cc-" + groupKey);
+      const dots = document.getElementById("cd-" + groupKey);
+      if (track) track.style.transform = `translateX(-${next * 100}%)`;
+      if (counter) counter.textContent = `${next + 1} / ${list.length}`;
+      if (dots) {
+        Array.from(dots.children).forEach((d, i) => d.classList.toggle("active", i === next));
+      }
+    }
+
+    function stepCarousel(event, groupKey, delta) {
+      event.stopPropagation();
+      const cur = carouselState[groupKey] || 0;
+      goCarousel(groupKey, cur + delta);
+    }
+
+    let touchStartX = 0;
+    function carouselTouchStart(e, groupKey) {
+      if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+    }
+    function carouselTouchEnd(e, groupKey) {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) {
+        const cur = carouselState[groupKey] || 0;
+        goCarousel(groupKey, cur + (dx < 0 ? 1 : -1));
+      }
     }
 
     function renderAssigneeBadge(item) {
@@ -2215,7 +2459,7 @@
                   </div>
                 </div>
 
-                ${renderMediaColumn(item.images, item.confirmImages)}
+                ${renderMediaColumn(item)}
               </article>
             `;
           } else {
@@ -2257,7 +2501,7 @@
                   </div>
                 </div>
 
-                ${renderMediaColumn(item.images, item.confirmImages)}
+                ${renderMediaColumn(item)}
               </article>
             `;
           }
@@ -2266,7 +2510,9 @@
         area.innerHTML = `<div class="compact-list">${rows.map(item => {
           const isArt = currentSection === "article";
           const isRes = item.status === "resolved";
-          const firstImg = (item.confirmImages && item.confirmImages[0]) || (item.images && item.images[0]);
+          const allMedia = [...(item.images || []), ...(item.confirmImages || [])];
+          const firstImg = allMedia[0];
+          if (allMedia.length && item.id) mediaRegistry[item.id] = allMedia;
           const badge = `<span class="status-badge ${isRes ? "resolved" : "unresolved"}"><span class="status-dot"></span>${isRes ? "已解决" : "未解决"}</span>`;
           return `
             <div class="compact-row">
@@ -2282,8 +2528,8 @@
               <div style="font-size:13px;color:var(--ink-2);">${esc(isArt ? item.solution : item.techNote)}</div>
               <div>
                 ${firstImg ? (isVideoItem(firstImg)
-                  ? `<div class="compact-video-badge" onclick="openQuickLook('${firstImg.src}', '${esc(firstImg.caption || item.title)}', true)">▶ 录屏</div>`
-                  : `<div class="compact-thumb" onclick="openQuickLook('${firstImg.src}', '${esc(firstImg.caption || item.title)}', false)"><img src="${firstImg.src}" alt="缩略图" /></div>`
+                  ? `<div class="compact-video-badge" onclick="openQuickLookGroup('${esc(item.id)}', 0)">▶ 录屏</div>`
+                  : `<div class="compact-thumb" onclick="openQuickLookGroup('${esc(item.id)}', 0)"><img src="${firstImg.src}" alt="缩略图" /></div>`
                 ) : `<span class="meta-text">无图</span>`}
               </div>
             </div>
@@ -2292,24 +2538,49 @@
       }
     }
 
-    function openQuickLook(src, title, isVideo) {
+    let qlList = [];
+    let qlIndex = 0;
+
+    function openQuickLookGroup(groupKey, index) {
+      const list = mediaRegistry[groupKey] || [];
+      if (!list.length) return;
+      qlList = list;
+      qlIndex = Math.max(0, Math.min(index || 0, list.length - 1));
+      renderQuickLookCurrent();
+      document.getElementById("quicklook").classList.add("open");
+    }
+
+    function renderQuickLookCurrent() {
+      const media = qlList[qlIndex];
+      if (!media) return;
       const imgEl = document.getElementById("qlImg");
       const vidEl = document.getElementById("qlVideo");
-      document.getElementById("qlTitle").textContent = title || (isVideo ? "录屏播放" : "截图预览");
+      const isVideo = isVideoItem(media);
+      const prefix = qlList.length > 1 ? `${qlIndex + 1} / ${qlList.length} · ` : "";
+      document.getElementById("qlTitle").textContent = prefix + (media.caption || (isVideo ? "录屏播放" : "截图预览"));
+
+      document.getElementById("qlPrev").classList.toggle("show", qlList.length > 1);
+      document.getElementById("qlNext").classList.toggle("show", qlList.length > 1);
+
       if (isVideo) {
         imgEl.style.display = "none";
         imgEl.src = "";
         vidEl.style.display = "block";
-        vidEl.src = src;
+        vidEl.src = media.src;
         vidEl.play().catch(() => {});
       } else {
         vidEl.pause();
         vidEl.style.display = "none";
         vidEl.src = "";
         imgEl.style.display = "block";
-        imgEl.src = src;
+        imgEl.src = media.src;
       }
-      document.getElementById("quicklook").classList.add("open");
+    }
+
+    function stepQuickLook(delta) {
+      if (qlList.length <= 1) return;
+      qlIndex = (qlIndex + delta + qlList.length) % qlList.length;
+      renderQuickLookCurrent();
     }
 
     function closeQuickLook() {
@@ -2320,7 +2591,7 @@
     }
 
     // ==================== 本机直接分配执行人 & 一键同步工具 ====================
-    const STORAGE_KEY = "sowell_geo_assignees_v1";
+    const STORAGE_KEY = "sowell_geo_assignees_v2";
     const BASE_ASSIGNEES = {};
     let editingItemId = null;
 
@@ -2490,6 +2761,9 @@
       if (e.key === "Escape") {
         closeQuickLook();
         closeAssignModal();
+      } else if (document.getElementById("quicklook").classList.contains("open")) {
+        if (e.key === "ArrowLeft") stepQuickLook(-1);
+        if (e.key === "ArrowRight") stepQuickLook(1);
       }
     });
 
