@@ -653,6 +653,25 @@
       color: var(--apple-blue);
     }
 
+    .assignee-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--apple-blue-soft);
+      color: var(--apple-blue);
+      white-space: nowrap;
+    }
+
+    .assignee-pill.unassigned {
+      background: var(--bg-pill-track);
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+
     .status-dot {
       width: 6px;
       height: 6px;
@@ -1398,6 +1417,10 @@
           <button class="sub-seg-btn" id="sf-resolved" onclick="setStatusFilter('resolved')">已解决</button>
         </div>
 
+        <select class="apple-select" id="assigneeSelect" onchange="render()">
+          <option value="all">全部执行人</option>
+        </select>
+
         <select class="apple-select" id="dateSelect" onchange="render()">
           <option value="all">全部日期</option>
         </select>
@@ -1406,7 +1429,7 @@
       <div class="control-right">
         <div class="search-pill">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="searchInput" type="text" placeholder="搜索问题、方案、反馈人" oninput="render()" />
+          <input id="searchInput" type="text" placeholder="搜索问题、方案、执行人" oninput="render()" />
         </div>
 
         <div class="view-toggle">
@@ -1812,6 +1835,13 @@
       document.getElementById("dateSelect").innerHTML =
         `<option value="all">全部日期</option>` +
         dates.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+
+      const assignees = [...new Set(source.map(i => (i.assignee || "").trim()).filter(Boolean))];
+      const hasEmpty = source.some(i => !(i.assignee || "").trim());
+      document.getElementById("assigneeSelect").innerHTML =
+        `<option value="all">全部执行人</option>` +
+        assignees.map(a => `<option value="${esc(a)}">执行人：${esc(a)}</option>`).join("") +
+        (hasEmpty ? `<option value="__none__">待分配执行人</option>` : "");
     }
 
     function switchSection(section, filter) {
@@ -1904,16 +1934,29 @@
       `;
     }
 
+    function renderAssigneeBadge(assignee) {
+      const name = (assignee || "").trim();
+      const userSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
+      if (name) {
+        return `<span class="assignee-pill">${userSvg}执行人：${esc(name)}</span>`;
+      }
+      return `<span class="assignee-pill unassigned">${userSvg}待分配执行人</span>`;
+    }
+
     function render() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const dateVal = document.getElementById("dateSelect").value;
+      const assigneeVal = document.getElementById("assigneeSelect").value;
       const area = document.getElementById("contentArea");
 
       const source = currentSection === "article" ? DATA.articleIssues : DATA.systemIssues;
       const rows = source.filter(item => {
         const st = item.status === "resolved" ? "resolved" : "unresolved";
+        const asg = (item.assignee || "").trim();
         if (statusFilter !== "all" && st !== statusFilter) return false;
         if (dateVal !== "all" && item.date !== dateVal) return false;
+        if (assigneeVal === "__none__" && asg) return false;
+        if (assigneeVal !== "all" && assigneeVal !== "__none__" && asg !== assigneeVal) return false;
         if (q && !JSON.stringify(item).toLowerCase().includes(q)) return false;
         return true;
       });
@@ -1935,6 +1978,7 @@
                     <span class="status-badge ${isRes ? "resolved" : "unresolved"}">
                       <span class="status-dot"></span>${isRes ? "已解决" : "未解决"}
                     </span>
+                    ${renderAssigneeBadge(item.assignee)}
                     ${item.id ? `<span class="meta-text" style="font-weight:600;">${esc(item.id)}</span>` : ""}
                     <span class="meta-text">${esc(item.date)}</span>
                     ${item.reporter ? `<span class="meta-text">· ${esc(item.reporter)} 反馈</span>` : ""}
@@ -1977,6 +2021,7 @@
                     <span class="status-badge ${isRes ? "resolved" : "unresolved"}">
                       <span class="status-dot"></span>${isRes ? "已解决" : "未解决"}
                     </span>
+                    ${renderAssigneeBadge(item.assignee)}
                     ${item.id ? `<span class="meta-text" style="font-weight:600;">${esc(item.id)}</span>` : ""}
                     <span class="meta-text">${esc(item.date)}</span>
                     ${item.reporter ? `<span class="meta-text">· ${esc(item.reporter)} 反馈</span>` : ""}
@@ -2023,8 +2068,11 @@
               <div>${badge}</div>
               <div class="meta-text">${esc(item.date)}</div>
               <div>
-                <div style="font-weight:600;color:var(--ink-1);margin-bottom:2px;">${esc(item.title)}</div>
-                ${item.articleUrl ? `<a href="${esc(item.articleUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:var(--apple-blue);text-decoration:none;">打开文章链接 ↗</a>` : ""}
+                <div style="font-weight:600;color:var(--ink-1);margin-bottom:4px;">${esc(item.title)}</div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  ${renderAssigneeBadge(item.assignee)}
+                  ${item.articleUrl ? `<a href="${esc(item.articleUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:var(--apple-blue);text-decoration:none;">打开文章链接 ↗</a>` : ""}
+                </div>
               </div>
               <div style="font-size:13px;color:var(--ink-2);">${esc(isArt ? item.solution : item.techNote)}</div>
               <div>
