@@ -295,12 +295,12 @@
       border: 1px solid var(--banner-border);
       border-radius: var(--r-hero);
       box-shadow: var(--banner-shadow);
-      padding: clamp(22px, 3vw, 32px) clamp(22px, 3.6vw, 38px);
+      padding: clamp(24px, 3.2vw, 34px) clamp(26px, 4vw, 44px);
       color: #f5f5f7;
       display: grid;
-      grid-template-columns: auto 1fr auto;
+      grid-template-columns: auto 1fr;
       align-items: center;
-      gap: clamp(20px, 3.5vw, 42px);
+      gap: clamp(24px, 4.5vw, 56px);
       position: relative;
       overflow: hidden;
     }
@@ -547,11 +547,11 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 28px;
-      align-items: start;
+      align-items: center;
     }
 
     .card-body-grid.has-media {
-      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      grid-template-columns: minmax(0, 1.24fr) minmax(280px, 0.76fr);
     }
 
     .card-content {
@@ -634,20 +634,20 @@
     .edit-btn {
       border: none;
       background: transparent;
-      color: var(--accent-link);
-      font-size: 13.5px;
+      color: var(--text-2);
+      font-size: 13px;
       font-weight: 550;
-      padding: 5px 12px;
-      margin: -5px -12px -5px 0;
+      padding: 5px 11px;
+      margin: -5px -11px -5px 0;
       border-radius: var(--r-pill);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: background 0.16s;
+      transition: background 0.16s, color 0.16s;
     }
 
-    .edit-btn:hover { background: var(--accent-bg); }
+    .edit-btn:hover { background: var(--accent-bg); color: var(--accent-link); }
 
     .card-title {
       margin-top: 14px;
@@ -749,9 +749,9 @@
     }
 
     .ms-node.active {
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 0 0 4px var(--accent-bg);
+      background: var(--text);
+      color: var(--surface);
+      box-shadow: 0 0 0 4px var(--control-bg);
     }
 
     .ms-node.done {
@@ -842,7 +842,7 @@
       bottom: 0;
       width: 45%;
       border-radius: var(--r-pill);
-      background: linear-gradient(90deg, var(--accent), rgba(0, 113, 227, 0.15));
+      background: linear-gradient(90deg, var(--text-2), transparent);
     }
 
     .card-top-actions {
@@ -852,21 +852,25 @@
     }
 
     .quick-done-btn {
-      border: 1px solid rgba(48, 209, 88, 0.30);
-      background: var(--green-bg);
-      color: var(--green-text);
+      border: 1px solid var(--hairline-2);
+      background: var(--surface);
+      color: var(--text-2);
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 550;
       padding: 4px 11px;
       border-radius: var(--r-pill);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: background 0.16s, transform 0.14s var(--ease-out);
+      transition: all 0.18s var(--ease-out);
     }
 
-    .quick-done-btn:hover { background: rgba(48, 209, 88, 0.22); }
+    .quick-done-btn:hover {
+      border-color: rgba(48, 209, 88, 0.45);
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
     .quick-done-btn:active { transform: scale(0.96); }
 
     .due-tag {
@@ -889,7 +893,8 @@
       overflow: hidden;
       background: var(--bg);
       border: 1px solid var(--hairline);
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 9;
+      max-height: 230px;
     }
 
     .media-frame img {
@@ -1483,11 +1488,6 @@
             <span class="kpi-num muted" id="kpiAll">15</span>
             <span class="kpi-name">全系统总计</span>
           </div>
-        </div>
-
-        <div class="banner-cta">
-          <button type="button" class="banner-btn primary" onclick="setStatusFilter('unresolved');document.getElementById('listAnchor').scrollIntoView({behavior:'smooth'});">聚焦待解决</button>
-          <button type="button" class="banner-btn" onclick="setStatusFilter('all')">查看全部事项</button>
         </div>
       </div>
     </section>
