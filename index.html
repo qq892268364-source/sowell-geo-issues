@@ -728,21 +728,14 @@
     .meta-cell {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      cursor: pointer;
-      padding: 6px 10px;
-      margin: -6px -10px;
-      border-radius: 12px;
-      transition: background 0.16s, color 0.16s;
+      gap: 4px;
     }
-
-    .meta-cell:hover { background: var(--control-bg); }
-    .meta-cell:hover .meta-v { color: var(--accent-link); }
 
     .meta-k {
       font-size: 11.5px;
       font-weight: 500;
       color: var(--text-3);
+      letter-spacing: 0.01em;
     }
 
     .meta-v {
@@ -754,20 +747,11 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      transition: color 0.16s;
     }
 
     .meta-v.empty {
-      color: var(--text-3);
-      font-weight: 450;
-      font-size: 13px;
-    }
-
-    .meta-v.empty::before {
-      content: "+";
-      font-weight: 600;
-      opacity: 0.55;
-      margin-right: -2px;
+      color: var(--text-4);
+      font-weight: 400;
     }
 
     .card-top-actions {
@@ -2096,25 +2080,25 @@
             </div>
 
             <div class="card-meta-footer">
-              <div class="meta-cell" onclick="openModal('${esc(item.id)}', 'fAssignee')" title="点击设置执行人">
+              <div class="meta-cell">
                 <span class="meta-k">执行人</span>
-                <span class="meta-v ${item.assignee ? "" : "empty"}">${esc(item.assignee || "待分配")}</span>
+                <span class="meta-v ${item.assignee ? "" : "empty"}">${esc(item.assignee || "—")}</span>
               </div>
-              <div class="meta-cell" onclick="openModal('${esc(item.id)}', 'fPlan')" title="点击设置计划完成时间">
+              <div class="meta-cell">
                 <span class="meta-k">计划完成时间</span>
-                <span class="meta-v ${item.planDate ? "" : "empty"}">${esc(shortDate(item.planDate) || "设日期")} ${getDueTag(item.planDate, item.status)}</span>
+                <span class="meta-v ${item.planDate ? "" : "empty"}">${esc(shortDate(item.planDate) || "—")} ${getDueTag(item.planDate, item.status)}</span>
               </div>
-              <div class="meta-cell" onclick="openModal('${esc(item.id)}', 'fActual')" title="点击填写实际完成时间">
+              <div class="meta-cell">
                 <span class="meta-k">实际完成时间</span>
-                <span class="meta-v ${item.actualDate ? "" : "empty"}">${esc(shortDate(item.actualDate) || "待完成")}</span>
+                <span class="meta-v ${item.actualDate ? "" : "empty"}">${esc(shortDate(item.actualDate) || "—")}</span>
               </div>
-              <div class="meta-cell" onclick="openModal('${esc(item.id)}', 'fVerifier')" title="点击填写验收人">
+              <div class="meta-cell">
                 <span class="meta-k">验收人</span>
-                <span class="meta-v ${item.verifier ? "" : "empty"}">${esc(item.verifier || "去验收")}</span>
+                <span class="meta-v ${item.verifier ? "" : "empty"}">${esc(item.verifier || "—")}</span>
               </div>
-              <div class="meta-cell" onclick="openModal('${esc(item.id)}', 'fVerifyDate')" title="点击填写验收时间">
+              <div class="meta-cell">
                 <span class="meta-k">验收时间</span>
-                <span class="meta-v ${item.verifyDate ? "" : "empty"}">${esc(shortDate(item.verifyDate) || "待验收")}</span>
+                <span class="meta-v ${item.verifyDate ? "" : "empty"}">${esc(shortDate(item.verifyDate) || "—")}</span>
               </div>
             </div>
           </article>
