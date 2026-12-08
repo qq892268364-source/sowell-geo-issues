@@ -717,7 +717,7 @@
 
     .assign-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 500px;
       background: var(--bg-glass-strong);
       backdrop-filter: blur(28px);
       -webkit-backdrop-filter: blur(28px);
@@ -727,6 +727,8 @@
       box-shadow: 0 28px 72px rgba(0, 0, 0, 0.28);
       transform: scale(0.94);
       transition: transform 0.28s var(--spring);
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .assign-modal.open .assign-card {
@@ -753,23 +755,190 @@
       line-height: 1.5;
     }
 
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .today-btn {
+      border: none;
+      background: var(--apple-blue-soft);
+      color: var(--apple-blue);
+      font-size: 11px;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .today-btn:hover {
+      background: var(--apple-blue);
+      color: #ffffff;
+    }
+
     .assign-input {
       width: 100%;
-      height: 42px;
-      border-radius: 12px;
+      height: 38px;
+      border-radius: 11px;
       border: 1px solid var(--hairline-strong);
       background: var(--bg-card-solid);
       color: var(--ink-1);
-      padding: 0 14px;
-      font-size: 14px;
+      padding: 0 12px;
+      font-size: 13px;
       font-family: inherit;
       outline: none;
-      margin-bottom: 14px;
     }
 
     .assign-input:focus {
       border-color: var(--apple-blue);
       box-shadow: 0 0 0 3.5px rgba(0, 113, 227, 0.2);
+    }
+
+    .modal-status-group {
+      display: inline-flex;
+      background: var(--bg-pill-track);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .modal-status-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .modal-status-btn.active {
+      background: var(--bg-card-solid);
+      color: var(--ink-1);
+      font-weight: 600;
+      box-shadow: var(--shadow-thumb);
+    }
+
+    .modal-status-btn.active.ok {
+      color: var(--apple-green-text);
+    }
+
+    .modal-status-btn.active.warn {
+      color: var(--apple-red-text);
+    }
+
+    /* 卡片内 5 格排期与验收信息条 */
+    .track-panel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .track-panel:hover {
+      border-color: var(--apple-blue);
+    }
+
+    .track-panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .track-panel-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-3);
+      letter-spacing: 0.02em;
+    }
+
+    .track-edit-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--apple-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .track-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .track-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .track-k {
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    .track-v {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-1);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-v.empty {
+      color: var(--ink-3);
+      font-weight: 400;
+    }
+
+    .track-v.done {
+      color: var(--apple-green-text);
+    }
+
+    @media (max-width: 640px) {
+      .track-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .quick-names {
@@ -1797,30 +1966,75 @@
     </div>
   </div>
 
-  <!-- 7. 分配执行人弹窗 -->
+  <!-- 7. 标注执行人 / 排期 / 验收弹窗 -->
   <div class="assign-modal" id="assignModal" onclick="closeAssignModal()">
     <div class="assign-card" onclick="event.stopPropagation()">
       <div class="assign-head">
-        <span class="assign-title">分配执行人</span>
+        <span class="assign-title">标注执行人与验收进度</span>
         <button class="ql-close" onclick="closeAssignModal()">×</button>
       </div>
       <div class="assign-sub" id="assignTargetInfo"></div>
-      <input class="assign-input" id="assignInput" type="text" placeholder="输入执行人姓名（留空表示取消分配）" onkeydown="if(event.key==='Enter') saveAssignee()" />
+
+      <div class="form-grid">
+        <div class="form-field full">
+          <span class="form-label">当前状态</span>
+          <div class="modal-status-group">
+            <button type="button" class="modal-status-btn warn active" id="ms-unresolved" onclick="setModalStatus('unresolved')">未解决</button>
+            <button type="button" class="modal-status-btn ok" id="ms-resolved" onclick="setModalStatus('resolved')">已解决</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <span class="form-label">执行人</span>
+          <input class="assign-input" id="fAssignee" type="text" placeholder="如：周游" />
+        </div>
+
+        <div class="form-field">
+          <div class="form-label-row">
+            <span class="form-label">计划完成时间</span>
+            <button type="button" class="today-btn" onclick="fillToday('fPlanDate')">今天</button>
+          </div>
+          <input class="assign-input" id="fPlanDate" type="date" />
+        </div>
+
+        <div class="form-field">
+          <div class="form-label-row">
+            <span class="form-label">实际完成时间</span>
+            <button type="button" class="today-btn" onclick="fillToday('fActualDate')">今天</button>
+          </div>
+          <input class="assign-input" id="fActualDate" type="date" />
+        </div>
+
+        <div class="form-field">
+          <span class="form-label">验收人</span>
+          <input class="assign-input" id="fVerifier" type="text" placeholder="如：石子平" />
+        </div>
+
+        <div class="form-field full">
+          <div class="form-label-row">
+            <span class="form-label">验收时间</span>
+            <button type="button" class="today-btn" onclick="fillToday('fVerifyDate')">今天</button>
+          </div>
+          <input class="assign-input" id="fVerifyDate" type="date" />
+        </div>
+      </div>
+
       <div class="quick-names" id="quickNames"></div>
+
       <div class="assign-actions">
-        <button class="btn-pill ghost" onclick="clearAssigneeInput()">清空</button>
+        <button class="btn-pill ghost" onclick="clearModalFields()">全部清空</button>
         <button class="btn-pill ghost" onclick="closeAssignModal()">取消</button>
-        <button class="btn-pill primary" onclick="saveAssignee()">确定分配</button>
+        <button class="btn-pill primary" onclick="saveTrackInfo()">保存标注</button>
       </div>
     </div>
   </div>
 
   <!-- 8. 底部悬浮同步条 -->
   <div class="sync-dock" id="syncDock">
-    <span class="sync-dock-text" id="syncDockText">已修改执行人</span>
+    <span class="sync-dock-text" id="syncDockText">已修改进度/验收</span>
     <div class="sync-dock-btns">
       <button class="btn-pill primary" id="copySyncBtn" onclick="copyAssigneeList()">一键复制发给助手同步</button>
-      <button class="btn-pill ghost" onclick="downloadAssigneeTxt()">下载设置文件</button>
+      <button class="btn-pill ghost" onclick="downloadAssigneeTxt()">下载记录文件</button>
       <button class="btn-pill ghost" onclick="resetLocalAssignees()">撤销修改</button>
     </div>
   </div>
@@ -1872,7 +2086,11 @@
           id: "ART-01",
           date: "2026-12-07",
           reporter: "",
-          assignee: "周游 计划12月10号完成",
+          assignee: "周游",
+          planDate: "2026-12-10",
+          actualDate: "",
+          verifier: "",
+          verifyDate: "",
           status: "unresolved",
           title: "文章生成时设置 2 张图，实际只生成 1 张图",
           description: "在文章生成配置中设置了生成 2 张配图，但最终生成的文章里只出现 1 张图片，配图数量与设置不符。",
@@ -1886,7 +2104,11 @@
           id: "ART-02",
           date: "2026-12-07",
           reporter: "",
-          assignee: "周游 计划12月10号完成",
+          assignee: "周游",
+          planDate: "2026-12-10",
+          actualDate: "",
+          verifier: "",
+          verifyDate: "",
           status: "unresolved",
           title: "生成前选择企业图，实际生成的却是 AI 图",
           description: "文章生成前已明确选择使用企业素材图（右侧 ARTICLE MEDIA 亦标注为「企业图片」），但实际生成插入正文的是 AI 图（如《黄金游轮老人三峡游：5问避坑速查清单》，项目 #19），未按企业真实素材生效。",
@@ -1905,7 +2127,11 @@
           id: "ART-03",
           date: "2026-12-07",
           reporter: "",
-          assignee: "周游 计划12月10号完成",
+          assignee: "周游",
+          planDate: "2026-12-10",
+          actualDate: "",
+          verifier: "",
+          verifyDate: "",
           status: "unresolved",
           title: "FAQ 和事实卡已有的价格与退改规则，所有文章均未正确提及",
           description: "知识库的 FAQ 和事实卡中已经明确录入了价格和退改规则，但生成的所有文章均未能正确引用和提及这些关键信息。",
@@ -1919,7 +2145,11 @@
           id: "ART-04",
           date: "2026-12-07",
           reporter: "",
-          assignee: "周游 计划12月10号完成",
+          assignee: "周游",
+          planDate: "2026-12-10",
+          actualDate: "",
+          verifier: "",
+          verifyDate: "",
           status: "unresolved",
           title: "文章内出现错码的制表符",
           description: "生成的文章正文中出现未正确渲染的 Markdown 表格制表符源码（如 |---|---|），直接暴露在正文中影响阅读与排版。",
@@ -1938,7 +2168,11 @@
           id: "ART-05",
           date: "2026-12-07",
           reporter: "",
-          assignee: "周游 计划12月10号完成",
+          assignee: "周游",
+          planDate: "2026-12-10",
+          actualDate: "",
+          verifier: "",
+          verifyDate: "",
           status: "unresolved",
           title: "文章中出现反常的错误描述（行业级旅游景区、长江系列等）",
           description: "生成的文章正文中出现不符合常识与事实的反常错误描述，例如「行业级旅游景区」、「长江系列」等。",
@@ -1952,7 +2186,11 @@
           id: "ART-06",
           date: "2026-12-07",
           reporter: "",
-          assignee: "周游 计划12月10号完成",
+          assignee: "周游",
+          planDate: "2026-12-10",
+          actualDate: "",
+          verifier: "",
+          verifyDate: "",
           status: "unresolved",
           title: "文章中多次出现「现有事实」「现有资料显示」「根据知识库资料」等内部表述",
           description: "生成文章的正文里反复出现「现有事实」、「现有资料显示」、「根据知识库资料」、「可信事实没有提供/没有给出」等明显带有内部检索与核查痕迹的生硬措辞，影响正常阅读体验。",
@@ -1971,7 +2209,11 @@
           id: "ART-07",
           date: "2026-12-07",
           reporter: "",
-          assignee: "周游 计划12月10号完成",
+          assignee: "周游",
+          planDate: "2026-12-10",
+          actualDate: "",
+          verifier: "",
+          verifyDate: "",
           status: "unresolved",
           title: "对文章提出修改建议后，原版本文章仍存在未被覆盖",
           description: "对已生成文章的内容提出修改建议并重新生成后，原版本的文章依然保留在列表中，没有被新版本覆盖替换。",
@@ -1985,7 +2227,11 @@
           id: "ART-08",
           date: "2026-12-07",
           reporter: "",
-          assignee: "周游 计划12月10号完成",
+          assignee: "周游",
+          planDate: "2026-12-10",
+          actualDate: "",
+          verifier: "",
+          verifyDate: "",
           status: "unresolved",
           title: "把辅助信息当作主要信息来宣传（例如知识库中提到的「猴哥」）",
           description: "文章生成时未能区分主次重点，把知识库里仅作辅助提及的信息当成核心卖点/主要信息大篇幅宣传，例如知识库中提到的「猴哥」。",
@@ -1999,7 +2245,11 @@
           id: "ART-09",
           date: "2026-12-07",
           reporter: "",
-          assignee: "周游 计划12月10号完成",
+          assignee: "周游",
+          planDate: "2026-12-10",
+          actualDate: "",
+          verifier: "",
+          verifyDate: "",
           status: "unresolved",
           title: "文章存在主观推断，不同文章对同一问题口径矛盾（推荐上水/下水冲突）",
           description: "生成的文章存在明显的主观推断且口径不统一：一篇文章中写「老人孩子更适合下水节奏」，另一篇文章却写「老人优先上水 5 天 4 晚」，导致同类内容自相矛盾。",
@@ -2025,7 +2275,11 @@
           id: "SYS-06",
           date: "2026-12-07",
           reporter: "",
-          assignee: "周游 12月11号完成",
+          assignee: "周游",
+          planDate: "2026-12-11",
+          actualDate: "",
+          verifier: "",
+          verifyDate: "",
           status: "unresolved",
           title: "操作在途任务先选某企业再切回「全部」时，页面信息全部清空",
           description: "操作在途任务时，先点击筛选某个企业，然后再点击切回「全部」，页面内容会全部清除且不显示任何信息，需要技术调整修复。",
@@ -2045,7 +2299,11 @@
           id: "SYS-05",
           date: "2026-12-07",
           reporter: "",
-          assignee: "周游 12月11号完成",
+          assignee: "周游",
+          planDate: "2026-12-11",
+          actualDate: "",
+          verifier: "",
+          verifyDate: "",
           status: "unresolved",
           title: "刚绑定的账号容易掉线，导致授权失败与分发失败",
           description: "在「分发执行 → 账号管理 / 分发任务」中，刚完成绑定的平台账号（如 douyin，Playwright 浏览器路径）极易掉线并出现授权失败，导致分发任务执行失败（如活动 DC-20261207-7BC4F97A 发布/验证 0/0，状态显示失败）。",
@@ -2064,7 +2322,11 @@
           id: "SYS-04",
           date: "2026-12-07",
           reporter: "",
-          assignee: "周游 12月11号完成",
+          assignee: "周游",
+          planDate: "2026-12-11",
+          actualDate: "",
+          verifier: "",
+          verifyDate: "",
           status: "unresolved",
           title: "文章评分缺失，呈现时有时无的现象",
           description: "在「工作台 → 文章详情页」查看已生成文章（如《重庆GEO优化公司怎么选？森伟GEO讲清信任逻辑》，项目 #29）时，右侧质量门禁区未展示文章评分，文章评分功能出现时有时无的异常。",
@@ -2083,7 +2345,11 @@
           id: "SYS-03",
           date: "2026-12-07",
           reporter: "",
-          assignee: "周游 12月11号完成",
+          assignee: "周游",
+          planDate: "2026-12-11",
+          actualDate: "",
+          verifier: "",
+          verifyDate: "",
           status: "unresolved",
           title: "生成文章任务进行中再新建第二个任务时，第一个任务消失",
           description: "第一次生成文章任务正在进行中，此时再创建第二次生成任务，第一次的任务会从列表不见；多次刷新页面后才可能重新出现。",
@@ -2102,7 +2368,11 @@
           id: "SYS-02",
           date: "2026-12-07",
           reporter: "",
-          assignee: "周游 12月11号完成",
+          assignee: "周游",
+          planDate: "2026-12-11",
+          actualDate: "",
+          verifier: "",
+          verifyDate: "",
           status: "unresolved",
           title: "智能生成题库探测问题数量不对，且关闭弹窗后无记录",
           description: "在「知识与内容 → 题库与品类词」使用「智能生成题库」功能时，探测生成的问题数量与设定不一致；且点击右上角叉号关闭弹窗后，无生成记录、无法恢复进度（尽管弹窗提示可关闭弹窗由后台继续生成）。",
@@ -2121,7 +2391,11 @@
           id: "SYS-01",
           date: "2026-12-07",
           reporter: "",
-          assignee: "周游 12月11号完成",
+          assignee: "周游",
+          planDate: "2026-12-11",
+          actualDate: "",
+          verifier: "",
+          verifyDate: "",
           status: "unresolved",
           title: "知识库上传资料切换企业时，出现其他企业的信息",
           description: "在「知识与内容 → 知识库」上传资料并切换企业时，列表短暂串出其他企业的资料（并提示「品牌不属于所选企业」）；来回切换企业后该异常信息不再出现。",
@@ -2382,14 +2656,52 @@
       }
     }
 
+    function renderTrackPanel(item) {
+      const asg = (item.assignee || "").trim();
+      const plan = (item.planDate || "").trim();
+      const act = (item.actualDate || "").trim();
+      const ver = (item.verifier || "").trim();
+      const vdate = (item.verifyDate || item.confirmDate || "").trim();
+      return `
+        <div class="track-panel" onclick="openAssignModal('${esc(item.id)}')" title="点击标注执行人、完成时间与验收信息">
+          <div class="track-panel-top">
+            <span class="track-panel-title">执行与验收追踪</span>
+            <span class="track-edit-hint">✎ 点击标注 / 修改</span>
+          </div>
+          <div class="track-grid">
+            <div class="track-cell">
+              <span class="track-k">执行人</span>
+              <span class="track-v ${asg ? "" : "empty"}">${esc(asg || "待分配")}</span>
+            </div>
+            <div class="track-cell">
+              <span class="track-k">计划完成</span>
+              <span class="track-v ${plan ? "" : "empty"}">${esc(plan || "待定")}</span>
+            </div>
+            <div class="track-cell">
+              <span class="track-k">实际完成</span>
+              <span class="track-v ${act ? "done" : "empty"}">${esc(act || "待完成")}</span>
+            </div>
+            <div class="track-cell">
+              <span class="track-k">验收人</span>
+              <span class="track-v ${ver ? "done" : "empty"}">${esc(ver || "待验收")}</span>
+            </div>
+            <div class="track-cell">
+              <span class="track-k">验收时间</span>
+              <span class="track-v ${vdate ? "done" : "empty"}">${esc(vdate || "待验收")}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderAssigneeBadge(item) {
       const name = (item.assignee || "").trim();
       const userSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
       const editSvg = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`;
       if (name) {
-        return `<button type="button" class="assignee-pill" title="点击修改执行人" onclick="openAssignModal('${esc(item.id)}')">${userSvg}执行人：${esc(name)} ${editSvg}</button>`;
+        return `<button type="button" class="assignee-pill" title="点击标注执行人与验收进度" onclick="openAssignModal('${esc(item.id)}')">${userSvg}执行人：${esc(name)} ${editSvg}</button>`;
       }
-      return `<button type="button" class="assignee-pill unassigned" title="点击分配执行人" onclick="openAssignModal('${esc(item.id)}')">${userSvg}+ 分配执行人</button>`;
+      return `<button type="button" class="assignee-pill unassigned" title="点击标注执行人与验收进度" onclick="openAssignModal('${esc(item.id)}')">${userSvg}+ 标注执行/验收</button>`;
     }
 
     function render() {
@@ -2450,10 +2762,12 @@
                     </div>
                   ` : ""}
 
+                  ${renderTrackPanel(item)}
+
                   <div class="callout ${isRes ? "green" : "neutral"}">
                     <div class="callout-head">
                       <span>${isRes ? "解决方案与完成确认" : "调整进展 / 解决方案"}</span>
-                      ${item.confirmDate ? `<span>完成于 ${esc(item.confirmDate)}</span>` : ""}
+                      ${(item.verifyDate || item.confirmDate) ? `<span>验收于 ${esc(item.verifyDate || item.confirmDate)}</span>` : ""}
                     </div>
                     <div class="callout-body">${esc(item.solution || "待调整")}</div>
                   </div>
@@ -2492,10 +2806,12 @@
                     </div>
                   ` : ""}
 
+                  ${renderTrackPanel(item)}
+
                   <div class="callout ${isRes ? "green" : "neutral"}">
                     <div class="callout-head">
                       <span>${isRes ? "技术修复与验收确认" : "当前处理状态"}</span>
-                      ${item.confirmDate ? `<span>确认于 ${esc(item.confirmDate)}</span>` : ""}
+                      ${(item.verifyDate || item.confirmDate) ? `<span>验收于 ${esc(item.verifyDate || item.confirmDate)}</span>` : ""}
                     </div>
                     <div class="callout-body">${esc(item.techNote || "待技术排查处理")}</div>
                   </div>
@@ -2522,6 +2838,9 @@
                 <div style="font-weight:600;color:var(--ink-1);margin-bottom:4px;">${esc(item.title)}</div>
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                   ${renderAssigneeBadge(item)}
+                  ${item.planDate ? `<span class="meta-text">计划 ${esc(item.planDate)}</span>` : ""}
+                  ${item.actualDate ? `<span class="meta-text" style="color:var(--apple-green-text);">完成 ${esc(item.actualDate)}</span>` : ""}
+                  ${item.verifier ? `<span class="meta-text">验收：${esc(item.verifier)}${item.verifyDate ? " " + esc(item.verifyDate) : ""}</span>` : ""}
                   ${item.articleUrl ? `<a href="${esc(item.articleUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:var(--apple-blue);text-decoration:none;">打开文章链接 ↗</a>` : ""}
                 </div>
               </div>
@@ -2590,51 +2909,86 @@
       document.getElementById("quicklook").classList.remove("open");
     }
 
-    // ==================== 本机直接分配执行人 & 一键同步工具 ====================
-    const STORAGE_KEY = "sowell_geo_assignees_v2";
-    const BASE_ASSIGNEES = {};
+    // ==================== 网页端标注执行人 / 排期 / 验收 & 一键同步 ====================
+    const STORAGE_KEY = "sowell_geo_track_v3";
+    const TRACK_FIELDS = ["assignee", "planDate", "actualDate", "verifier", "verifyDate", "status"];
+    const BASE_TRACK = {};
     let editingItemId = null;
+    let modalStatus = "unresolved";
 
     function getAllItems() {
       return [...DATA.articleIssues, ...DATA.systemIssues];
     }
 
+    function snapshotItem(it) {
+      return {
+        assignee: (it.assignee || "").trim(),
+        planDate: (it.planDate || "").trim(),
+        actualDate: (it.actualDate || "").trim(),
+        verifier: (it.verifier || "").trim(),
+        verifyDate: (it.verifyDate || it.confirmDate || "").trim(),
+        status: it.status === "resolved" ? "resolved" : "unresolved"
+      };
+    }
+
+    function isSameTrack(a, b) {
+      return TRACK_FIELDS.every(k => (a[k] || "") === (b[k] || ""));
+    }
+
     function initLocalAssignees() {
       getAllItems().forEach(it => {
-        BASE_ASSIGNEES[it.id] = (it.assignee || "").trim();
+        BASE_TRACK[it.id] = snapshotItem(it);
       });
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
         getAllItems().forEach(it => {
-          if (Object.prototype.hasOwnProperty.call(saved, it.id)) {
-            it.assignee = saved[it.id];
+          if (saved[it.id]) {
+            TRACK_FIELDS.forEach(k => {
+              if (typeof saved[it.id][k] === "string") {
+                it[k] = saved[it.id][k];
+              }
+            });
           }
         });
       } catch (e) {}
       updateSyncDock();
     }
 
-    function getModifiedAssignees() {
+    function getModifiedTracks() {
       const changed = [];
       getAllItems().forEach(it => {
-        const cur = (it.assignee || "").trim();
-        const base = BASE_ASSIGNEES[it.id] || "";
-        if (cur !== base) {
-          changed.push({ id: it.id, assignee: cur, title: it.title });
+        const cur = snapshotItem(it);
+        const base = BASE_TRACK[it.id];
+        if (base && !isSameTrack(cur, base)) {
+          changed.push({ id: it.id, ...cur });
         }
       });
       return changed;
     }
 
     function updateSyncDock() {
-      const changed = getModifiedAssignees();
+      const changed = getModifiedTracks();
       const dock = document.getElementById("syncDock");
       if (changed.length > 0) {
-        document.getElementById("syncDockText").textContent = `已分配/修改 ${changed.length} 条执行人（同步后全员可见）`;
+        document.getElementById("syncDockText").textContent = `已修改 ${changed.length} 条排期/验收（同步后全员可见）`;
         dock.classList.add("show");
       } else {
         dock.classList.remove("show");
       }
+    }
+
+    function setModalStatus(st) {
+      modalStatus = st === "resolved" ? "resolved" : "unresolved";
+      document.getElementById("ms-unresolved").classList.toggle("active", modalStatus === "unresolved");
+      document.getElementById("ms-resolved").classList.toggle("active", modalStatus === "resolved");
+    }
+
+    function fillToday(inputId) {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      document.getElementById(inputId).value = `${y}-${m}-${d}`;
     }
 
     function openAssignModal(itemId) {
@@ -2642,27 +2996,46 @@
       if (!item) return;
       editingItemId = itemId;
       document.getElementById("assignTargetInfo").textContent = `${item.id} · ${item.title}`;
-      const input = document.getElementById("assignInput");
-      input.value = (item.assignee || "").trim();
 
-      const names = [...new Set(getAllItems().map(i => (i.assignee || "").trim()).filter(Boolean))];
+      setModalStatus(item.status);
+      document.getElementById("fAssignee").value = (item.assignee || "").trim();
+      document.getElementById("fPlanDate").value = (item.planDate || "").trim();
+      document.getElementById("fActualDate").value = (item.actualDate || "").trim();
+      document.getElementById("fVerifier").value = (item.verifier || "").trim();
+      document.getElementById("fVerifyDate").value = (item.verifyDate || item.confirmDate || "").trim();
+
+      const names = [...new Set(
+        getAllItems().flatMap(i => [(i.assignee || "").trim(), (i.verifier || "").trim()]).filter(Boolean)
+      )];
       const qBox = document.getElementById("quickNames");
       qBox.innerHTML = names.length
-        ? names.map(n => `<button type="button" class="quick-name-chip" onclick="pickQuickName('${esc(n)}')">${esc(n)}</button>`).join("")
-        : `<span style="font-size:12px;color:var(--ink-3);">输入姓名确定后，这里会自动记住常用执行人方便下次一键点选</span>`;
+        ? `<span style="font-size:11px;color:var(--ink-3);align-self:center;">常用姓名：</span>` +
+          names.map(n => `<button type="button" class="quick-name-chip" onclick="pickQuickPerson('${esc(n)}')">${esc(n)}</button>`).join("")
+        : "";
 
       document.getElementById("assignModal").classList.add("open");
-      setTimeout(() => input.focus(), 60);
+      setTimeout(() => document.getElementById("fAssignee").focus(), 60);
     }
 
-    function pickQuickName(name) {
-      document.getElementById("assignInput").value = name;
-      saveAssignee();
+    let lastFocusedPersonInput = "fAssignee";
+    document.addEventListener("focusin", e => {
+      if (e.target && (e.target.id === "fAssignee" || e.target.id === "fVerifier")) {
+        lastFocusedPersonInput = e.target.id;
+      }
+    });
+
+    function pickQuickPerson(name) {
+      const el = document.getElementById(lastFocusedPersonInput || "fAssignee");
+      if (el) el.value = name;
     }
 
-    function clearAssigneeInput() {
-      document.getElementById("assignInput").value = "";
-      document.getElementById("assignInput").focus();
+    function clearModalFields() {
+      document.getElementById("fAssignee").value = "";
+      document.getElementById("fPlanDate").value = "";
+      document.getElementById("fActualDate").value = "";
+      document.getElementById("fVerifier").value = "";
+      document.getElementById("fVerifyDate").value = "";
+      setModalStatus("unresolved");
     }
 
     function closeAssignModal() {
@@ -2670,17 +3043,24 @@
       editingItemId = null;
     }
 
-    function saveAssignee() {
+    function saveTrackInfo() {
       if (!editingItemId) return;
       const item = getAllItems().find(i => i.id === editingItemId);
       if (!item) return;
-      item.assignee = document.getElementById("assignInput").value.trim();
+
+      item.status = modalStatus;
+      item.assignee = document.getElementById("fAssignee").value.trim();
+      item.planDate = document.getElementById("fPlanDate").value.trim();
+      item.actualDate = document.getElementById("fActualDate").value.trim();
+      item.verifier = document.getElementById("fVerifier").value.trim();
+      item.verifyDate = document.getElementById("fVerifyDate").value.trim();
 
       try {
         const saved = {};
         getAllItems().forEach(it => {
-          const cur = (it.assignee || "").trim();
-          if (cur !== (BASE_ASSIGNEES[it.id] || "")) {
+          const cur = snapshotItem(it);
+          const base = BASE_TRACK[it.id];
+          if (base && !isSameTrack(cur, base)) {
             saved[it.id] = cur;
           }
         });
@@ -2688,18 +3068,26 @@
       } catch (e) {}
 
       closeAssignModal();
+      updateMetrics();
       rebuildDates();
       render();
       updateSyncDock();
     }
 
     function buildSyncText() {
-      const lines = ["请帮我把以下执行人更新到线上链接："];
-      getAllItems().forEach(it => {
-        const cur = (it.assignee || "").trim();
-        if (cur || cur !== (BASE_ASSIGNEES[it.id] || "")) {
-          lines.push(`${it.id} = ${cur || "（取消分配）"}`);
-        }
+      const changed = getModifiedTracks();
+      const lines = ["请帮我把以下排期与验收标注更新到线上链接："];
+      changed.forEach(c => {
+        const parts = [
+          c.id,
+          `状态：${c.status === "resolved" ? "已解决" : "未解决"}`,
+          `执行人：${c.assignee || "空"}`,
+          `计划完成：${c.planDate || "空"}`,
+          `实际完成：${c.actualDate || "空"}`,
+          `验收人：${c.verifier || "空"}`,
+          `验收时间：${c.verifyDate || "空"}`
+        ];
+        lines.push(parts.join(" | "));
       });
       return lines.join("\n");
     }
@@ -2730,19 +3118,23 @@
     }
 
     function downloadAssigneeTxt() {
+      const formatRow = it => {
+        const s = snapshotItem(it);
+        return `${it.id} | 状态：${s.status === "resolved" ? "已解决" : "未解决"} | 执行人：${s.assignee} | 计划完成：${s.planDate} | 实际完成：${s.actualDate} | 验收人：${s.verifier} | 验收时间：${s.verifyDate}`;
+      };
       const lines = [
-        "# 森伟 GEO 问题汇总 · 执行人设置（保存后告诉我「更新到链接」即可同步线上）",
+        "# 森伟 GEO 问题汇总 · 排期与验收记录（保存后告诉我「更新到链接」即可同步线上）",
         "",
         "【一、写文章问题】",
-        ...DATA.articleIssues.map(it => `${it.id} = ${(it.assignee || "").trim()} \t# ${it.title}`),
+        ...DATA.articleIssues.map(formatRow),
         "",
         "【二、GEO 系统问题】",
-        ...DATA.systemIssues.map(it => `${it.id} = ${(it.assignee || "").trim()} \t# ${it.title}`)
+        ...DATA.systemIssues.map(formatRow)
       ];
       const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "执行人设置.txt";
+      a.download = "排期与验收设置.txt";
       a.click();
       URL.revokeObjectURL(a.href);
     }
@@ -2750,8 +3142,12 @@
     function resetLocalAssignees() {
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       getAllItems().forEach(it => {
-        it.assignee = BASE_ASSIGNEES[it.id] || "";
+        const base = BASE_TRACK[it.id];
+        if (base) {
+          TRACK_FIELDS.forEach(k => (it[k] = base[k]));
+        }
       });
+      updateMetrics();
       rebuildDates();
       render();
       updateSyncDock();
