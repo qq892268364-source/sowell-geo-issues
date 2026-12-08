@@ -730,13 +730,14 @@
       flex-direction: column;
       gap: 3px;
       cursor: pointer;
-      padding: 4px 6px;
-      margin: -4px -6px;
-      border-radius: 10px;
-      transition: background 0.16s;
+      padding: 6px 10px;
+      margin: -6px -10px;
+      border-radius: 12px;
+      transition: background 0.16s, color 0.16s;
     }
 
     .meta-cell:hover { background: var(--control-bg); }
+    .meta-cell:hover .meta-v { color: var(--accent-link); }
 
     .meta-k {
       font-size: 11.5px;
@@ -753,12 +754,45 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+      transition: color 0.16s;
     }
 
     .meta-v.empty {
-      color: var(--text-4);
-      font-weight: 400;
+      color: var(--text-3);
+      font-weight: 450;
+      font-size: 13px;
     }
+
+    .meta-v.empty::before {
+      content: "+";
+      font-weight: 600;
+      opacity: 0.55;
+      margin-right: -2px;
+    }
+
+    .card-top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quick-done-btn {
+      border: 1px solid rgba(48, 209, 88, 0.30);
+      background: var(--green-bg);
+      color: var(--green-text);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.16s, transform 0.14s var(--ease-out);
+    }
+
+    .quick-done-btn:hover { background: rgba(48, 209, 88, 0.22); }
+    .quick-done-btn:active { transform: scale(0.96); }
 
     .due-tag {
       font-size: 11px;
@@ -1429,7 +1463,7 @@
         <div class="field-grid">
           <div class="field">
             <label for="fStatus">当前状态</label>
-            <select id="fStatus">
+            <select id="fStatus" onchange="onStatusFieldChange()">
               <option value="unresolved">未解决</option>
               <option value="resolved">已解决</option>
             </select>
@@ -1461,7 +1495,7 @@
         <div class="field-grid">
           <div class="field">
             <label for="fVerifier">验收人</label>
-            <input type="text" id="fVerifier" placeholder="填写验收人姓名" />
+            <input type="text" id="fVerifier" placeholder="填写验收人姓名" oninput="onVerifierInput()" />
           </div>
           <div class="field">
             <label for="fVerifyDate">验收时间</label>
@@ -2034,7 +2068,10 @@
                     <span class="card-date">${esc(item.date)}</span>
                     ${item._edited ? `<span class="edited-badge">已标注</span>` : ""}
                   </div>
-                  <button type="button" class="edit-btn" onclick="openModal('${esc(item.id)}')">标注进度 ›</button>
+                  <div class="card-top-actions">
+                    ${!resolved ? `<button type="button" class="quick-done-btn" onclick="quickMarkDone('${esc(item.id)}')" title="一键标为已解决并自动填入今日为实际完成时间">✓ 标记完成</button>` : ""}
+                    <button type="button" class="edit-btn" onclick="openModal('${esc(item.id)}')">标注进度 ›</button>
+                  </div>
                 </div>
 
                 <h2 class="card-title">${esc(item.title)}</h2>
@@ -2059,25 +2096,25 @@
             </div>
 
             <div class="card-meta-footer">
-              <div class="meta-cell" onclick="openModal('${esc(item.id)}')" title="点击修改">
+              <div class="meta-cell" onclick="openModal('${esc(item.id)}', 'fAssignee')" title="点击设置执行人">
                 <span class="meta-k">执行人</span>
                 <span class="meta-v ${item.assignee ? "" : "empty"}">${esc(item.assignee || "待分配")}</span>
               </div>
-              <div class="meta-cell" onclick="openModal('${esc(item.id)}')" title="点击修改">
+              <div class="meta-cell" onclick="openModal('${esc(item.id)}', 'fPlan')" title="点击设置计划完成时间">
                 <span class="meta-k">计划完成时间</span>
-                <span class="meta-v ${item.planDate ? "" : "empty"}">${esc(shortDate(item.planDate) || "—")} ${getDueTag(item.planDate, item.status)}</span>
+                <span class="meta-v ${item.planDate ? "" : "empty"}">${esc(shortDate(item.planDate) || "设日期")} ${getDueTag(item.planDate, item.status)}</span>
               </div>
-              <div class="meta-cell" onclick="openModal('${esc(item.id)}')" title="点击修改">
+              <div class="meta-cell" onclick="openModal('${esc(item.id)}', 'fActual')" title="点击填写实际完成时间">
                 <span class="meta-k">实际完成时间</span>
-                <span class="meta-v ${item.actualDate ? "" : "empty"}">${esc(shortDate(item.actualDate) || "—")}</span>
+                <span class="meta-v ${item.actualDate ? "" : "empty"}">${esc(shortDate(item.actualDate) || "待完成")}</span>
               </div>
-              <div class="meta-cell" onclick="openModal('${esc(item.id)}')" title="点击修改">
+              <div class="meta-cell" onclick="openModal('${esc(item.id)}', 'fVerifier')" title="点击填写验收人">
                 <span class="meta-k">验收人</span>
-                <span class="meta-v ${item.verifier ? "" : "empty"}">${esc(item.verifier || "—")}</span>
+                <span class="meta-v ${item.verifier ? "" : "empty"}">${esc(item.verifier || "去验收")}</span>
               </div>
-              <div class="meta-cell" onclick="openModal('${esc(item.id)}')" title="点击修改">
+              <div class="meta-cell" onclick="openModal('${esc(item.id)}', 'fVerifyDate')" title="点击填写验收时间">
                 <span class="meta-k">验收时间</span>
-                <span class="meta-v ${item.verifyDate ? "" : "empty"}">${esc(shortDate(item.verifyDate) || "—")}</span>
+                <span class="meta-v ${item.verifyDate ? "" : "empty"}">${esc(shortDate(item.verifyDate) || "待验收")}</span>
               </div>
             </div>
           </article>
@@ -2147,7 +2184,46 @@
     }
 
     // ==================== 标注弹窗与同步 ====================
-    function openModal(id) {
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function quickMarkDone(id) {
+      const base = findBaseItem(id);
+      if (!base) return;
+      const item = getMergedItem(base);
+      const today = getTodayStr();
+      overrides[id] = {
+        status: "resolved",
+        assignee: item.assignee || "",
+        planDate: item.planDate || "",
+        actualDate: item.actualDate || today,
+        verifier: item.verifier || "",
+        verifyDate: item.verifyDate || ""
+      };
+      saveOverrides();
+      rebuildFilters();
+      render();
+      showToast(`${id} 已标记为已解决，并自动填入今日为实际完成时间`);
+    }
+
+    function onStatusFieldChange() {
+      if (document.getElementById("fStatus").value === "resolved" && !document.getElementById("fActual").value) {
+        document.getElementById("fActual").value = getTodayStr();
+      }
+    }
+
+    function onVerifierInput() {
+      if (document.getElementById("fVerifier").value.trim() && !document.getElementById("fVerifyDate").value) {
+        document.getElementById("fVerifyDate").value = getTodayStr();
+      }
+    }
+
+    function openModal(id, focusField) {
       const base = findBaseItem(id);
       if (!base) return;
       const item = getMergedItem(base);
@@ -2162,6 +2238,12 @@
       document.getElementById("fVerifyDate").value = item.verifyDate || "";
       document.getElementById("editModal").classList.add("open");
       document.body.style.overflow = "hidden";
+      if (focusField) {
+        setTimeout(() => {
+          const el = document.getElementById(focusField);
+          if (el) el.focus();
+        }, 120);
+      }
     }
 
     function closeModal() {
@@ -2171,11 +2253,7 @@
     }
 
     function setToday(inputId) {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      document.getElementById(inputId).value = `${y}-${m}-${d}`;
+      document.getElementById(inputId).value = getTodayStr();
     }
 
     function saveModal() {
