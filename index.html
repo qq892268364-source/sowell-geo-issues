@@ -664,12 +664,188 @@
       background: var(--apple-blue-soft);
       color: var(--apple-blue);
       white-space: nowrap;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s var(--spring);
+    }
+
+    .assignee-pill:hover {
+      background: var(--apple-blue);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .assignee-pill:active {
+      transform: scale(0.96);
     }
 
     .assignee-pill.unassigned {
       background: var(--bg-pill-track);
-      color: var(--ink-3);
+      color: var(--ink-2);
       font-weight: 500;
+      border: 1px dashed var(--hairline-strong);
+    }
+
+    .assignee-pill.unassigned:hover {
+      background: var(--apple-blue-soft);
+      color: var(--apple-blue);
+      border-color: var(--apple-blue);
+    }
+
+    /* 苹果风分配执行人弹窗 */
+    .assign-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: saturate(160%) blur(20px);
+      -webkit-backdrop-filter: saturate(160%) blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s var(--spring);
+    }
+
+    .assign-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .assign-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.28);
+      transform: scale(0.94);
+      transition: transform 0.28s var(--spring);
+    }
+
+    .assign-modal.open .assign-card {
+      transform: scale(1);
+    }
+
+    .assign-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .assign-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-1);
+    }
+
+    .assign-sub {
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .assign-input {
+      width: 100%;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-card-solid);
+      color: var(--ink-1);
+      padding: 0 14px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    .assign-input:focus {
+      border-color: var(--apple-blue);
+      box-shadow: 0 0 0 3.5px rgba(0, 113, 227, 0.2);
+    }
+
+    .quick-names {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .quick-name-chip {
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-card-solid);
+      color: var(--ink-1);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .quick-name-chip:hover {
+      background: var(--apple-blue-soft);
+      border-color: var(--apple-blue);
+      color: var(--apple-blue);
+    }
+
+    .assign-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* 底部悬浮同步条（有本机分配修改时自动弹出） */
+    .sync-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(120px);
+      z-index: 200;
+      max-width: calc(100vw - 28px);
+      background: var(--bg-glass-strong);
+      backdrop-filter: saturate(190%) blur(28px);
+      -webkit-backdrop-filter: saturate(190%) blur(28px);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.16);
+      border-radius: 999px;
+      padding: 10px 16px 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.34s var(--spring), opacity 0.28s ease;
+    }
+
+    .sync-dock.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sync-dock-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-1);
+      white-space: nowrap;
+    }
+
+    .sync-dock-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .status-dot {
@@ -1457,6 +1633,34 @@
     </div>
   </div>
 
+  <!-- 7. 分配执行人弹窗 -->
+  <div class="assign-modal" id="assignModal" onclick="closeAssignModal()">
+    <div class="assign-card" onclick="event.stopPropagation()">
+      <div class="assign-head">
+        <span class="assign-title">分配执行人</span>
+        <button class="ql-close" onclick="closeAssignModal()">×</button>
+      </div>
+      <div class="assign-sub" id="assignTargetInfo"></div>
+      <input class="assign-input" id="assignInput" type="text" placeholder="输入执行人姓名（留空表示取消分配）" onkeydown="if(event.key==='Enter') saveAssignee()" />
+      <div class="quick-names" id="quickNames"></div>
+      <div class="assign-actions">
+        <button class="btn-pill ghost" onclick="clearAssigneeInput()">清空</button>
+        <button class="btn-pill ghost" onclick="closeAssignModal()">取消</button>
+        <button class="btn-pill primary" onclick="saveAssignee()">确定分配</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. 底部悬浮同步条 -->
+  <div class="sync-dock" id="syncDock">
+    <span class="sync-dock-text" id="syncDockText">已修改执行人</span>
+    <div class="sync-dock-btns">
+      <button class="btn-pill primary" id="copySyncBtn" onclick="copyAssigneeList()">一键复制发给助手同步</button>
+      <button class="btn-pill ghost" onclick="downloadAssigneeTxt()">下载设置文件</button>
+      <button class="btn-pill ghost" onclick="resetLocalAssignees()">撤销修改</button>
+    </div>
+  </div>
+
   <script>
     function makeMockScreen(windowTitle, badgeText, badgeColor, headline, detail, isSuccess) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
@@ -1934,13 +2138,14 @@
       `;
     }
 
-    function renderAssigneeBadge(assignee) {
-      const name = (assignee || "").trim();
+    function renderAssigneeBadge(item) {
+      const name = (item.assignee || "").trim();
       const userSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
+      const editSvg = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`;
       if (name) {
-        return `<span class="assignee-pill">${userSvg}执行人：${esc(name)}</span>`;
+        return `<button type="button" class="assignee-pill" title="点击修改执行人" onclick="openAssignModal('${esc(item.id)}')">${userSvg}执行人：${esc(name)} ${editSvg}</button>`;
       }
-      return `<span class="assignee-pill unassigned">${userSvg}待分配执行人</span>`;
+      return `<button type="button" class="assignee-pill unassigned" title="点击分配执行人" onclick="openAssignModal('${esc(item.id)}')">${userSvg}+ 分配执行人</button>`;
     }
 
     function render() {
@@ -1978,7 +2183,7 @@
                     <span class="status-badge ${isRes ? "resolved" : "unresolved"}">
                       <span class="status-dot"></span>${isRes ? "已解决" : "未解决"}
                     </span>
-                    ${renderAssigneeBadge(item.assignee)}
+                    ${renderAssigneeBadge(item)}
                     ${item.id ? `<span class="meta-text" style="font-weight:600;">${esc(item.id)}</span>` : ""}
                     <span class="meta-text">${esc(item.date)}</span>
                     ${item.reporter ? `<span class="meta-text">· ${esc(item.reporter)} 反馈</span>` : ""}
@@ -2021,7 +2226,7 @@
                     <span class="status-badge ${isRes ? "resolved" : "unresolved"}">
                       <span class="status-dot"></span>${isRes ? "已解决" : "未解决"}
                     </span>
-                    ${renderAssigneeBadge(item.assignee)}
+                    ${renderAssigneeBadge(item)}
                     ${item.id ? `<span class="meta-text" style="font-weight:600;">${esc(item.id)}</span>` : ""}
                     <span class="meta-text">${esc(item.date)}</span>
                     ${item.reporter ? `<span class="meta-text">· ${esc(item.reporter)} 反馈</span>` : ""}
@@ -2070,7 +2275,7 @@
               <div>
                 <div style="font-weight:600;color:var(--ink-1);margin-bottom:4px;">${esc(item.title)}</div>
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  ${renderAssigneeBadge(item.assignee)}
+                  ${renderAssigneeBadge(item)}
                   ${item.articleUrl ? `<a href="${esc(item.articleUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:var(--apple-blue);text-decoration:none;">打开文章链接 ↗</a>` : ""}
                 </div>
               </div>
@@ -2114,14 +2319,185 @@
       document.getElementById("quicklook").classList.remove("open");
     }
 
+    // ==================== 本机直接分配执行人 & 一键同步工具 ====================
+    const STORAGE_KEY = "sowell_geo_assignees_v1";
+    const BASE_ASSIGNEES = {};
+    let editingItemId = null;
+
+    function getAllItems() {
+      return [...DATA.articleIssues, ...DATA.systemIssues];
+    }
+
+    function initLocalAssignees() {
+      getAllItems().forEach(it => {
+        BASE_ASSIGNEES[it.id] = (it.assignee || "").trim();
+      });
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        getAllItems().forEach(it => {
+          if (Object.prototype.hasOwnProperty.call(saved, it.id)) {
+            it.assignee = saved[it.id];
+          }
+        });
+      } catch (e) {}
+      updateSyncDock();
+    }
+
+    function getModifiedAssignees() {
+      const changed = [];
+      getAllItems().forEach(it => {
+        const cur = (it.assignee || "").trim();
+        const base = BASE_ASSIGNEES[it.id] || "";
+        if (cur !== base) {
+          changed.push({ id: it.id, assignee: cur, title: it.title });
+        }
+      });
+      return changed;
+    }
+
+    function updateSyncDock() {
+      const changed = getModifiedAssignees();
+      const dock = document.getElementById("syncDock");
+      if (changed.length > 0) {
+        document.getElementById("syncDockText").textContent = `已分配/修改 ${changed.length} 条执行人（同步后全员可见）`;
+        dock.classList.add("show");
+      } else {
+        dock.classList.remove("show");
+      }
+    }
+
+    function openAssignModal(itemId) {
+      const item = getAllItems().find(i => i.id === itemId);
+      if (!item) return;
+      editingItemId = itemId;
+      document.getElementById("assignTargetInfo").textContent = `${item.id} · ${item.title}`;
+      const input = document.getElementById("assignInput");
+      input.value = (item.assignee || "").trim();
+
+      const names = [...new Set(getAllItems().map(i => (i.assignee || "").trim()).filter(Boolean))];
+      const qBox = document.getElementById("quickNames");
+      qBox.innerHTML = names.length
+        ? names.map(n => `<button type="button" class="quick-name-chip" onclick="pickQuickName('${esc(n)}')">${esc(n)}</button>`).join("")
+        : `<span style="font-size:12px;color:var(--ink-3);">输入姓名确定后，这里会自动记住常用执行人方便下次一键点选</span>`;
+
+      document.getElementById("assignModal").classList.add("open");
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function pickQuickName(name) {
+      document.getElementById("assignInput").value = name;
+      saveAssignee();
+    }
+
+    function clearAssigneeInput() {
+      document.getElementById("assignInput").value = "";
+      document.getElementById("assignInput").focus();
+    }
+
+    function closeAssignModal() {
+      document.getElementById("assignModal").classList.remove("open");
+      editingItemId = null;
+    }
+
+    function saveAssignee() {
+      if (!editingItemId) return;
+      const item = getAllItems().find(i => i.id === editingItemId);
+      if (!item) return;
+      item.assignee = document.getElementById("assignInput").value.trim();
+
+      try {
+        const saved = {};
+        getAllItems().forEach(it => {
+          const cur = (it.assignee || "").trim();
+          if (cur !== (BASE_ASSIGNEES[it.id] || "")) {
+            saved[it.id] = cur;
+          }
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      } catch (e) {}
+
+      closeAssignModal();
+      rebuildDates();
+      render();
+      updateSyncDock();
+    }
+
+    function buildSyncText() {
+      const lines = ["请帮我把以下执行人更新到线上链接："];
+      getAllItems().forEach(it => {
+        const cur = (it.assignee || "").trim();
+        if (cur || cur !== (BASE_ASSIGNEES[it.id] || "")) {
+          lines.push(`${it.id} = ${cur || "（取消分配）"}`);
+        }
+      });
+      return lines.join("\n");
+    }
+
+    function copyAssigneeList() {
+      const text = buildSyncText();
+      const btn = document.getElementById("copySyncBtn");
+      const done = () => {
+        const old = btn.textContent;
+        btn.textContent = "已复制！去粘贴发给我即可 ✓";
+        setTimeout(() => (btn.textContent = old), 2400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function downloadAssigneeTxt() {
+      const lines = [
+        "# 森伟 GEO 问题汇总 · 执行人设置（保存后告诉我「更新到链接」即可同步线上）",
+        "",
+        "【一、写文章问题】",
+        ...DATA.articleIssues.map(it => `${it.id} = ${(it.assignee || "").trim()} \t# ${it.title}`),
+        "",
+        "【二、GEO 系统问题】",
+        ...DATA.systemIssues.map(it => `${it.id} = ${(it.assignee || "").trim()} \t# ${it.title}`)
+      ];
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "执行人设置.txt";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function resetLocalAssignees() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      getAllItems().forEach(it => {
+        it.assignee = BASE_ASSIGNEES[it.id] || "";
+      });
+      rebuildDates();
+      render();
+      updateSyncDock();
+    }
+
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeQuickLook();
+      if (e.key === "Escape") {
+        closeQuickLook();
+        closeAssignModal();
+      }
     });
 
     window.addEventListener("resize", () => requestAnimationFrame(updateAllThumbs));
     window.addEventListener("orientationchange", () => setTimeout(updateAllThumbs, 120));
     window.addEventListener("load", () => requestAnimationFrame(updateAllThumbs));
 
+    initLocalAssignees();
     updateMetrics();
     switchSection(DATA.articleIssues.length > 0 ? "article" : (DATA.systemIssues.length > 0 ? "system" : "article"));
   </script>
