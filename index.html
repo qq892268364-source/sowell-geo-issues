@@ -715,30 +715,72 @@
       margin-bottom: 3px;
     }
 
-    /* 5-Column Executive Metadata Footer */
+    /* Apple Store-Inspired 3-Stage Executive Milestone Rail */
     .card-meta-footer {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--hairline);
+      margin-top: 24px;
+      padding: 16px 22px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1px solid var(--hairline);
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: minmax(0, 1.25fr) 1fr minmax(0, 1fr) 1fr minmax(0, 1fr);
+      align-items: center;
+      gap: 0 12px;
     }
 
-    .meta-cell {
+    .ms-step {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .ms-node {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      transition: all 0.25s var(--ease-out);
+    }
+
+    .ms-node.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 0 4px var(--accent-bg);
+    }
+
+    .ms-node.done {
+      background: var(--green);
+      color: #ffffff;
+      box-shadow: 0 0 0 4px var(--green-bg);
+    }
+
+    .ms-node.pending {
+      background: var(--surface);
+      border: 1.5px solid var(--hairline-2);
+      color: var(--text-4);
+    }
+
+    .ms-info {
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
 
-    .meta-k {
-      font-size: 11.5px;
-      font-weight: 500;
+    .ms-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
       color: var(--text-3);
-      letter-spacing: 0.01em;
     }
 
-    .meta-v {
+    .ms-val {
       font-size: 13.5px;
       font-weight: 600;
       color: var(--text);
@@ -747,11 +789,60 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+      line-height: 1.3;
     }
 
-    .meta-v.empty {
-      color: var(--text-4);
-      font-weight: 400;
+    .ms-val.muted {
+      color: var(--text-3);
+      font-weight: 500;
+      font-size: 13px;
+    }
+
+    .ms-sub {
+      font-size: 12px;
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ms-avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--text);
+      color: var(--surface);
+      font-size: 10.5px;
+      font-weight: 650;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ms-rail {
+      height: 2px;
+      border-radius: var(--r-pill);
+      background: var(--hairline-2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ms-rail.filled {
+      background: var(--green);
+    }
+
+    .ms-rail.active-half::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 45%;
+      border-radius: var(--r-pill);
+      background: linear-gradient(90deg, var(--accent), rgba(0, 113, 227, 0.15));
     }
 
     .card-top-actions {
@@ -1300,7 +1391,8 @@
       .toolbar-right { width: 100%; }
       .search-box { flex: 1; }
       .search-input, .search-input:focus { width: 100%; }
-      .card-meta-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+      .card-meta-footer { grid-template-columns: 1fr; gap: 14px; padding: 14px 16px; }
+      .ms-rail { display: none; }
       .compact-row { grid-template-columns: 1fr; gap: 6px; padding: 14px 18px; }
       .hide-sm { display: none !important; }
       .field-grid { grid-template-columns: 1fr; }
@@ -2080,25 +2172,60 @@
             </div>
 
             <div class="card-meta-footer">
-              <div class="meta-cell">
-                <span class="meta-k">执行人</span>
-                <span class="meta-v ${item.assignee ? "" : "empty"}">${esc(item.assignee || "—")}</span>
+              <div class="ms-step">
+                <div class="ms-node ${resolved ? "done" : "active"}">
+                  ${resolved
+                    ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+                    : `1`}
+                </div>
+                <div class="ms-info">
+                  <span class="ms-label">执行负责</span>
+                  <div class="ms-val">
+                    ${item.assignee ? `<span class="ms-avatar">${esc(item.assignee.slice(0, 1))}</span><span>${esc(item.assignee)}</span>` : `<span class="ms-val muted">待分配</span>`}
+                  </div>
+                  <div class="ms-sub">
+                    <span>计划 ${esc(shortDate(item.planDate) || "未定")}</span>
+                    ${getDueTag(item.planDate, item.status)}
+                  </div>
+                </div>
               </div>
-              <div class="meta-cell">
-                <span class="meta-k">计划完成时间</span>
-                <span class="meta-v ${item.planDate ? "" : "empty"}">${esc(shortDate(item.planDate) || "—")} ${getDueTag(item.planDate, item.status)}</span>
+
+              <div class="ms-rail ${resolved ? "filled" : "active-half"}"></div>
+
+              <div class="ms-step">
+                <div class="ms-node ${resolved ? "done" : "pending"}">
+                  ${resolved
+                    ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+                    : `2`}
+                </div>
+                <div class="ms-info">
+                  <span class="ms-label">实际完成</span>
+                  <div class="ms-val ${resolved || item.actualDate ? "" : "muted"}">
+                    ${item.actualDate ? esc(shortDate(item.actualDate)) : (resolved ? "已完成" : "推进中")}
+                  </div>
+                  <div class="ms-sub">
+                    <span>${resolved ? "技术已闭环" : "等待完成回填"}</span>
+                  </div>
+                </div>
               </div>
-              <div class="meta-cell">
-                <span class="meta-k">实际完成时间</span>
-                <span class="meta-v ${item.actualDate ? "" : "empty"}">${esc(shortDate(item.actualDate) || "—")}</span>
-              </div>
-              <div class="meta-cell">
-                <span class="meta-k">验收人</span>
-                <span class="meta-v ${item.verifier ? "" : "empty"}">${esc(item.verifier || "—")}</span>
-              </div>
-              <div class="meta-cell">
-                <span class="meta-k">验收时间</span>
-                <span class="meta-v ${item.verifyDate ? "" : "empty"}">${esc(shortDate(item.verifyDate) || "—")}</span>
+
+              <div class="ms-rail ${(item.verifier || item.verifyDate) ? "filled" : (resolved ? "active-half" : "")}"></div>
+
+              <div class="ms-step">
+                <div class="ms-node ${(item.verifier || item.verifyDate) ? "done" : "pending"}">
+                  ${(item.verifier || item.verifyDate)
+                    ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+                    : `3`}
+                </div>
+                <div class="ms-info">
+                  <span class="ms-label">复测验收</span>
+                  <div class="ms-val ${item.verifier ? "" : "muted"}">
+                    ${item.verifier ? `<span class="ms-avatar">${esc(item.verifier.slice(0, 1))}</span><span>${esc(item.verifier)}</span>` : "待验收"}
+                  </div>
+                  <div class="ms-sub">
+                    <span>${item.verifyDate ? "验收于 " + esc(shortDate(item.verifyDate)) : (resolved ? "可安排复测" : "完成后验收")}</span>
+                  </div>
+                </div>
               </div>
             </div>
           </article>
