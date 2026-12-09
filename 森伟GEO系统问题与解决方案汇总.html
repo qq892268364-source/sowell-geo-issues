@@ -241,6 +241,8 @@
     .pill-btn:active { transform: scale(0.96); }
     .pill-btn.icon-only { width: 32px; padding: 0; }
 
+    body:not(.is-admin) .admin-only { display: none !important; }
+
     .pill-btn.add-btn {
       background: var(--text);
       color: var(--surface);
@@ -249,6 +251,29 @@
     }
 
     .pill-btn.add-btn:hover { opacity: 0.88; background: var(--text); }
+
+    .admin-pill-active {
+      background: var(--green-bg) !important;
+      color: var(--green-text) !important;
+      font-weight: 600 !important;
+      padding: 0 12px !important;
+      width: auto !important;
+    }
+
+    .foot-link {
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      margin-left: 8px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: color 0.16s, background 0.16s;
+    }
+
+    .foot-link:hover { color: var(--text); background: var(--control-bg); }
 
     .gh-dot {
       width: 7px;
@@ -1580,12 +1605,15 @@
       </div>
 
       <div class="nav-right">
-        <button type="button" class="pill-btn add-btn" onclick="openAddModal()">+ 新增问题</button>
+        <button type="button" class="pill-btn add-btn admin-only" onclick="openAddModal()">+ 新增问题</button>
         <button type="button" class="pill-btn hide-sm" onclick="toggleViewMode()">
           <span id="viewBtnLabel">极简清单</span>
         </button>
         <button type="button" class="pill-btn icon-only" id="themeBtn" onclick="toggleTheme()" aria-label="切换浅色或深色外观" title="切换外观">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="pill-btn icon-only" id="adminBtn" onclick="openAdminModal()" aria-label="管理员账号" title="管理员登录">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </button>
       </div>
     </div>
@@ -1663,7 +1691,8 @@
     <section id="issueContainer" aria-live="polite"></section>
 
     <footer class="page-foot">
-      森伟 GEO 系统质量追踪报告 · 页内标注自动保存在本地浏览器，点底部「一键复制发给助手同步」即可更新至线上链接
+      <span>森伟 GEO 系统质量追踪报告</span>
+      <button type="button" class="foot-link" id="footAdminBtn" onclick="openAdminModal()">· 管理员登录</button>
     </footer>
   </main>
 
@@ -1726,13 +1755,10 @@
       </div>
 
       <div class="modal-foot">
-        <div style="display:flex;gap:12px;align-items:center;">
-          <button type="button" class="btn-text-danger" onclick="resetSingleOverride()">恢复默认</button>
-          <button type="button" class="btn-text-danger" id="deleteIssueBtn" onclick="deleteCurrentIssue()">删除此条</button>
-        </div>
+        <button type="button" class="btn-text-danger" id="deleteIssueBtn" onclick="deleteCurrentIssue()">删除此条</button>
         <div style="display:flex;gap:8px;">
           <button type="button" class="btn-secondary" onclick="closeModal()">取消</button>
-          <button type="button" class="btn-primary" id="saveModalBtn" onclick="saveModal()">保存标注</button>
+          <button type="button" class="btn-primary" id="saveModalBtn" onclick="saveModal()">保存并同步</button>
         </div>
       </div>
     </div>
@@ -1744,7 +1770,7 @@
       <div class="modal-head">
         <div>
           <h3 id="addModalTitle">新增问题</h3>
-          <p id="addModalSub">录入完成后点底部「保存到本地文件夹」，再告诉我「上传GitHub」即可同步给所有人</p>
+          <p id="addModalSub">发布后自动上传截图并同步到线上链接</p>
         </div>
         <button type="button" class="modal-close" onclick="closeAddModal()" aria-label="关闭">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -1803,7 +1829,7 @@
           <label>附带截图（选填，支持多张或直接 Ctrl+V 粘贴截图）</label>
           <div class="upload-zone" id="uploadZone" onclick="document.getElementById('addFilesInput').click()">
             <p>点击选择图片，或直接拖拽 / <strong>Ctrl + V 粘贴截图</strong>到这里</p>
-            <small>支持 JPG / PNG / WebP，保存到本地文件夹时自动写入 images 目录</small>
+            <small>支持 JPG / PNG / WebP，发布时自动同步到 GitHub 线上仓库</small>
             <input type="file" id="addFilesInput" accept="image/*" multiple style="display:none;" onchange="handleAddFiles(this.files)" />
           </div>
           <div class="upload-list" id="uploadList"></div>
@@ -1811,10 +1837,50 @@
       </div>
 
       <div class="modal-foot">
-        <span style="font-size:12px;color:var(--text-3);">无需配置任何令牌</span>
+        <span style="font-size:12px;color:var(--text-3);">当前管理员：石子平</span>
         <div style="display:flex;gap:8px;">
           <button type="button" class="btn-secondary" onclick="closeAddModal()">取消</button>
-          <button type="button" class="btn-primary" id="submitAddBtn" onclick="submitNewIssue()">保存问题</button>
+          <button type="button" class="btn-primary" id="submitAddBtn" onclick="submitNewIssue()">发布上线</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5C. Admin Account Login Modal (仅限石子平) -->
+  <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this)closeAdminModal()">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="adminModalTitle">管理员账号管理</h3>
+          <p id="adminModalSub">仅限「石子平」账号直连 GitHub 管理与发布，其他人员默认只读浏览</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeAdminModal()" aria-label="关闭">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field">
+          <label for="adminAccountInput">管理员账号</label>
+          <input type="text" id="adminAccountInput" value="石子平" placeholder="请输入管理员姓名" />
+        </div>
+
+        <div class="field">
+          <label for="adminTokenInput">GitHub 直连密钥（仅石子平持有）</label>
+          <input type="password" id="adminTokenInput" placeholder="粘贴 ghp_ 或 github_pat_ 密钥" />
+        </div>
+
+        <div class="gh-guide">
+          首次登录获取直连密钥（只需一次，之后自动保持登录）：<br/>
+          点此 <a href="https://github.com/settings/tokens/new?description=SowellGEO%20Admin&scopes=public_repo" target="_blank" rel="noopener noreferrer">一键前往 GitHub 生成密钥 ›</a> → 滑到底部点绿色 <strong>Generate token</strong> → 复制粘贴到上方即可。
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn-text-danger" id="logoutBtn" onclick="adminLogout()">退出登录</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-secondary" onclick="closeAdminModal()">取消</button>
+          <button type="button" class="btn-primary" id="adminLoginBtn" onclick="adminLogin()">登录并直连</button>
         </div>
       </div>
     </div>
@@ -1835,18 +1901,6 @@
       <img id="lbImg" src="" alt="放大预览" />
     </div>
     <div class="lb-caption" id="lbCaption"></div>
-  </div>
-
-  <!-- 7. Floating Sync Bar -->
-  <div class="sync-bar" id="syncBar">
-    <div class="sync-info">
-      有 <strong id="syncCount">0</strong> 处新录入/修改，保存到本地文件夹后对我说「上传GitHub」即可同步线上
-    </div>
-    <div class="sync-actions">
-      <button type="button" class="sync-chip solid" id="saveFolderBtn" onclick="saveToLocalFolder()">保存到本地文件夹</button>
-      <button type="button" class="sync-chip hide-sm" onclick="downloadDataJson()">下载 data.json</button>
-      <button type="button" class="sync-chip" onclick="clearAllDrafts()">撤销</button>
-    </div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -2346,7 +2400,7 @@
               </div>
               <div class="compact-actions">
                 ${hasMedia && !isVideo(item.images[0]) ? `<button type="button" class="pill-btn" onclick="openLightbox('${esc(item.id)}', 0)">截图 (${item.images.length})</button>` : ""}
-                <button type="button" class="edit-btn" onclick="openModal('${esc(item.id)}')">标注进度 ›</button>
+                <button type="button" class="edit-btn admin-only" onclick="openModal('${esc(item.id)}')">标注进度 ›</button>
               </div>
             </article>
           `;
@@ -2374,7 +2428,7 @@
                     <span class="card-date">${esc(item.date)}</span>
                     ${item._edited ? `<span class="edited-badge">已标注</span>` : ""}
                   </div>
-                  <div class="card-top-actions">
+                  <div class="card-top-actions admin-only">
                     ${!resolved ? `<button type="button" class="quick-done-btn" onclick="quickMarkDone('${esc(item.id)}')" title="一键标为已解决并自动填入今日为实际完成时间">✓ 标记完成</button>` : ""}
                     <button type="button" class="edit-btn" onclick="openModal('${esc(item.id)}')">标注进度 ›</button>
                   </div>
@@ -2524,37 +2578,152 @@
       document.body.style.overflow = "";
     }
 
-    // ==================== 本地文件夹直写与草稿管理（免令牌） ====================
-    const DRAFT_KEY = "sowell_geo_draft_v2";
+    // ==================== 账号权限管理（仅石子平可 GitHub 直连） ====================
+    const ALLOWED_ADMIN = "石子平";
+    const GH_OWNER = "qq892268364-source";
+    const GH_REPO = "sowell-geo-issues";
+    const GH_BRANCH = "main";
+    const ADMIN_AUTH_KEY = "sowell_geo_admin_v1";
     let pendingUploads = [];
-    let pendingImageBlobs = {}; // { "images/up-...jpg": dataUrl }
-    let dirtyCount = 0;
-    let folderHandle = null;
 
-    function saveDraftToBrowser() {
+    function getAdminAuth() {
       try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify({
-          data: DATA,
-          dirtyCount,
-          pendingImageBlobs
-        }));
+        const raw = localStorage.getItem(ADMIN_AUTH_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.user === ALLOWED_ADMIN && parsed.token) return parsed;
       } catch (e) {}
-      updateSyncBar();
+      return null;
     }
 
-    function loadDraftFromBrowser() {
+    function isAdminLoggedIn() {
+      return Boolean(getAdminAuth());
+    }
+
+    function applyAdminUI() {
+      const loggedIn = isAdminLoggedIn();
+      document.body.classList.toggle("is-admin", loggedIn);
+
+      const adminBtn = document.getElementById("adminBtn");
+      const footBtn = document.getElementById("footAdminBtn");
+      if (loggedIn) {
+        adminBtn.classList.add("admin-pill-active");
+        adminBtn.classList.remove("icon-only");
+        adminBtn.innerHTML = `<span class="gh-dot connected"></span><span>石子平</span>`;
+        adminBtn.title = "已登录管理员：石子平（点击管理或退出）";
+        if (footBtn) footBtn.textContent = "· 当前管理员：石子平（退出）";
+      } else {
+        adminBtn.classList.remove("admin-pill-active");
+        adminBtn.classList.add("icon-only");
+        adminBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+        adminBtn.title = "管理员登录（仅限石子平）";
+        if (footBtn) footBtn.textContent = "· 管理员登录";
+      }
+    }
+
+    function openAdminModal() {
+      const auth = getAdminAuth();
+      document.getElementById("adminAccountInput").value = ALLOWED_ADMIN;
+      document.getElementById("adminTokenInput").value = auth ? auth.token : "";
+      document.getElementById("logoutBtn").style.display = auth ? "inline-block" : "none";
+      document.getElementById("adminLoginBtn").textContent = auth ? "更新并重新验证" : "登录并直连";
+      document.getElementById("adminModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    async function adminLogin() {
+      const user = document.getElementById("adminAccountInput").value.trim();
+      const token = document.getElementById("adminTokenInput").value.trim();
+      if (user !== ALLOWED_ADMIN) {
+        showToast("仅限「石子平」账号登录管理，其他人员请直接浏览");
+        return;
+      }
+      if (!token) {
+        showToast("请粘贴 GitHub 直连密钥");
+        return;
+      }
+      const btn = document.getElementById("adminLoginBtn");
+      btn.disabled = true;
+      btn.textContent = "验证中…";
       try {
-        const raw = localStorage.getItem(DRAFT_KEY);
-        if (!raw) return;
-        const draft = JSON.parse(raw);
-        if (draft && draft.data && draft.dirtyCount > 0) {
-          DATA.lastUpdated = draft.data.lastUpdated || DATA.lastUpdated;
-          DATA.articleIssues = draft.data.articleIssues || DATA.articleIssues;
-          DATA.systemIssues = draft.data.systemIssues || DATA.systemIssues;
-          dirtyCount = draft.dirtyCount || 0;
-          pendingImageBlobs = draft.pendingImageBlobs || {};
+        const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}`, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+        });
+        if (!res.ok) throw new Error("密钥无效或网络异常");
+        const repo = await res.json();
+        if (repo.permissions && !repo.permissions.push) {
+          throw new Error("该密钥缺少仓库写入权限，请勾选 public_repo");
+        }
+        localStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ user: ALLOWED_ADMIN, token }));
+        applyAdminUI();
+        closeAdminModal();
+        showToast("欢迎回来，石子平！已直连 GitHub，修改将自动发布上线");
+      } catch (err) {
+        showToast(err.message || "验证失败，请检查密钥");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "登录并直连";
+      }
+    }
+
+    function adminLogout() {
+      localStorage.removeItem(ADMIN_AUTH_KEY);
+      applyAdminUI();
+      closeAdminModal();
+      showToast("已退出管理员账号，当前为只读浏览模式");
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    async function ghPutFile(repoPath, base64Content, message) {
+      const auth = getAdminAuth();
+      if (!auth) throw new Error("请先使用石子平账号登录");
+      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${repoPath}`;
+      let sha = undefined;
+      try {
+        const getRes = await fetch(apiUrl + `?ref=${GH_BRANCH}&t=${Date.now()}`, {
+          headers: { Authorization: `Bearer ${auth.token}`, Accept: "application/vnd.github+json" }
+        });
+        if (getRes.ok) {
+          const meta = await getRes.json();
+          sha = meta.sha;
         }
       } catch (e) {}
+
+      const body = { message, content: base64Content, branch: GH_BRANCH };
+      if (sha) body.sha = sha;
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${auth.token}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(body)
+      });
+
+      if (!putRes.ok) {
+        const err = await putRes.json().catch(() => ({}));
+        throw new Error(err.message || `同步失败 (${putRes.status})`);
+      }
+      return await putRes.json();
+    }
+
+    async function pushDataJsonToGitHub(commitMsg) {
+      DATA.lastUpdated = getTodayStr();
+      const jsonStr = JSON.stringify(DATA, null, 2);
+      await ghPutFile("data.json", utf8ToBase64(jsonStr), commitMsg);
     }
 
     async function loadRemoteData() {
@@ -2564,112 +2733,13 @@
         if (!res.ok) return;
         const remote = await res.json();
         if (remote && Array.isArray(remote.articleIssues) && Array.isArray(remote.systemIssues)) {
-          if (dirtyCount === 0) {
-            DATA.lastUpdated = remote.lastUpdated || DATA.lastUpdated;
-            DATA.articleIssues = remote.articleIssues;
-            DATA.systemIssues = remote.systemIssues;
-            rebuildFilters();
-            render();
-          }
+          DATA.lastUpdated = remote.lastUpdated || DATA.lastUpdated;
+          DATA.articleIssues = remote.articleIssues;
+          DATA.systemIssues = remote.systemIssues;
+          rebuildFilters();
+          render();
         }
       } catch (e) {}
-    }
-
-    function dataUrlToUint8Array(dataUrl) {
-      const base64 = dataUrl.split(",")[1];
-      const bin = atob(base64);
-      const arr = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-      return arr;
-    }
-
-    function buildCleanDataForDisk() {
-      const clone = JSON.parse(JSON.stringify(DATA));
-      clone.lastUpdated = getTodayStr();
-      const applyOverrides = list => list.map(item => {
-        const ov = overrides[item.id];
-        const merged = ov ? Object.assign({}, item, ov) : item;
-        delete merged._edited;
-        if (merged.images) {
-          merged.images = merged.images.map(img => ({
-            ...(img.type ? { type: img.type } : {}),
-            src: img._diskPath || img.src,
-            caption: img.caption || ""
-          }));
-        }
-        return merged;
-      });
-      clone.articleIssues = applyOverrides(clone.articleIssues);
-      clone.systemIssues = applyOverrides(clone.systemIssues);
-      return clone;
-    }
-
-    async function writeAllToFolder(dirHandle) {
-      const cleanData = buildCleanDataForDisk();
-      const imgKeys = Object.keys(pendingImageBlobs);
-      if (imgKeys.length > 0) {
-        const imgDir = await dirHandle.getDirectoryHandle("images", { create: true });
-        for (const relPath of imgKeys) {
-          const fileName = relPath.replace(/^images\//, "");
-          const fh = await imgDir.getFileHandle(fileName, { create: true });
-          const writable = await fh.createWritable();
-          await writable.write(dataUrlToUint8Array(pendingImageBlobs[relPath]));
-          await writable.close();
-        }
-      }
-      const dataFh = await dirHandle.getFileHandle("data.json", { create: true });
-      const dataW = await dataFh.createWritable();
-      await dataW.write(JSON.stringify(cleanData, null, 2));
-      await dataW.close();
-
-      DATA.lastUpdated = cleanData.lastUpdated;
-      DATA.articleIssues = cleanData.articleIssues;
-      DATA.systemIssues = cleanData.systemIssues;
-      overrides = {};
-      pendingImageBlobs = {};
-      dirtyCount = 0;
-      localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem(DRAFT_KEY);
-      updateSyncBar();
-      rebuildFilters();
-      render();
-    }
-
-    async function saveToLocalFolder() {
-      if (!window.showDirectoryPicker) {
-        downloadDataJson();
-        showToast("当前浏览器不支持直写文件夹，已自动下载 data.json");
-        return;
-      }
-      const btn = document.getElementById("saveFolderBtn");
-      try {
-        if (!folderHandle) {
-          showToast("请选择桌面上的「森伟GEO系统各类问题及解决方案汇总文件夹」");
-          folderHandle = await window.showDirectoryPicker({ mode: "readwrite" });
-        }
-        btn.disabled = true;
-        btn.textContent = "正在写入…";
-        await writeAllToFolder(folderHandle);
-        showToast("已保存到本地文件夹！现在对我说「上传GitHub」即可同步线上");
-      } catch (err) {
-        if (err && err.name === "AbortError") return;
-        folderHandle = null;
-        showToast("写入未完成，可点「下载 data.json」或重试");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "保存到本地文件夹";
-      }
-    }
-
-    function downloadDataJson() {
-      const cleanData = buildCleanDataForDisk();
-      const blob = new Blob([JSON.stringify(cleanData, null, 2)], { type: "application/json;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "data.json";
-      a.click();
-      URL.revokeObjectURL(a.href);
-      showToast("已下载 data.json，放到桌面汇总文件夹后对我说「上传GitHub」即可");
     }
 
     // ==================== 新增问题弹窗与截图粘贴 ====================
@@ -2699,6 +2769,7 @@
     }
 
     function openAddModal() {
+      if (!isAdminLoggedIn()) { openAdminModal(); return; }
       pendingUploads = [];
       document.getElementById("addCategory").value = currentSection;
       updateNextIdPreview();
@@ -2724,9 +2795,11 @@
         const reader = new FileReader();
         reader.onload = e => {
           const dataUrl = e.target.result;
+          const base64 = dataUrl.split(",")[1];
           const ext = (file.type.split("/")[1] || "png").replace("jpeg", "jpg");
           pendingUploads.push({
             dataUrl,
+            base64,
             ext,
             caption: file.name ? file.name.replace(/\.[^.]+$/, "") : "问题截图"
           });
@@ -2751,52 +2824,61 @@
     }
 
     async function submitNewIssue() {
+      if (!isAdminLoggedIn()) { openAdminModal(); return; }
       const cat = document.getElementById("addCategory").value;
       const title = document.getElementById("addTitle").value.trim();
       if (!title) { showToast("请先填写问题标题"); return; }
 
-      const newId = getNextId(cat);
-      const stamp = Date.now();
-      const images = pendingUploads.map((u, i) => {
-        const diskPath = `images/up-${newId.toLowerCase()}-${stamp}-${i + 1}.${u.ext}`;
-        pendingImageBlobs[diskPath] = u.dataUrl;
-        return { src: u.dataUrl, _diskPath: diskPath, caption: u.caption || "问题截图" };
-      });
+      const btn = document.getElementById("submitAddBtn");
+      btn.disabled = true;
+      btn.textContent = "正在发布…";
 
-      const newItem = {
-        id: newId,
-        date: getTodayStr(),
-        assignee: document.getElementById("addAssignee").value.trim(),
-        planDate: document.getElementById("addPlanDate").value,
-        actualDate: "",
-        verifier: "",
-        verifyDate: "",
-        status: "unresolved",
-        title,
-        description: document.getElementById("addDesc").value.trim() || title,
-        articleUrl: document.getElementById("addUrl").value.trim(),
-        images,
-        solution: "",
-        techNote: ""
-      };
+      try {
+        const newId = getNextId(cat);
+        const uploadedImages = [];
+        const stamp = Date.now();
 
-      if (cat === "article") DATA.articleIssues.unshift(newItem);
-      else DATA.systemIssues.unshift(newItem);
+        for (let i = 0; i < pendingUploads.length; i++) {
+          const u = pendingUploads[i];
+          const filename = `images/up-${newId.toLowerCase()}-${stamp}-${i + 1}.${u.ext}`;
+          btn.textContent = `上传截图 (${i + 1}/${pendingUploads.length})…`;
+          await ghPutFile(filename, u.base64, `上传问题截图 ${newId}`);
+          uploadedImages.push({ src: filename, caption: u.caption || "问题截图" });
+        }
 
-      dirtyCount += 1;
-      saveDraftToBrowser();
-      closeAddModal();
-      if (currentSection !== cat) switchSection(cat);
-      else { rebuildFilters(); render(); }
+        const newItem = {
+          id: newId,
+          date: getTodayStr(),
+          assignee: document.getElementById("addAssignee").value.trim(),
+          planDate: document.getElementById("addPlanDate").value,
+          actualDate: "",
+          verifier: "",
+          verifyDate: "",
+          status: "unresolved",
+          title,
+          description: document.getElementById("addDesc").value.trim() || title,
+          articleUrl: document.getElementById("addUrl").value.trim(),
+          images: uploadedImages,
+          solution: "",
+          techNote: ""
+        };
 
-      if (folderHandle) {
-        try {
-          await writeAllToFolder(folderHandle);
-          showToast(`${newId} 已自动写入本地文件夹！对我说「上传GitHub」即可同步线上`);
-          return;
-        } catch (e) { folderHandle = null; }
+        if (cat === "article") DATA.articleIssues.unshift(newItem);
+        else DATA.systemIssues.unshift(newItem);
+
+        btn.textContent = "同步线上…";
+        await pushDataJsonToGitHub(`石子平新增问题 ${newId}: ${title}`);
+
+        closeAddModal();
+        if (currentSection !== cat) switchSection(cat);
+        else { rebuildFilters(); render(); }
+        showToast(`${newId} 已发布并同步上线`);
+      } catch (err) {
+        showToast("发布失败：" + (err.message || "请检查网络或重新登录"));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "发布上线";
       }
-      showToast(`${newId} 已录入！点底部「保存到本地文件夹」后对我说「上传GitHub」`);
     }
 
     // ==================== 标注弹窗与同步 ====================
@@ -2809,31 +2891,23 @@
     }
 
     async function quickMarkDone(id) {
+      if (!isAdminLoggedIn()) { openAdminModal(); return; }
       const base = findBaseItem(id);
       if (!base) return;
-      const item = getMergedItem(base);
       const today = getTodayStr();
       Object.assign(base, {
         status: "resolved",
-        assignee: item.assignee || "",
-        planDate: item.planDate || "",
-        actualDate: item.actualDate || today,
-        verifier: item.verifier || "",
-        verifyDate: item.verifyDate || ""
+        actualDate: base.actualDate || today
       });
-      delete overrides[id];
-      dirtyCount += 1;
-      saveDraftToBrowser();
       rebuildFilters();
       render();
-      if (folderHandle) {
-        try {
-          await writeAllToFolder(folderHandle);
-          showToast(`${id} 已标为完成并写入本地文件夹，说「上传GitHub」即可同步线上`);
-          return;
-        } catch (e) { folderHandle = null; }
+      showToast(`正在同步 ${id}…`);
+      try {
+        await pushDataJsonToGitHub(`石子平标记 ${id} 已解决`);
+        showToast(`${id} 已标记完成并同步上线`);
+      } catch (err) {
+        showToast("同步失败：" + err.message);
       }
-      showToast(`${id} 已标为已解决，点底部「保存到本地文件夹」后说「上传GitHub」`);
     }
 
     function onStatusFieldChange() {
@@ -2849,20 +2923,18 @@
     }
 
     function openModal(id, focusField) {
+      if (!isAdminLoggedIn()) { openAdminModal(); return; }
       const base = findBaseItem(id);
       if (!base) return;
-      const item = getMergedItem(base);
       editingId = id;
-      document.getElementById("modalTitle").textContent = `标注进度 · ${item.id}`;
-      document.getElementById("modalSub").textContent = item.title;
-      document.getElementById("fStatus").value = item.status || "unresolved";
-      document.getElementById("fAssignee").value = item.assignee || "";
-      document.getElementById("fPlan").value = item.planDate || "";
-      document.getElementById("fActual").value = item.actualDate || "";
-      document.getElementById("fVerifier").value = item.verifier || "";
-      document.getElementById("fVerifyDate").value = item.verifyDate || "";
-      document.getElementById("deleteIssueBtn").style.display = "inline-block";
-      document.getElementById("saveModalBtn").textContent = "保存标注";
+      document.getElementById("modalTitle").textContent = `标注进度 · ${base.id}`;
+      document.getElementById("modalSub").textContent = base.title;
+      document.getElementById("fStatus").value = base.status || "unresolved";
+      document.getElementById("fAssignee").value = base.assignee || "";
+      document.getElementById("fPlan").value = base.planDate || "";
+      document.getElementById("fActual").value = base.actualDate || "";
+      document.getElementById("fVerifier").value = base.verifier || "";
+      document.getElementById("fVerifyDate").value = base.verifyDate || "";
       document.getElementById("editModal").classList.add("open");
       document.body.style.overflow = "hidden";
       if (focusField) {
@@ -2884,79 +2956,52 @@
     }
 
     async function saveModal() {
-      if (!editingId) return;
+      if (!editingId || !isAdminLoggedIn()) return;
       const id = editingId;
       const base = findBaseItem(id);
-      Object.assign(base, {
-        status: document.getElementById("fStatus").value,
-        assignee: document.getElementById("fAssignee").value.trim(),
-        planDate: document.getElementById("fPlan").value,
-        actualDate: document.getElementById("fActual").value,
-        verifier: document.getElementById("fVerifier").value.trim(),
-        verifyDate: document.getElementById("fVerifyDate").value
-      });
-      delete overrides[id];
-      dirtyCount += 1;
-      saveDraftToBrowser();
-      closeModal();
-      rebuildFilters();
-      render();
-      if (folderHandle) {
-        try {
-          await writeAllToFolder(folderHandle);
-          showToast(`${id} 已写入本地文件夹，对我说「上传GitHub」即可同步线上`);
-          return;
-        } catch (e) { folderHandle = null; }
+      const btn = document.getElementById("saveModalBtn");
+      btn.disabled = true;
+      btn.textContent = "同步中…";
+      try {
+        Object.assign(base, {
+          status: document.getElementById("fStatus").value,
+          assignee: document.getElementById("fAssignee").value.trim(),
+          planDate: document.getElementById("fPlan").value,
+          actualDate: document.getElementById("fActual").value,
+          verifier: document.getElementById("fVerifier").value.trim(),
+          verifyDate: document.getElementById("fVerifyDate").value
+        });
+        await pushDataJsonToGitHub(`石子平更新 ${id} 进度与验收`);
+        closeModal();
+        rebuildFilters();
+        render();
+        showToast(`${id} 已保存并同步上线`);
+      } catch (err) {
+        showToast("同步失败：" + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "保存并同步";
       }
-      showToast(`${id} 已保存，点底部「保存到本地文件夹」后对我说「上传GitHub」`);
     }
 
     async function deleteCurrentIssue() {
-      if (!editingId) return;
+      if (!editingId || !isAdminLoggedIn()) return;
       const id = editingId;
-      if (!confirm(`确定要删除 ${id} 吗？`)) return;
+      if (!confirm(`确定要从线上永久删除 ${id} 吗？`)) return;
       DATA.articleIssues = DATA.articleIssues.filter(i => i.id !== id);
       DATA.systemIssues = DATA.systemIssues.filter(i => i.id !== id);
-      delete overrides[id];
-      dirtyCount += 1;
-      saveDraftToBrowser();
       closeModal();
       rebuildFilters();
       render();
-      if (folderHandle) {
-        try {
-          await writeAllToFolder(folderHandle);
-          showToast(`${id} 已删除并更新本地文件夹`);
-          return;
-        } catch (e) { folderHandle = null; }
+      try {
+        await pushDataJsonToGitHub(`石子平删除事项 ${id}`);
+        showToast(`${id} 已从线上删除`);
+      } catch (err) {
+        showToast("删除同步失败：" + err.message);
       }
-      showToast(`${id} 已删除，点底部「保存到本地文件夹」后对我说「上传GitHub」`);
     }
 
-    function resetSingleOverride() {
-      if (!editingId) return;
-      delete overrides[editingId];
-      saveOverrides();
-      closeModal();
-      rebuildFilters();
-      render();
-      showToast("已恢复默认");
-    }
-
-    function updateSyncBar() {
-      const count = dirtyCount + Object.keys(overrides).length;
-      document.getElementById("syncCount").textContent = count;
-      document.getElementById("syncBar").classList.toggle("visible", count > 0);
-    }
-
-    function clearAllDrafts() {
-      overrides = {};
-      pendingImageBlobs = {};
-      dirtyCount = 0;
-      localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem(DRAFT_KEY);
-      location.reload();
-    }
+    function updateSyncBar() {}
 
     function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2975,6 +3020,7 @@
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         if (document.getElementById("lightbox").classList.contains("open")) closeLightbox();
+        else if (document.getElementById("adminModal").classList.contains("open")) closeAdminModal();
         else if (document.getElementById("addModal").classList.contains("open")) closeAddModal();
         else if (document.getElementById("editModal").classList.contains("open")) closeModal();
       } else if (document.getElementById("lightbox").classList.contains("open")) {
@@ -3011,10 +3057,9 @@
       });
     }
 
-    // 初始化：恢复本地草稿，并自动拉取线上最新 data.json
-    loadDraftFromBrowser();
+    // 初始化：应用账号权限，并自动拉取线上最新 data.json
+    applyAdminUI();
     rebuildFilters();
-    updateSyncBar();
     render();
     loadRemoteData();
   </script>
