@@ -1330,6 +1330,51 @@
       gap: 14px;
     }
 
+    .date-half-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .date-half-row input[type="date"] {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .half-seg {
+      display: inline-flex;
+      background: var(--control-bg);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+      height: 40px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .half-seg button {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 550;
+      height: 34px;
+      padding: 0 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s var(--ease-out);
+    }
+
+    .half-seg button:hover:not(.active) { color: var(--text); }
+
+    .half-seg button.active {
+      background: var(--text);
+      color: var(--surface);
+      font-weight: 650;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+    }
+
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field label { font-size: 12px; font-weight: 600; color: var(--text-2); }
 
@@ -1737,21 +1782,36 @@
         </div>
 
         <div class="quick-chips">
-          <span style="font-size:11.5px;color:var(--text-3);">快速填入：</span>
+          <span style="font-size:11.5px;color:var(--text-3);">快速排期：</span>
           <button type="button" class="quick-chip" onclick="document.getElementById('fAssignee').value='周游'">周游</button>
           <button type="button" class="quick-chip" onclick="document.getElementById('fAssignee').value='余洪'">余洪</button>
-          <button type="button" class="quick-chip" onclick="setToday('fActual')">实际完成=今天</button>
-          <button type="button" class="quick-chip" onclick="setToday('fVerifyDate')">验收时间=今天</button>
+          <button type="button" class="quick-chip" onclick="quickSetPlan('fPlan', 0, '上午')">今天上午</button>
+          <button type="button" class="quick-chip" onclick="quickSetPlan('fPlan', 0, '下午')">今天下午</button>
+          <button type="button" class="quick-chip" onclick="quickSetPlan('fPlan', 1, '上午')">明天上午</button>
+          <button type="button" class="quick-chip" onclick="quickSetPlan('fPlan', 1, '下午')">明天下午</button>
+          <button type="button" class="quick-chip" onclick="setNowHalf('fActual')">实际=当前半天</button>
+          <button type="button" class="quick-chip" onclick="setNowHalf('fVerifyDate')">验收=当前半天</button>
         </div>
 
-        <div class="field-grid">
-          <div class="field">
-            <label for="fPlan">计划完成时间</label>
+        <div class="field">
+          <label for="fPlan">计划完成时间（精确到上午 / 下午）</label>
+          <div class="date-half-row">
             <input type="date" id="fPlan" />
+            <div class="half-seg" data-half-for="fPlan">
+              <button type="button" data-val="上午" onclick="toggleHalf('fPlan','上午')">上午</button>
+              <button type="button" data-val="下午" onclick="toggleHalf('fPlan','下午')">下午</button>
+            </div>
           </div>
-          <div class="field">
-            <label for="fActual">实际完成时间</label>
+        </div>
+
+        <div class="field">
+          <label for="fActual">实际完成时间（精确到上午 / 下午）</label>
+          <div class="date-half-row">
             <input type="date" id="fActual" />
+            <div class="half-seg" data-half-for="fActual">
+              <button type="button" data-val="上午" onclick="toggleHalf('fActual','上午')">上午</button>
+              <button type="button" data-val="下午" onclick="toggleHalf('fActual','下午')">下午</button>
+            </div>
           </div>
         </div>
 
@@ -1761,8 +1821,14 @@
             <input type="text" id="fVerifier" placeholder="填写验收人姓名" oninput="onVerifierInput()" />
           </div>
           <div class="field">
-            <label for="fVerifyDate">验收时间</label>
-            <input type="date" id="fVerifyDate" />
+            <label for="fVerifyDate">验收时间（上午 / 下午）</label>
+            <div class="date-half-row">
+              <input type="date" id="fVerifyDate" />
+              <div class="half-seg" data-half-for="fVerifyDate">
+                <button type="button" data-val="上午" onclick="toggleHalf('fVerifyDate','上午')">上午</button>
+                <button type="button" data-val="下午" onclick="toggleHalf('fVerifyDate','下午')">下午</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1829,14 +1895,25 @@
           </div>
         </div>
 
-        <div class="field-grid">
-          <div class="field">
-            <label for="addPlanDate">计划完成时间</label>
+        <div class="field">
+          <label for="addPlanDate">计划完成时间（精确到上午 / 下午）</label>
+          <div class="date-half-row">
             <input type="date" id="addPlanDate" />
+            <div class="half-seg" data-half-for="addPlanDate">
+              <button type="button" data-val="上午" onclick="toggleHalf('addPlanDate','上午')">上午</button>
+              <button type="button" data-val="下午" onclick="toggleHalf('addPlanDate','下午')">下午</button>
+            </div>
           </div>
-          <div class="field">
-            <label for="addActualDate">实际完成时间</label>
+        </div>
+
+        <div class="field">
+          <label for="addActualDate">实际完成时间（选填，精确到上午 / 下午）</label>
+          <div class="date-half-row">
             <input type="date" id="addActualDate" />
+            <div class="half-seg" data-half-for="addActualDate">
+              <button type="button" data-val="上午" onclick="toggleHalf('addActualDate','上午')">上午</button>
+              <button type="button" data-val="下午" onclick="toggleHalf('addActualDate','下午')">下午</button>
+            </div>
           </div>
         </div>
 
@@ -1846,19 +1923,27 @@
             <input type="text" id="addVerifier" placeholder="填写验收人姓名" oninput="onAddVerifierInput()" />
           </div>
           <div class="field">
-            <label for="addVerifyDate">验收时间</label>
-            <input type="date" id="addVerifyDate" />
+            <label for="addVerifyDate">验收时间（上午 / 下午）</label>
+            <div class="date-half-row">
+              <input type="date" id="addVerifyDate" />
+              <div class="half-seg" data-half-for="addVerifyDate">
+                <button type="button" data-val="上午" onclick="toggleHalf('addVerifyDate','上午')">上午</button>
+                <button type="button" data-val="下午" onclick="toggleHalf('addVerifyDate','下午')">下午</button>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="quick-chips">
-          <span style="font-size:11.5px;color:var(--text-3);">快捷填入：</span>
+          <span style="font-size:11.5px;color:var(--text-3);">半天快捷排期：</span>
           <button type="button" class="quick-chip" onclick="document.getElementById('addAssignee').value='周游'">周游</button>
           <button type="button" class="quick-chip" onclick="document.getElementById('addAssignee').value='余洪'">余洪</button>
-          <button type="button" class="quick-chip" onclick="setAddDays(2)">2 天后完成</button>
-          <button type="button" class="quick-chip" onclick="setAddDays(3)">3 天后完成</button>
-          <button type="button" class="quick-chip" onclick="document.getElementById('addActualDate').value=getTodayStr()">实际完成=今天</button>
-          <button type="button" class="quick-chip" onclick="document.getElementById('addVerifyDate').value=getTodayStr()">验收时间=今天</button>
+          <button type="button" class="quick-chip" onclick="quickSetPlan('addPlanDate', 0, '上午')">今天上午</button>
+          <button type="button" class="quick-chip" onclick="quickSetPlan('addPlanDate', 0, '下午')">今天下午</button>
+          <button type="button" class="quick-chip" onclick="quickSetPlan('addPlanDate', 1, '上午')">明天上午</button>
+          <button type="button" class="quick-chip" onclick="quickSetPlan('addPlanDate', 1, '下午')">明天下午</button>
+          <button type="button" class="quick-chip" onclick="setNowHalf('addActualDate')">实际=当前半天</button>
+          <button type="button" class="quick-chip" onclick="setNowHalf('addVerifyDate')">验收=当前半天</button>
         </div>
 
         <div class="field">
@@ -2328,21 +2413,99 @@
       return Boolean(m && m.src && (m.type === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(m.src)));
     }
 
+    // ==================== 半天粒度（上午 / 下午）时间工具 ====================
+    const halfState = {};
+
+    function splitDateHalf(raw) {
+      if (!raw) return { date: "", half: "" };
+      const s = String(raw).trim();
+      const m = s.match(/^(\d{4}-\d{2}-\d{2})(?:\s*(上午|下午))?$/);
+      if (m) return { date: m[1], half: m[2] || "" };
+      return { date: s, half: "" };
+    }
+
+    function getCurrentHalf() {
+      return new Date().getHours() < 13 ? "上午" : "下午";
+    }
+
+    function setDateHalfControl(inputId, rawVal) {
+      const { date, half } = splitDateHalf(rawVal);
+      const el = document.getElementById(inputId);
+      if (el) el.value = date;
+      halfState[inputId] = half;
+      syncHalfButtons(inputId);
+    }
+
+    function syncHalfButtons(inputId) {
+      const wrap = document.querySelector(`.half-seg[data-half-for="${inputId}"]`);
+      if (!wrap) return;
+      const cur = halfState[inputId] || "";
+      wrap.querySelectorAll("button").forEach(b => {
+        b.classList.toggle("active", b.dataset.val === cur);
+      });
+    }
+
+    function toggleHalf(inputId, val) {
+      const el = document.getElementById(inputId);
+      if (el && !el.value) el.value = getTodayStr();
+      halfState[inputId] = halfState[inputId] === val ? "" : val;
+      syncHalfButtons(inputId);
+    }
+
+    function readDateHalfControl(inputId) {
+      const el = document.getElementById(inputId);
+      const date = el ? el.value.trim() : "";
+      if (!date) return "";
+      const half = halfState[inputId] || "";
+      return half ? `${date} ${half}` : date;
+    }
+
+    function quickSetPlan(inputId, offsetDays, half) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      setDateHalfControl(inputId, `${y}-${m}-${day} ${half}`);
+    }
+
+    function setNowHalf(inputId) {
+      setDateHalfControl(inputId, `${getTodayStr()} ${getCurrentHalf()}`);
+    }
+
     function shortDate(d) {
-      return d ? d.replace(/^20\d\d-/, "") : "";
+      if (!d) return "";
+      return String(d).replace(/^20\d\d-/, "");
     }
 
     function getDueTag(planDate, status) {
       if (!planDate || status === "resolved") return "";
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const target = new Date(planDate + "T00:00:00");
-      if (isNaN(target.getTime())) return "";
-      const diff = Math.round((target - today) / 86400000);
-      if (diff < 0) return `<span class="due-tag overdue">逾期 ${Math.abs(diff)} 天</span>`;
-      if (diff === 0) return `<span class="due-tag soon">今天到期</span>`;
-      if (diff <= 2) return `<span class="due-tag soon">剩 ${diff} 天</span>`;
-      return `<span class="due-tag safe">剩 ${diff} 天</span>`;
+      const { date, half } = splitDateHalf(planDate);
+      if (!date) return "";
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const targetMid = new Date(date + "T00:00:00").getTime();
+      if (isNaN(targetMid)) return "";
+
+      const dayDiff = Math.round((targetMid - todayMid) / 86400000);
+      const nowHalfIdx = now.getHours() < 13 ? 0 : 1;
+      const targetHalfIdx = half === "上午" ? 0 : 1; // 未写上下午时按当天下午截止计
+      const halfSlots = dayDiff * 2 + (targetHalfIdx - nowHalfIdx);
+      const days = halfSlots * 0.5;
+
+      if (halfSlots < 0) {
+        return `<span class="due-tag overdue">逾期 ${Math.abs(days)} 天</span>`;
+      }
+      if (halfSlots === 0) {
+        return `<span class="due-tag soon">${half ? "今天" + half + "到期" : "今天到期"}</span>`;
+      }
+      if (dayDiff === 0 && halfSlots === 1) {
+        return `<span class="due-tag soon">今天下午到期</span>`;
+      }
+      if (days <= 2) {
+        return `<span class="due-tag soon">剩 ${days} 天</span>`;
+      }
+      return `<span class="due-tag safe">剩 ${days} 天</span>`;
     }
 
     function showToast(msg) {
@@ -2993,10 +3156,10 @@
       document.getElementById("addDesc").value = "";
       document.getElementById("addStatus").value = "unresolved";
       document.getElementById("addAssignee").value = currentSection === "article" ? "周游" : "余洪";
-      setAddDays(2);
-      document.getElementById("addActualDate").value = "";
+      quickSetPlan("addPlanDate", 1, "下午");
+      setDateHalfControl("addActualDate", "");
       document.getElementById("addVerifier").value = "";
-      document.getElementById("addVerifyDate").value = "";
+      setDateHalfControl("addVerifyDate", "");
       document.getElementById("addUrl").value = "";
       renderUploadList();
       document.getElementById("addModal").classList.add("open");
@@ -3006,13 +3169,13 @@
 
     function onAddStatusChange() {
       if (document.getElementById("addStatus").value === "resolved" && !document.getElementById("addActualDate").value) {
-        document.getElementById("addActualDate").value = getTodayStr();
+        setNowHalf("addActualDate");
       }
     }
 
     function onAddVerifierInput() {
       if (document.getElementById("addVerifier").value.trim() && !document.getElementById("addVerifyDate").value) {
-        document.getElementById("addVerifyDate").value = getTodayStr();
+        setNowHalf("addVerifyDate");
       }
     }
 
@@ -3082,10 +3245,10 @@
           id: newId,
           date: getTodayStr(),
           assignee: document.getElementById("addAssignee").value.trim(),
-          planDate: document.getElementById("addPlanDate").value,
-          actualDate: document.getElementById("addActualDate").value,
+          planDate: readDateHalfControl("addPlanDate"),
+          actualDate: readDateHalfControl("addActualDate"),
           verifier: document.getElementById("addVerifier").value.trim(),
-          verifyDate: document.getElementById("addVerifyDate").value,
+          verifyDate: readDateHalfControl("addVerifyDate"),
           status: document.getElementById("addStatus").value,
           title,
           description: document.getElementById("addDesc").value.trim() || title,
@@ -3126,17 +3289,17 @@
       if (!isAdminLoggedIn()) { openAdminModal(); return; }
       const base = findBaseItem(id);
       if (!base) return;
-      const today = getTodayStr();
+      const nowHalfStr = `${getTodayStr()} ${getCurrentHalf()}`;
       Object.assign(base, {
         status: "resolved",
-        actualDate: base.actualDate || today
+        actualDate: base.actualDate || nowHalfStr
       });
       rebuildFilters();
       render();
       showToast(`正在同步 ${id}…`);
       try {
         await pushDataJsonToGitHub(`石子平标记 ${id} 已解决`);
-        showToast(`${id} 已标记完成并同步上线`);
+        showToast(`${id} 已标记完成（${base.actualDate}）并同步上线`);
       } catch (err) {
         showToast("同步失败：" + err.message);
       }
@@ -3144,13 +3307,13 @@
 
     function onStatusFieldChange() {
       if (document.getElementById("fStatus").value === "resolved" && !document.getElementById("fActual").value) {
-        document.getElementById("fActual").value = getTodayStr();
+        setNowHalf("fActual");
       }
     }
 
     function onVerifierInput() {
       if (document.getElementById("fVerifier").value.trim() && !document.getElementById("fVerifyDate").value) {
-        document.getElementById("fVerifyDate").value = getTodayStr();
+        setNowHalf("fVerifyDate");
       }
     }
 
@@ -3163,10 +3326,10 @@
       document.getElementById("modalSub").textContent = base.title;
       document.getElementById("fStatus").value = base.status || "unresolved";
       document.getElementById("fAssignee").value = base.assignee || "";
-      document.getElementById("fPlan").value = base.planDate || "";
-      document.getElementById("fActual").value = base.actualDate || "";
+      setDateHalfControl("fPlan", base.planDate || "");
+      setDateHalfControl("fActual", base.actualDate || "");
       document.getElementById("fVerifier").value = base.verifier || "";
-      document.getElementById("fVerifyDate").value = base.verifyDate || "";
+      setDateHalfControl("fVerifyDate", base.verifyDate || "");
       document.getElementById("editModal").classList.add("open");
       document.body.style.overflow = "hidden";
       if (focusField) {
@@ -3184,7 +3347,7 @@
     }
 
     function setToday(inputId) {
-      document.getElementById(inputId).value = getTodayStr();
+      setNowHalf(inputId);
     }
 
     async function saveModal() {
@@ -3198,10 +3361,10 @@
         Object.assign(base, {
           status: document.getElementById("fStatus").value,
           assignee: document.getElementById("fAssignee").value.trim(),
-          planDate: document.getElementById("fPlan").value,
-          actualDate: document.getElementById("fActual").value,
+          planDate: readDateHalfControl("fPlan"),
+          actualDate: readDateHalfControl("fActual"),
           verifier: document.getElementById("fVerifier").value.trim(),
-          verifyDate: document.getElementById("fVerifyDate").value
+          verifyDate: readDateHalfControl("fVerifyDate")
         });
         await pushDataJsonToGitHub(`石子平更新 ${id} 进度与验收`);
         closeModal();
