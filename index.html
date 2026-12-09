@@ -1606,7 +1606,7 @@
 
       <div class="nav-right">
         <button type="button" class="pill-btn admin-only" id="recoverBtn" style="display:none;background:var(--orange-bg);color:var(--orange);font-weight:600;" onclick="recoverDraft()"></button>
-        <button type="button" class="pill-btn add-btn admin-only" onclick="openAddModal()">+ 新增问题</button>
+        <button type="button" class="pill-btn add-btn" onclick="openAddModal()">+ 录入问题</button>
         <button type="button" class="pill-btn hide-sm" onclick="toggleViewMode()">
           <span id="viewBtnLabel">极简清单</span>
         </button>
@@ -1805,12 +1805,37 @@
 
         <div class="field-grid">
           <div class="field">
+            <label for="addStatus">当前状态</label>
+            <select id="addStatus" onchange="onAddStatusChange()">
+              <option value="unresolved">未解决</option>
+              <option value="resolved">已解决</option>
+            </select>
+          </div>
+          <div class="field">
             <label for="addAssignee">执行人</label>
             <input type="text" id="addAssignee" placeholder="如：周游" />
           </div>
+        </div>
+
+        <div class="field-grid">
           <div class="field">
             <label for="addPlanDate">计划完成时间</label>
             <input type="date" id="addPlanDate" />
+          </div>
+          <div class="field">
+            <label for="addActualDate">实际完成时间</label>
+            <input type="date" id="addActualDate" />
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="addVerifier">验收人</label>
+            <input type="text" id="addVerifier" placeholder="填写验收人姓名" oninput="onAddVerifierInput()" />
+          </div>
+          <div class="field">
+            <label for="addVerifyDate">验收时间</label>
+            <input type="date" id="addVerifyDate" />
           </div>
         </div>
 
@@ -1819,6 +1844,8 @@
           <button type="button" class="quick-chip" onclick="document.getElementById('addAssignee').value='周游'">周游</button>
           <button type="button" class="quick-chip" onclick="setAddDays(2)">2 天后完成</button>
           <button type="button" class="quick-chip" onclick="setAddDays(3)">3 天后完成</button>
+          <button type="button" class="quick-chip" onclick="document.getElementById('addActualDate').value=getTodayStr()">实际完成=今天</button>
+          <button type="button" class="quick-chip" onclick="document.getElementById('addVerifyDate').value=getTodayStr()">验收时间=今天</button>
         </div>
 
         <div class="field">
@@ -2854,19 +2881,39 @@
     }
 
     function openAddModal() {
-      if (!isAdminLoggedIn()) { openAdminModal(); return; }
+      if (!isAdminLoggedIn()) {
+        showToast("录入需先以「石子平」账号登录");
+        openAdminModal();
+        return;
+      }
       pendingUploads = [];
       document.getElementById("addCategory").value = currentSection;
       updateNextIdPreview();
       document.getElementById("addTitle").value = "";
       document.getElementById("addDesc").value = "";
+      document.getElementById("addStatus").value = "unresolved";
       document.getElementById("addAssignee").value = "周游";
       setAddDays(2);
+      document.getElementById("addActualDate").value = "";
+      document.getElementById("addVerifier").value = "";
+      document.getElementById("addVerifyDate").value = "";
       document.getElementById("addUrl").value = "";
       renderUploadList();
       document.getElementById("addModal").classList.add("open");
       document.body.style.overflow = "hidden";
       setTimeout(() => document.getElementById("addTitle").focus(), 120);
+    }
+
+    function onAddStatusChange() {
+      if (document.getElementById("addStatus").value === "resolved" && !document.getElementById("addActualDate").value) {
+        document.getElementById("addActualDate").value = getTodayStr();
+      }
+    }
+
+    function onAddVerifierInput() {
+      if (document.getElementById("addVerifier").value.trim() && !document.getElementById("addVerifyDate").value) {
+        document.getElementById("addVerifyDate").value = getTodayStr();
+      }
     }
 
     function closeAddModal() {
@@ -2936,10 +2983,10 @@
           date: getTodayStr(),
           assignee: document.getElementById("addAssignee").value.trim(),
           planDate: document.getElementById("addPlanDate").value,
-          actualDate: "",
-          verifier: "",
-          verifyDate: "",
-          status: "unresolved",
+          actualDate: document.getElementById("addActualDate").value,
+          verifier: document.getElementById("addVerifier").value.trim(),
+          verifyDate: document.getElementById("addVerifyDate").value,
+          status: document.getElementById("addStatus").value,
           title,
           description: document.getElementById("addDesc").value.trim() || title,
           articleUrl: document.getElementById("addUrl").value.trim(),
