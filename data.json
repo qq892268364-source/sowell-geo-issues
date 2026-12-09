@@ -237,6 +237,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-08",
+      "date": "2026-12-09",
+      "assignee": "余洪",
+      "planDate": "",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "知识库上传图片没有上传的按钮了",
+      "description": "上传知识库的时候按钮没有了没法上传",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-08-1796798381397-1.jpg",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-07",
       "date": "2026-12-09",
       "assignee": "余洪",
