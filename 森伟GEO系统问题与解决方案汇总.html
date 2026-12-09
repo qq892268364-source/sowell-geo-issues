@@ -763,15 +763,94 @@
       flex-shrink: 0;
     }
 
+    .showcase-card.is-resolved {
+      background: var(--surface-2);
+      opacity: 0.90;
+    }
+
+    .showcase-card.is-resolved:hover { opacity: 1; }
+
+    .showcase-card.is-resolved .card-index {
+      background: var(--green-bg);
+      color: var(--green-text);
+      box-shadow: none;
+    }
+
+    .showcase-card.is-resolved .card-title { color: var(--text-2); }
+    .showcase-card.is-resolved .card-desc { color: var(--text-3); }
+
+    .compact-row.is-resolved .card-index {
+      background: var(--green-bg);
+      color: var(--green-text);
+      box-shadow: none;
+    }
+
+    .compact-row.is-resolved .compact-title { color: var(--text-2); }
+
+    /* Apple Newsroom Editorial Date Group Divider */
+    .date-group {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .date-group + .date-group {
+      margin-top: clamp(28px, 4vw, 40px);
+    }
+
+    .date-group-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 4px;
+    }
+
+    .date-group-label {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--text-2);
+      letter-spacing: 0.02em;
+    }
+
+    .date-group-count {
+      font-size: 12px;
+      color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .date-group-line {
+      flex: 1;
+      height: 1px;
+      background: var(--hairline);
+    }
+
+    .delta-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: var(--r-pill);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .delta-badge.early,
+    .delta-badge.ontime { color: var(--green-text); background: var(--green-bg); }
+    .delta-badge.late   { color: var(--orange); background: var(--orange-bg); }
+
     .card-id {
       font-family: var(--mono);
       font-variant-numeric: tabular-nums;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-2);
-      padding: 2px 9px;
-      border-radius: var(--r-pill);
-      background: var(--control-bg);
+      letter-spacing: 0.02em;
+    }
+
+    .ident-sep {
+      color: var(--text-4);
+      font-size: 12px;
+      user-select: none;
     }
 
     .status-pill {
@@ -1589,45 +1668,120 @@
       color: var(--text-3);
     }
 
-    /* ── Responsive ── */
-    @media (max-width: 960px) {
+    /* ── Responsive (Desktop / Tablet / Phone / iOS Safe Area) ── */
+    @media (max-width: 1024px) {
+      :root { --pad-x: 20px; }
       .exec-banner {
         grid-template-columns: 1fr;
-        gap: 22px;
+        gap: 20px;
       }
       .banner-kpis {
         grid-template-columns: repeat(4, 1fr);
         border-top: 1px solid rgba(255, 255, 255, 0.10);
         padding-top: 18px;
       }
-      .kpi-item { padding: 0 12px; }
+      .kpi-item { padding: 0 14px; }
       .kpi-item:first-child { border-left: none; padding-left: 0; }
-      .banner-cta { flex-direction: row; align-items: center; }
+      .card-body-grid.has-media { grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.9fr); gap: 22px; }
+      .card-meta-footer { padding: 14px 16px; gap: 0 8px; }
+    }
+
+    @media (max-width: 820px) {
       .card-body-grid.has-media { grid-template-columns: 1fr; }
-      .media-col { max-width: 520px; }
+      .media-col { max-width: 100%; }
+      .media-frame { max-height: 280px; }
+      .toolbar { flex-direction: column; align-items: stretch; gap: 12px; }
+      .toolbar .seg { width: 100%; }
+      .toolbar .seg button { flex: 1; justify-content: center; min-height: 36px; }
+      .toolbar-right {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+      }
+      .search-box { grid-column: 1 / -1; }
+      .search-input, .search-input:focus { width: 100%; }
+      .filter-select { width: 100%; min-width: 0; }
     }
 
     @media (max-width: 720px) {
       :root { --pad-x: 16px; }
       .topbar-inner { height: auto; padding: 10px var(--pad-x); flex-wrap: wrap; gap: 10px; }
+      .brand-logo { height: 23px; }
       .nav-center { order: 3; width: 100%; }
       .nav-center .seg { width: 100%; }
-      .nav-center .seg button { flex: 1; justify-content: center; height: 36px; }
+      .nav-center .seg button { flex: 1; justify-content: center; height: 38px; }
+      .pill-btn.add-btn { padding: 0 12px; font-size: 12.5px; }
+      .hero-section { padding: 26px 0 22px; }
+      .exec-banner { padding: 20px 18px; border-radius: 22px; }
+      .ring-box, .ring-box svg { width: 64px; height: 64px; }
       .banner-kpis { grid-template-columns: repeat(2, 1fr); gap: 16px 0; }
-      .kpi-item:nth-child(3) { border-left: none; padding-left: 0; }
-      .toolbar { flex-direction: column; align-items: stretch; }
-      .toolbar .seg { width: 100%; }
-      .toolbar .seg button { flex: 1; justify-content: center; }
-      .toolbar-right { width: 100%; }
-      .search-box { flex: 1; }
-      .search-input, .search-input:focus { width: 100%; }
-      .card-meta-footer { grid-template-columns: 1fr; gap: 14px; padding: 14px 16px; }
+      .kpi-item { padding: 0 12px; }
+      .kpi-item:nth-child(odd) { border-left: none; padding-left: 0; }
+
+      .showcase-card { padding: 18px 16px; border-radius: 20px; }
+      .card-top { gap: 8px; }
+      .card-top-actions { width: 100%; justify-content: flex-end; padding-top: 2px; }
+      .card-title { font-size: 17px; margin-top: 10px; }
+      .card-desc { font-size: 14px; line-height: 1.7; }
+      .media-frame { max-height: 240px; border-radius: 12px; }
+
+      /* Mobile Vertical Apple Timeline Stepper */
+      .card-meta-footer {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        position: relative;
+      }
       .ms-rail { display: none; }
-      .compact-row { grid-template-columns: 1fr; gap: 6px; padding: 14px 18px; }
+      .ms-step { position: relative; z-index: 1; align-items: flex-start; }
+      .ms-step:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        left: 11px;
+        top: 26px;
+        bottom: -16px;
+        width: 2px;
+        background: var(--hairline-2);
+        z-index: 0;
+      }
+      .ms-node { position: relative; z-index: 1; margin-top: 1px; }
+
+      .compact-row { grid-template-columns: 36px minmax(0, 1fr); gap: 8px 10px; padding: 14px 16px; }
+      .compact-row .card-id,
+      .compact-row .status-pill { justify-self: start; }
+      .compact-actions { grid-column: 1 / -1; justify-content: flex-end; }
       .hide-sm { display: none !important; }
+
+      /* Mobile iOS Edge-Anchored Bottom Sheet Modals */
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal-sheet, .modal-sheet.wide {
+        max-width: 100%;
+        border-radius: 24px 24px 0 0;
+        border-bottom: none;
+        max-height: 90dvh;
+        display: flex;
+        flex-direction: column;
+        transform: translateY(36px);
+      }
+      .modal-backdrop.open .modal-sheet { transform: translateY(0); }
+      .modal-body { overflow-y: auto; padding: 16px 18px; }
+      .modal-head { padding: 18px 18px 14px; }
+      .modal-foot { padding: 14px 18px calc(16px + env(safe-area-inset-bottom)); }
       .field-grid { grid-template-columns: 1fr; }
-      .sync-bar { border-radius: 22px; flex-direction: column; align-items: stretch; padding: 14px 16px; }
-      .sync-actions { justify-content: flex-end; }
+      .date-half-row { flex-wrap: nowrap; }
+      .lb-nav { width: 38px; height: 38px; }
+      .lb-nav.prev { left: 10px; }
+      .lb-nav.next { right: 10px; }
+      .lb-close { top: 14px; right: 14px; }
+    }
+
+    @media (max-width: 420px) {
+      .toolbar-right { grid-template-columns: 1fr 1fr; }
+      #sortSelect { grid-column: 1 / -1; }
+      .nav-right { gap: 6px; }
+      .card-index { min-width: 30px; height: 27px; font-size: 13px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1738,8 +1892,12 @@
         <select class="filter-select" id="assigneeSelect" onchange="render()" aria-label="按执行人筛选">
           <option value="all">全部执行人</option>
         </select>
-        <select class="filter-select hide-sm" id="dateSelect" onchange="render()" aria-label="按日期筛选">
+        <select class="filter-select" id="dateSelect" onchange="render()" aria-label="按日期筛选">
           <option value="all">全部日期</option>
+        </select>
+        <select class="filter-select" id="sortSelect" onchange="render()" aria-label="排序方式">
+          <option value="date">按日期分组</option>
+          <option value="due">按截止优先</option>
         </select>
       </div>
     </section>
@@ -2037,6 +2195,27 @@
   "lastUpdated": "2026-12-09",
   "articleIssues": [
     {
+      "id": "ART-12",
+      "date": "2026-12-09",
+      "assignee": "周游",
+      "planDate": "2026-12-10 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "生成文章失败：选择企业库图片，没有企业图片或者没合适的图就提示生成失败",
+      "description": "需要将该逻辑修改下",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-art-12-1796787242364-1.png",
+          "caption": "09822f504a69ee22e60e1a2c426e964e"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "ART-10",
       "date": "2026-12-08",
       "assignee": "周游",
@@ -2112,7 +2291,7 @@
       "id": "ART-03",
       "date": "2026-12-07",
       "assignee": "周游",
-      "planDate": "2026-12-10",
+      "planDate": "2026-12-09 下午",
       "actualDate": "",
       "verifier": "",
       "verifyDate": "",
@@ -2234,6 +2413,31 @@
     }
   ],
   "systemIssues": [
+    {
+      "id": "SYS-07",
+      "date": "2026-12-09",
+      "assignee": "余洪",
+      "planDate": "2026-12-10 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "洞察分析中的日期选择展示不对 没有展示全",
+      "description": "需要根据选择日期具体选择",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-07-1796787356267-1.png",
+          "caption": "27c486a94c0ddb21389d755870595983"
+        },
+        {
+          "src": "images/up-sys-07-1796787356267-2.png",
+          "caption": "31be350a4b7d99bb9401433525ef9668"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
     {
       "id": "SYS-06",
       "date": "2026-12-07",
@@ -2461,6 +2665,34 @@
       setDateHalfControl(inputId, `${getTodayStr()} ${getCurrentHalf()}`);
     }
 
+    function cleanCaption(cap) {
+      if (!cap) return "";
+      const s = String(cap).trim();
+      if (!s) return "";
+      if (/^[a-f0-9_-]{16,}$/i.test(s)) return "";
+      if (/^(image(\s*\(\d+\))?|wx_camera_|mmexport|Screenshot_|IMG_|QQ图片|微信图片_|\d{10,})/i.test(s)) return "";
+      return s;
+    }
+
+    function getHalfSlotValue(raw) {
+      const { date, half } = splitDateHalf(raw);
+      if (!date) return null;
+      const mid = new Date(date + "T00:00:00").getTime();
+      if (isNaN(mid)) return null;
+      return Math.round(mid / 86400000) * 2 + (half === "上午" ? 0 : 1);
+    }
+
+    function getCompletionDeltaHtml(item) {
+      if (item.status !== "resolved") return `<span>等待完成回填</span>`;
+      const pSlot = getHalfSlotValue(item.planDate);
+      const aSlot = getHalfSlotValue(item.actualDate);
+      if (pSlot === null || aSlot === null) return `<span>技术已闭环</span>`;
+      const diffDays = (pSlot - aSlot) * 0.5;
+      if (diffDays > 0) return `<span class="delta-badge early">提前 ${diffDays} 天完成</span>`;
+      if (diffDays === 0) return `<span class="delta-badge ontime">按期完成</span>`;
+      return `<span class="delta-badge late">延期 ${Math.abs(diffDays)} 天完成</span>`;
+    }
+
     function shortDate(d) {
       if (!d) return "";
       return String(d).replace(/^20\d\d-/, "");
@@ -2590,13 +2822,14 @@
       const cur = imgs[idx] || imgs[0];
       const multi = imgs.length > 1;
 
+      const cap = cleanCaption(cur.caption);
       if (isVideo(cur)) {
         return `
           <div class="media-col">
             <div class="media-frame">
               <video src="${esc(cur.src)}" controls playsinline preload="metadata"></video>
             </div>
-            ${cur.caption ? `<div class="media-foot"><span class="media-caption">${esc(cur.caption)}</span></div>` : ""}
+            ${cap ? `<div class="media-foot"><span class="media-caption">${esc(cap)}</span></div>` : ""}
           </div>
         `;
       }
@@ -2604,7 +2837,7 @@
       return `
         <div class="media-col">
           <div class="media-frame" data-carousel="${esc(item.id)}">
-            <img src="${esc(cur.src)}" alt="${esc(cur.caption || item.title)}" loading="lazy"
+            <img src="${esc(cur.src)}" alt="${esc(cap || item.title)}" loading="lazy"
                  onclick="openLightbox('${esc(item.id)}', ${idx})" />
             <span class="media-zoom-hint">点击全屏预览</span>
             ${multi ? `
@@ -2617,15 +2850,126 @@
               </button>
             ` : ""}
           </div>
-          <div class="media-foot">
-            <span class="media-caption">${esc(cur.caption || "")}</span>
-            ${multi ? `
-              <div class="carousel-dots">
-                ${imgs.map((_, i) => `<button type="button" class="carousel-dot ${i === idx ? "active" : ""}" onclick="setCarousel('${esc(item.id)}', ${i})" aria-label="第 ${i + 1} 张"></button>`).join("")}
-              </div>
-            ` : ""}
-          </div>
+          ${(cap || multi) ? `
+            <div class="media-foot">
+              <span class="media-caption">${esc(cap)}</span>
+              ${multi ? `
+                <div class="carousel-dots">
+                  ${imgs.map((_, i) => `<button type="button" class="carousel-dot ${i === idx ? "active" : ""}" onclick="setCarousel('${esc(item.id)}', ${i})" aria-label="第 ${i + 1} 张"></button>`).join("")}
+                </div>
+              ` : ""}
+            </div>
+          ` : ""}
         </div>
+      `;
+    }
+
+    function renderSingleCard(item, idx) {
+      const resolved = item.status === "resolved";
+      const hasMedia = item.images && item.images.length > 0;
+      const noteText = item.solution || item.techNote || "";
+      const numStr = String(idx + 1).padStart(2, "0");
+
+      return `
+        <article class="showcase-card ${resolved ? "is-resolved" : ""}">
+          <div class="card-body-grid ${hasMedia ? "has-media" : ""}">
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-ident">
+                  <span class="card-index">${numStr}</span>
+                  <span class="card-id">${esc(item.id)}</span>
+                  <span class="ident-sep">·</span>
+                  <span class="card-date">${esc(item.date)}</span>
+                  <span class="status-pill ${resolved ? "resolved" : "unresolved"}">
+                    <span class="dot"></span>${resolved ? "已解决" : "未解决"}
+                  </span>
+                  ${item._edited ? `<span class="edited-badge">已标注</span>` : ""}
+                </div>
+                <div class="card-top-actions admin-only">
+                  ${!resolved ? `<button type="button" class="quick-done-btn" onclick="quickMarkDone('${esc(item.id)}')" title="一键标为已解决并自动填入当前半天为实际完成时间">✓ 标记完成</button>` : ""}
+                  <button type="button" class="edit-btn" onclick="openModal('${esc(item.id)}')">标注进度 ›</button>
+                </div>
+              </div>
+
+              <h2 class="card-title">${esc(item.title)}</h2>
+              <p class="card-desc">${esc(item.description)}</p>
+
+              ${item.articleUrl ? `
+                <div class="card-link-row">
+                  <a href="${esc(item.articleUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.articleUrl)}</a>
+                  <button type="button" class="copy-mini" onclick="copyText('${esc(item.articleUrl)}')">复制链接</button>
+                </div>
+              ` : ""}
+
+              ${noteText ? `
+                <div class="card-note">
+                  <div class="card-note-label">${currentSection === "article" ? "解决方案" : "修复与复测记录"}</div>
+                  <div>${esc(noteText)}</div>
+                </div>
+              ` : ""}
+            </div>
+
+            ${hasMedia ? renderMedia(item) : ""}
+          </div>
+
+          <div class="card-meta-footer">
+            <div class="ms-step">
+              <div class="ms-node ${resolved ? "done" : "active"}">
+                ${resolved
+                  ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+                  : `1`}
+              </div>
+              <div class="ms-info">
+                <span class="ms-label">执行负责</span>
+                <div class="ms-val">
+                  ${item.assignee ? `<span class="ms-avatar">${esc(item.assignee.slice(0, 1))}</span><span>${esc(item.assignee)}</span>` : `<span class="ms-val muted">待分配</span>`}
+                </div>
+                <div class="ms-sub">
+                  <span>计划 ${esc(shortDate(item.planDate) || "未定")}</span>
+                  ${getDueTag(item.planDate, item.status)}
+                </div>
+              </div>
+            </div>
+
+            <div class="ms-rail ${resolved ? "filled" : "active-half"}"></div>
+
+            <div class="ms-step">
+              <div class="ms-node ${resolved ? "done" : "pending"}">
+                ${resolved
+                  ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+                  : `2`}
+              </div>
+              <div class="ms-info">
+                <span class="ms-label">实际完成</span>
+                <div class="ms-val ${resolved || item.actualDate ? "" : "muted"}">
+                  ${item.actualDate ? esc(shortDate(item.actualDate)) : (resolved ? "已完成" : "推进中")}
+                </div>
+                <div class="ms-sub">
+                  ${getCompletionDeltaHtml(item)}
+                </div>
+              </div>
+            </div>
+
+            <div class="ms-rail ${(item.verifier || item.verifyDate) ? "filled" : (resolved ? "active-half" : "")}"></div>
+
+            <div class="ms-step">
+              <div class="ms-node ${(item.verifier || item.verifyDate) ? "done" : "pending"}">
+                ${(item.verifier || item.verifyDate)
+                  ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+                  : `3`}
+              </div>
+              <div class="ms-info">
+                <span class="ms-label">复测验收</span>
+                <div class="ms-val ${item.verifier ? "" : "muted"}">
+                  ${item.verifier ? `<span class="ms-avatar">${esc(item.verifier.slice(0, 1))}</span><span>${esc(item.verifier)}</span>` : "待验收"}
+                </div>
+                <div class="ms-sub">
+                  <span>${item.verifyDate ? "验收于 " + esc(shortDate(item.verifyDate)) : (resolved ? "可安排复测" : "完成后验收")}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
       `;
     }
 
@@ -2634,8 +2978,9 @@
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
       const aFilter = document.getElementById("assigneeSelect").value;
       const dFilter = document.getElementById("dateSelect").value;
+      const sortMode = (document.getElementById("sortSelect") && document.getElementById("sortSelect").value) || "date";
 
-      const list = getAllItems(currentSection).filter(item => {
+      let list = getAllItems(currentSection).filter(item => {
         if (statusFilter === "unresolved" && item.status === "resolved") return false;
         if (statusFilter === "resolved" && item.status !== "resolved") return false;
         if (aFilter !== "all" && item.assignee !== aFilter) return false;
@@ -2646,6 +2991,22 @@
         }
         return true;
       });
+
+      if (sortMode === "due") {
+        list = list.slice().sort((a, b) => {
+          const aRes = a.status === "resolved" ? 1 : 0;
+          const bRes = b.status === "resolved" ? 1 : 0;
+          if (aRes !== bRes) return aRes - bRes;
+          const aSlot = getHalfSlotValue(a.planDate);
+          const bSlot = getHalfSlotValue(b.planDate);
+          if (aSlot === null && bSlot === null) return 0;
+          if (aSlot === null) return 1;
+          if (bSlot === null) return -1;
+          return aSlot - bSlot;
+        });
+      } else {
+        list = list.slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      }
 
       const box = document.getElementById("issueContainer");
       if (!list.length) {
@@ -2660,7 +3021,7 @@
           const numStr = String(idx + 1).padStart(2, "0");
           if (hasMedia) mediaMap[item.id] = item.images;
           return `
-            <article class="compact-row">
+            <article class="compact-row ${resolved ? "is-resolved" : ""}">
               <span class="card-index">${numStr}</span>
               <span class="card-id" style="text-align:center;">${esc(item.id)}</span>
               <span class="status-pill ${resolved ? "resolved" : "unresolved"}" style="justify-content:center;">
@@ -2685,113 +3046,26 @@
         return;
       }
 
-      box.innerHTML = `<div class="cards-stack">${list.map((item, idx) => {
-        const resolved = item.status === "resolved";
-        const hasMedia = item.images && item.images.length > 0;
-        const noteText = item.solution || item.techNote || "";
-        const numStr = String(idx + 1).padStart(2, "0");
-
-        return `
-          <article class="showcase-card">
-            <div class="card-body-grid ${hasMedia ? "has-media" : ""}">
-              <div class="card-content">
-                <div class="card-top">
-                  <div class="card-ident">
-                    <span class="card-index">${numStr}</span>
-                    <span class="card-id">${esc(item.id)}</span>
-                    <span class="status-pill ${resolved ? "resolved" : "unresolved"}">
-                      <span class="dot"></span>${resolved ? "已解决" : "未解决"}
-                    </span>
-                    <span class="card-date">${esc(item.date)}</span>
-                    ${item._edited ? `<span class="edited-badge">已标注</span>` : ""}
-                  </div>
-                  <div class="card-top-actions admin-only">
-                    ${!resolved ? `<button type="button" class="quick-done-btn" onclick="quickMarkDone('${esc(item.id)}')" title="一键标为已解决并自动填入今日为实际完成时间">✓ 标记完成</button>` : ""}
-                    <button type="button" class="edit-btn" onclick="openModal('${esc(item.id)}')">标注进度 ›</button>
-                  </div>
-                </div>
-
-                <h2 class="card-title">${esc(item.title)}</h2>
-                <p class="card-desc">${esc(item.description)}</p>
-
-                ${item.articleUrl ? `
-                  <div class="card-link-row">
-                    <a href="${esc(item.articleUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.articleUrl)}</a>
-                    <button type="button" class="copy-mini" onclick="copyText('${esc(item.articleUrl)}')">复制链接</button>
-                  </div>
-                ` : ""}
-
-                ${noteText ? `
-                  <div class="card-note">
-                    <div class="card-note-label">${currentSection === "article" ? "解决方案" : "修复与复测记录"}</div>
-                    <div>${esc(noteText)}</div>
-                  </div>
-                ` : ""}
+      const uniqueDates = [...new Set(list.map(i => i.date || "未标注日期"))];
+      if (sortMode === "date" && dFilter === "all" && uniqueDates.length > 1) {
+        let globalIdx = 0;
+        box.innerHTML = uniqueDates.map(d => {
+          const groupItems = list.filter(i => (i.date || "未标注日期") === d);
+          const cardsHtml = groupItems.map(item => renderSingleCard(item, globalIdx++)).join("");
+          return `
+            <div class="date-group">
+              <div class="date-group-head">
+                <span class="date-group-label">${esc(d)}</span>
+                <span class="date-group-count">${groupItems.length} 项</span>
+                <span class="date-group-line"></span>
               </div>
-
-              ${hasMedia ? renderMedia(item) : ""}
+              <div class="cards-stack">${cardsHtml}</div>
             </div>
-
-            <div class="card-meta-footer">
-              <div class="ms-step">
-                <div class="ms-node ${resolved ? "done" : "active"}">
-                  ${resolved
-                    ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
-                    : `1`}
-                </div>
-                <div class="ms-info">
-                  <span class="ms-label">执行负责</span>
-                  <div class="ms-val">
-                    ${item.assignee ? `<span class="ms-avatar">${esc(item.assignee.slice(0, 1))}</span><span>${esc(item.assignee)}</span>` : `<span class="ms-val muted">待分配</span>`}
-                  </div>
-                  <div class="ms-sub">
-                    <span>计划 ${esc(shortDate(item.planDate) || "未定")}</span>
-                    ${getDueTag(item.planDate, item.status)}
-                  </div>
-                </div>
-              </div>
-
-              <div class="ms-rail ${resolved ? "filled" : "active-half"}"></div>
-
-              <div class="ms-step">
-                <div class="ms-node ${resolved ? "done" : "pending"}">
-                  ${resolved
-                    ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
-                    : `2`}
-                </div>
-                <div class="ms-info">
-                  <span class="ms-label">实际完成</span>
-                  <div class="ms-val ${resolved || item.actualDate ? "" : "muted"}">
-                    ${item.actualDate ? esc(shortDate(item.actualDate)) : (resolved ? "已完成" : "推进中")}
-                  </div>
-                  <div class="ms-sub">
-                    <span>${resolved ? "技术已闭环" : "等待完成回填"}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="ms-rail ${(item.verifier || item.verifyDate) ? "filled" : (resolved ? "active-half" : "")}"></div>
-
-              <div class="ms-step">
-                <div class="ms-node ${(item.verifier || item.verifyDate) ? "done" : "pending"}">
-                  ${(item.verifier || item.verifyDate)
-                    ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
-                    : `3`}
-                </div>
-                <div class="ms-info">
-                  <span class="ms-label">复测验收</span>
-                  <div class="ms-val ${item.verifier ? "" : "muted"}">
-                    ${item.verifier ? `<span class="ms-avatar">${esc(item.verifier.slice(0, 1))}</span><span>${esc(item.verifier)}</span>` : "待验收"}
-                  </div>
-                  <div class="ms-sub">
-                    <span>${item.verifyDate ? "验收于 " + esc(shortDate(item.verifyDate)) : (resolved ? "可安排复测" : "完成后验收")}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("")}</div>`;
+          `;
+        }).join("");
+      } else {
+        box.innerHTML = `<div class="cards-stack">${list.map((item, idx) => renderSingleCard(item, idx)).join("")}</div>`;
+      }
 
       bindSwipe();
     }
@@ -2840,8 +3114,8 @@
       document.getElementById("lbPrev").style.display = multi ? "flex" : "none";
       document.getElementById("lbNext").style.display = multi ? "flex" : "none";
       document.getElementById("lbCaption").textContent = multi
-        ? `${lbIdx + 1} / ${lbList.length}  ·  ${cur.caption || ""}`
-        : (cur.caption || "");
+        ? `${lbIdx + 1} / ${lbList.length}${cleanCaption(cur.caption) ? "  ·  " + cleanCaption(cur.caption) : ""}`
+        : cleanCaption(cur.caption);
     }
 
     function stepLightbox(delta) {
@@ -3186,7 +3460,7 @@
             dataUrl,
             base64,
             ext,
-            caption: file.name ? file.name.replace(/\.[^.]+$/, "") : "问题截图"
+            caption: cleanCaption(file.name ? file.name.replace(/\.[^.]+$/, "") : "")
           });
           renderUploadList();
         };
