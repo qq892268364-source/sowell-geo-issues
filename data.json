@@ -221,6 +221,31 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-07",
+      "date": "2026-12-09",
+      "assignee": "余洪",
+      "planDate": "2026-12-10 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "洞察分析中的日期选择展示不对 没有展示全",
+      "description": "需要根据选择日期具体选择",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-07-1796787356267-1.png",
+          "caption": "27c486a94c0ddb21389d755870595983"
+        },
+        {
+          "src": "images/up-sys-07-1796787356267-2.png",
+          "caption": "31be350a4b7d99bb9401433525ef9668"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-06",
       "date": "2026-12-07",
       "assignee": "余洪",
