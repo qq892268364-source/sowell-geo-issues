@@ -81,8 +81,8 @@
       "assignee": "周游",
       "planDate": "2026-12-10",
       "actualDate": "2026-12-09",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "王涛",
+      "verifyDate": "2026-12-09 下午",
       "status": "resolved",
       "title": "文章生成时设置 2 张图，实际只生成 1 张图",
       "description": "在文章生成配置中设置了生成 2 张配图，但最终生成的文章里只出现 1 张图片，配图数量与设置不符。",
@@ -245,17 +245,17 @@
       "verifier": "",
       "verifyDate": "",
       "status": "unresolved",
-      "title": "未执行生产文章 系统后台展示列队中",
-      "description": "黄金游轮今天（12月9号）没有生成文章，但是这么多队列中，点进去是12月7号的文章 。",
+      "title": "12月9号未生产黄金游轮的文章，后台登录进去显示很多在队列中点看看是12月7号生产的文章",
+      "description": "技术排查系统",
       "articleUrl": "",
       "images": [
         {
-          "src": "images/up-sys-09-1796800948364-1.png",
-          "caption": "列表图"
+          "src": "images/up-sys-09-1796800610368-1.png",
+          "caption": "问题截图"
         },
         {
-          "src": "images/up-sys-09-1796800948364-2.png",
-          "caption": "详情图"
+          "src": "images/up-sys-09-1796800610368-2.png",
+          "caption": "问题截图"
         }
       ],
       "solution": "",
