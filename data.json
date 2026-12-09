@@ -245,12 +245,12 @@
       "verifier": "",
       "verifyDate": "",
       "status": "unresolved",
-      "title": "知识库上传图片没有上传的按钮了",
-      "description": "上传知识库的时候按钮没有了没法上传",
+      "title": "知识库上传图片没有入口了",
+      "description": "上传企业知识库没有入口了 需要程序检查",
       "articleUrl": "",
       "images": [
         {
-          "src": "images/up-sys-08-1796798381397-1.jpg",
+          "src": "images/up-sys-08-1796798593730-1.jpg",
           "caption": "问题截图"
         }
       ],
