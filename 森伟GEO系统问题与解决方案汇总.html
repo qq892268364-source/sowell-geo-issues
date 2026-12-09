@@ -1605,6 +1605,7 @@
       </div>
 
       <div class="nav-right">
+        <button type="button" class="pill-btn admin-only" id="recoverBtn" style="display:none;background:var(--orange-bg);color:var(--orange);font-weight:600;" onclick="recoverDraft()"></button>
         <button type="button" class="pill-btn add-btn admin-only" onclick="openAddModal()">+ 新增问题</button>
         <button type="button" class="pill-btn hide-sm" onclick="toggleViewMode()">
           <span id="viewBtnLabel">极简清单</span>
@@ -2621,6 +2622,90 @@
       }
     }
 
+    // ==================== 找回此前仅暂存在浏览器里的录入 ====================
+    function readLegacyDraft() {
+      const result = { items: [], blobs: {}, overridesMap: {} };
+      try {
+        const raw = localStorage.getItem("sowell_geo_draft_v2");
+        if (raw) {
+          const d = JSON.parse(raw);
+          result.blobs = d.pendingImageBlobs || {};
+          const all = [].concat((d.data && d.data.articleIssues) || [], (d.data && d.data.systemIssues) || []);
+          const cat = id => (/^ART-/.test(id) ? "article" : "system");
+          all.forEach(it => {
+            const base = findBaseItem(it.id);
+            if (!base) result.items.push({ cat: cat(it.id), item: it });
+            else if (JSON.stringify(base) !== JSON.stringify(it)) result.items.push({ cat: cat(it.id), item: it, existing: true });
+          });
+        }
+        const ov = localStorage.getItem("sowell_geo_track_v4");
+        if (ov) {
+          const o = JSON.parse(ov) || {};
+          Object.keys(o).forEach(id => { if (findBaseItem(id)) result.overridesMap[id] = o[id]; });
+        }
+      } catch (e) {}
+      return result;
+    }
+
+    function refreshRecoverBtn() {
+      const btn = document.getElementById("recoverBtn");
+      if (!btn) return;
+      const r = readLegacyDraft();
+      const n = r.items.length + Object.keys(r.overridesMap).length;
+      btn.style.display = n > 0 ? "" : "none";
+      btn.textContent = `找回未发布的录入 (${n})`;
+    }
+
+    async function recoverDraft() {
+      if (!isAdminLoggedIn()) { openAdminModal(); return; }
+      const r = readLegacyDraft();
+      const n = r.items.length + Object.keys(r.overridesMap).length;
+      if (!n) { showToast("没有可找回的录入"); return; }
+      if (!confirm(`在本浏览器找到 ${n} 条此前未发布的录入/修改，现在发布到线上吗？`)) return;
+      const btn = document.getElementById("recoverBtn");
+      btn.disabled = true;
+      try {
+        for (const entry of r.items) {
+          const it = JSON.parse(JSON.stringify(entry.item));
+          delete it._edited;
+          for (let i = 0; i < (it.images || []).length; i++) {
+            const img = it.images[i];
+            const diskPath = img._diskPath;
+            if (diskPath && r.blobs[diskPath]) {
+              btn.textContent = `上传截图 ${i + 1}/${it.images.length}…`;
+              await ghPutFile(diskPath, r.blobs[diskPath].split(",")[1], `找回 ${it.id} 截图`);
+              it.images[i] = { src: diskPath, caption: img.caption || "问题截图" };
+            } else if (/^data:/.test(img.src || "")) {
+              it.images[i] = null;
+            } else {
+              it.images[i] = { ...(img.type ? { type: img.type } : {}), src: img._diskPath || img.src, caption: img.caption || "" };
+            }
+          }
+          it.images = it.images.filter(Boolean);
+          const list = entry.cat === "article" ? DATA.articleIssues : DATA.systemIssues;
+          const idx = list.findIndex(x => x.id === it.id);
+          if (idx >= 0) list[idx] = it; else list.unshift(it);
+        }
+        Object.keys(r.overridesMap).forEach(id => {
+          const base = findBaseItem(id);
+          if (base) Object.assign(base, r.overridesMap[id]);
+        });
+        btn.textContent = "同步线上…";
+        await pushDataJsonToGitHub("石子平找回并发布此前暂存的录入");
+        localStorage.removeItem("sowell_geo_draft_v2");
+        localStorage.removeItem("sowell_geo_track_v4");
+        rebuildFilters();
+        render();
+        refreshRecoverBtn();
+        showToast(`已找回并发布 ${n} 条录入`);
+      } catch (err) {
+        showToast("找回发布失败：" + (err.message || "请检查网络或重新登录"));
+        refreshRecoverBtn();
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     function openAdminModal() {
       const auth = getAdminAuth();
       document.getElementById("adminAccountInput").value = ALLOWED_ADMIN;
@@ -3061,7 +3146,8 @@
     applyAdminUI();
     rebuildFilters();
     render();
-    loadRemoteData();
+    refreshRecoverBtn();
+    loadRemoteData().then(refreshRecoverBtn);
   </script>
 </body>
 </html>
