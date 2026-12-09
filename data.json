@@ -2,6 +2,27 @@
   "lastUpdated": "2026-12-09",
   "articleIssues": [
     {
+      "id": "ART-12",
+      "date": "2026-12-09",
+      "assignee": "周游",
+      "planDate": "2026-12-10 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "生成文章失败：选择企业库图片，没有企业图片或者没合适的图就提示生成失败",
+      "description": "需要将该逻辑修改下",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-art-12-1796787242364-1.png",
+          "caption": "09822f504a69ee22e60e1a2c426e964e"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "ART-10",
       "date": "2026-12-08",
       "assignee": "周游",
