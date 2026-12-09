@@ -2,6 +2,22 @@
   "lastUpdated": "2026-12-09",
   "articleIssues": [
     {
+      "id": "ART-13",
+      "date": "2026-12-09",
+      "assignee": "周游",
+      "planDate": "2026-12-09 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "内容创作中增加【增加】功能",
+      "description": "内容创作增加一个【增加】的功能，拿现在编辑的界面改，把编辑内容区域换成在线编辑器",
+      "articleUrl": "",
+      "images": [],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "ART-12",
       "date": "2026-12-09",
       "assignee": "周游",
