@@ -213,6 +213,49 @@
       opacity: 0.72;
     }
 
+    .seg-badge.rej-alert {
+      color: var(--red-text);
+      font-weight: 700;
+      opacity: 1;
+    }
+
+    .seg button.active-dark .seg-badge.rej-alert {
+      color: #ff6961;
+    }
+
+    .nav-rej-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: var(--r-pill);
+      background: var(--red-bg);
+      color: var(--red-text);
+      font-size: 11px;
+      font-weight: 650;
+      line-height: 1.45;
+      margin-left: 2px;
+    }
+
+    .empty-jump-btn {
+      margin-top: 16px;
+      height: 36px;
+      padding: 0 18px;
+      border: none;
+      border-radius: var(--r-pill);
+      background: var(--text);
+      color: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 0.16s, transform 0.14s var(--ease-out);
+    }
+
+    .empty-jump-btn:hover { opacity: 0.88; }
+    .empty-jump-btn:active { transform: scale(0.97); }
+
     .nav-right {
       display: flex;
       align-items: center;
@@ -2003,10 +2046,10 @@
       <div class="nav-center">
         <div class="seg" role="tablist" aria-label="问题板块">
           <button type="button" id="tab-article" class="active" onclick="switchSection('article')">
-            写文章问题 <span class="seg-badge" id="navCountArticle">9</span>
+            写文章问题 <span class="seg-badge" id="navCountArticle">9</span><span class="nav-rej-pill" id="navRejArticle" style="display:none;"></span>
           </button>
           <button type="button" id="tab-system" onclick="switchSection('system')">
-            GEO 系统问题 <span class="seg-badge" id="navCountSystem">6</span>
+            GEO 系统问题 <span class="seg-badge" id="navCountSystem">6</span><span class="nav-rej-pill" id="navRejSystem" style="display:none;"></span>
           </button>
         </div>
       </div>
@@ -2076,10 +2119,10 @@
     <!-- 3. Filter Toolbar -->
     <section class="toolbar" id="listAnchor" aria-label="筛选与搜索">
       <div class="seg">
-        <button type="button" id="sf-all" class="active-dark" onclick="setStatusFilter('all')">全部</button>
-        <button type="button" id="sf-unresolved" onclick="setStatusFilter('unresolved')">未解决</button>
-        <button type="button" id="sf-rejected" onclick="setStatusFilter('rejected')">已打回</button>
-        <button type="button" id="sf-resolved" onclick="setStatusFilter('resolved')">已解决</button>
+        <button type="button" id="sf-all" class="active-dark" onclick="setStatusFilter('all')">全部 <span class="seg-badge" id="sfCountAll"></span></button>
+        <button type="button" id="sf-unresolved" onclick="setStatusFilter('unresolved')">未解决 <span class="seg-badge" id="sfCountUn"></span></button>
+        <button type="button" id="sf-rejected" onclick="setStatusFilter('rejected')">已打回 <span class="seg-badge" id="sfCountRej"></span></button>
+        <button type="button" id="sf-resolved" onclick="setStatusFilter('resolved')">已解决 <span class="seg-badge" id="sfCountRe"></span></button>
       </div>
 
       <div class="toolbar-right">
@@ -2787,7 +2830,7 @@
       "planDate": "2026-12-09 下午",
       "actualDate": "2026-12-09 下午",
       "verifier": "石子平",
-      "verifyDate": "2026-12-10 上午",
+      "verifyDate": "2026-12-09 上午",
       "status": "resolved",
       "title": "操作在途任务先选某企业再切回「全部」时，页面信息全部清空",
       "description": "操作在途任务时，先点击筛选某个企业，然后再点击切回「全部」，页面内容会全部清除且不显示任何信息，需要技术调整修复。",
@@ -2799,17 +2842,28 @@
           "caption": "在途任务切换企业回全部后页面清空"
         }
       ],
-      "techNote": ""
+      "techNote": "",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-09 上午",
+          "note": "",
+          "images": []
+        }
+      ],
+      "verifyResult": "passed"
     },
     {
       "id": "SYS-05",
       "date": "2026-12-07",
       "assignee": "余洪",
       "planDate": "2026-12-09 下午",
-      "actualDate": "2026-12-09 下午",
-      "verifier": "",
-      "verifyDate": "",
-      "status": "resolved",
+      "actualDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-10 上午",
+      "status": "unresolved",
       "title": "刚绑定的账号容易掉线，导致授权失败与分发失败",
       "description": "在「分发执行 → 账号管理 / 分发任务」中，刚完成绑定的平台账号（如 douyin，Playwright 浏览器路径）极易掉线并出现授权失败，导致分发任务执行失败（如活动 DC-20261207-7BC4F97A 发布/验证 0/0，状态显示失败）。",
       "articleUrl": "",
@@ -2819,7 +2873,31 @@
           "caption": "分发任务失败现场"
         }
       ],
-      "techNote": ""
+      "techNote": "",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "rejected",
+          "verifier": "石子平",
+          "date": "2026-12-10 上午",
+          "note": "重新绑定新账号后人出现上面的问题：排查是账号掉了还是文章结构被平台限制了",
+          "images": [
+            {
+              "src": "images/rt-sys-05-1796873102686-1.png",
+              "caption": "账号健康度是100但是发布不出去"
+            },
+            {
+              "src": "images/rt-sys-05-1796873102686-2.png",
+              "caption": "文章发布失败"
+            },
+            {
+              "src": "images/rt-sys-05-1796873102686-3.png",
+              "caption": "账号状态"
+            }
+          ]
+        }
+      ],
+      "verifyResult": "rejected"
     },
     {
       "id": "SYS-04",
@@ -2904,31 +2982,6 @@
   ]
 };
 
-    // ==================== 本地标注持久化 ====================
-    const STORAGE_KEY = "sowell_geo_track_v4";
-    let overrides = {};
-    try { overrides = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (e) { overrides = {}; }
-
-    function saveOverrides() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides)); } catch (e) {}
-      updateSyncBar();
-    }
-
-    function getMergedItem(item) {
-      const ov = overrides[item.id];
-      return ov ? Object.assign({}, item, ov, { _edited: true }) : item;
-    }
-
-    function getAllItems(section) {
-      const list = section === "article" ? DATA.articleIssues : DATA.systemIssues;
-      return list.map(getMergedItem);
-    }
-
-    function findBaseItem(id) {
-      return DATA.articleIssues.find(i => i.id === id) || DATA.systemIssues.find(i => i.id === id);
-    }
-
-    // ==================== 状态与工具 ====================
     let currentSection = "article";
     let statusFilter = "all";
     let viewMode = "card";
@@ -3079,8 +3132,18 @@
     }
 
     // ==================== 导航与主题 ====================
+    function isItemRejected(item) {
+      if (!item || item.status === "resolved") return false;
+      if (item.verifyResult === "rejected") return true;
+      return Array.isArray(item.retestHistory) && item.retestHistory.length > 0 && item.retestHistory[0].result === "rejected";
+    }
+
     function switchSection(sec) {
       currentSection = sec;
+      try {
+        sessionStorage.setItem("sowell_geo_sec", sec);
+        if (location.protocol !== "file:") history.replaceState(null, "", "#" + sec);
+      } catch (e) {}
       document.getElementById("tab-article").classList.toggle("active", sec === "article");
       document.getElementById("tab-system").classList.toggle("active", sec === "system");
       document.getElementById("heroTitle").textContent = sec === "article" ? "写文章问题与解决方案" : "GEO 系统问题汇总";
@@ -3088,6 +3151,25 @@
         ? "聚焦文章生成中的配图匹配、事实引用、排版规范与内容口径问题，实时同步执行人进度与验收记录。"
         : "汇总 GEO 平台在途任务、账号授权、评分展示与题库生成等系统缺陷，支持现场录屏回放与验收追踪。";
       rebuildFilters();
+      render();
+    }
+
+    function jumpToSectionFilter(sec, st) {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("assigneeSelect").value = "all";
+      document.getElementById("dateSelect").value = "all";
+      statusFilter = st;
+      ["all", "unresolved", "rejected", "resolved"].forEach(k => {
+        const el = document.getElementById("sf-" + k);
+        if (el) el.classList.toggle("active-dark", k === st);
+      });
+      switchSection(sec);
+    }
+
+    function clearSubFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("assigneeSelect").value = "all";
+      document.getElementById("dateSelect").value = "all";
       render();
     }
 
@@ -3133,14 +3215,30 @@
     function updateOverview() {
       const aList = getAllItems("article");
       const sList = getAllItems("system");
+      const aRej = aList.filter(isItemRejected).length;
+      const sRej = sList.filter(isItemRejected).length;
+
       document.getElementById("navCountArticle").textContent = aList.length;
       document.getElementById("navCountSystem").textContent = sList.length;
+
+      const navRejA = document.getElementById("navRejArticle");
+      const navRejS = document.getElementById("navRejSystem");
+      if (navRejA) {
+        navRejA.textContent = `${aRej}打回`;
+        navRejA.style.display = aRej > 0 ? "inline-flex" : "none";
+      }
+      if (navRejS) {
+        navRejS.textContent = `${sRej}打回`;
+        navRejS.style.display = sRej > 0 ? "inline-flex" : "none";
+      }
+
       document.getElementById("lastUpdatedText").textContent = DATA.lastUpdated;
 
       const list = currentSection === "article" ? aList : sList;
       const total = list.length;
       const re = list.filter(i => i.status === "resolved").length;
       const un = total - re;
+      const rej = list.filter(isItemRejected).length;
       const pct = total ? Math.round((re / total) * 100) : 0;
 
       document.getElementById("kpiTotal").textContent = total;
@@ -3148,9 +3246,27 @@
       document.getElementById("kpiRe").textContent = re;
       document.getElementById("kpiAll").textContent = aList.length + sList.length;
       document.getElementById("bannerPct").textContent = pct + "%";
-      document.getElementById("bannerStatusText").textContent = un === 0
-        ? "全部事项已闭环"
-        : `${un} 项待跟进处理`;
+
+      const statusEl = document.getElementById("bannerStatusText");
+      if (un === 0) {
+        statusEl.textContent = "全部事项已闭环";
+      } else if (rej > 0) {
+        statusEl.innerHTML = `${un} 项待跟进（含 <span style="color:#ff6961;font-weight:700;">${rej} 项已打回</span>）`;
+      } else {
+        statusEl.textContent = `${un} 项待跟进处理`;
+      }
+
+      const sfAll = document.getElementById("sfCountAll");
+      const sfUn = document.getElementById("sfCountUn");
+      const sfRej = document.getElementById("sfCountRej");
+      const sfRe = document.getElementById("sfCountRe");
+      if (sfAll) sfAll.textContent = total;
+      if (sfUn) sfUn.textContent = un;
+      if (sfRej) {
+        sfRej.textContent = rej;
+        sfRej.classList.toggle("rej-alert", rej > 0);
+      }
+      if (sfRe) sfRe.textContent = re;
 
       const circ = 2 * Math.PI * 31;
       document.getElementById("ringFg").style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(2);
@@ -3251,7 +3367,7 @@
 
     function renderSingleCard(item, idx) {
       const resolved = item.status === "resolved";
-      const isRejected = !resolved && item.verifyResult === "rejected";
+      const isRejected = isItemRejected(item);
       const isPassed = resolved && item.verifyResult === "passed";
       const rejCount = (Array.isArray(item.retestHistory) ? item.retestHistory : []).filter(r => r.result === "rejected").length;
       const hasMedia = item.images && item.images.length > 0;
@@ -3385,7 +3501,7 @@
 
       let list = getAllItems(currentSection).filter(item => {
         if (statusFilter === "unresolved" && item.status === "resolved") return false;
-        if (statusFilter === "rejected" && !(item.status !== "resolved" && item.verifyResult === "rejected")) return false;
+        if (statusFilter === "rejected" && !isItemRejected(item)) return false;
         if (statusFilter === "resolved" && item.status !== "resolved") return false;
         if (aFilter !== "all" && item.assignee !== aFilter) return false;
         if (dFilter !== "all" && item.date !== dFilter) return false;
@@ -3415,6 +3531,21 @@
 
       const box = document.getElementById("issueContainer");
       if (!list.length) {
+        if (statusFilter === "rejected") {
+          const curRej = getAllItems(currentSection).filter(isItemRejected).length;
+          const otherSec = currentSection === "article" ? "system" : "article";
+          const otherRej = getAllItems(otherSec).filter(isItemRejected).length;
+          const curName = currentSection === "article" ? "写文章问题" : "GEO 系统问题";
+          const otherName = otherSec === "article" ? "写文章问题" : "GEO 系统问题";
+          if (curRej > 0) {
+            box.innerHTML = `<div class="empty-state"><h3>当前筛选条件下暂无已打回事项</h3><p>「${curName}」共有 <strong style="color:var(--red-text);">${curRej}</strong> 项已打回，但被日期、执行人或搜索词过滤了</p><button type="button" class="empty-jump-btn" onclick="clearSubFilters()">显示全部已打回 (${curRej}) ›</button></div>`;
+            return;
+          }
+          if (otherRej > 0) {
+            box.innerHTML = `<div class="empty-state"><h3>当前「${curName}」暂无已打回事项</h3><p>「${otherName}」中有 <strong style="color:var(--red-text);">${otherRej}</strong> 项已打回重改的事项</p><button type="button" class="empty-jump-btn" onclick="jumpToSectionFilter('${otherSec}','rejected')">查看「${otherName}」已打回 (${otherRej}) ›</button></div>`;
+            return;
+          }
+        }
         box.innerHTML = `<div class="empty-state"><h3>暂无匹配的事项</h3><p>试试切换状态筛选或清空搜索关键词</p></div>`;
         return;
       }
@@ -3422,7 +3553,7 @@
       if (viewMode === "compact") {
         box.innerHTML = `<div class="compact-panel">${list.map((item, idx) => {
           const resolved = item.status === "resolved";
-          const isRejected = !resolved && item.verifyResult === "rejected";
+          const isRejected = isItemRejected(item);
           const isPassed = resolved && item.verifyResult === "passed";
           const stClass = isRejected ? "rejected" : (resolved ? "resolved" : "unresolved");
           const stText = isRejected ? "已打回" : (isPassed ? "验收通过" : (resolved ? "待复测" : "未解决"));
@@ -3707,6 +3838,7 @@
         localStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ user: ALLOWED_ADMIN, token }));
         applyAdminUI();
         closeAdminModal();
+        loadRemoteData();
         showToast("欢迎回来，石子平！已直连 GitHub，修改将自动发布上线");
       } catch (err) {
         showToast(err.message || "验证失败，请检查密钥");
@@ -3774,9 +3906,24 @@
     async function loadRemoteData() {
       if (location.protocol === "file:") return;
       try {
-        const res = await fetch(`data.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return;
-        const remote = await res.json();
+        let remote = null;
+        const auth = getAdminAuth();
+        if (auth && auth.token) {
+          try {
+            const apiRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/data.json?ref=${GH_BRANCH}&t=${Date.now()}`, {
+              headers: {
+                Authorization: `Bearer ${auth.token}`,
+                Accept: "application/vnd.github.raw+json"
+              },
+              cache: "no-store"
+            });
+            if (apiRes.ok) remote = await apiRes.json();
+          } catch (e) {}
+        }
+        if (!remote) {
+          const res = await fetch(`data.json?t=${Date.now()}`, { cache: "no-store" });
+          if (res.ok) remote = await res.json();
+        }
         if (remote && Array.isArray(remote.articleIssues) && Array.isArray(remote.systemIssues)) {
           DATA.lastUpdated = remote.lastUpdated || DATA.lastUpdated;
           DATA.articleIssues = remote.articleIssues;
@@ -4252,6 +4399,9 @@
 
         const sy = savedScrollY;
         closeRetestModal();
+        if (retestVerdict === "rejected" && statusFilter === "resolved") {
+          setStatusFilter("rejected");
+        }
         rebuildFilters();
         render();
         window.scrollTo(0, sy);
@@ -4313,10 +4463,25 @@
     bindDropZone("uploadZone", handleAddFiles);
     bindDropZone("rtUploadZone", handleRetestFiles);
 
-    // 初始化：应用账号权限，并自动拉取线上最新 data.json
+    // 初始化：恢复上次停留板块、应用账号权限，并自动拉取线上最新 data.json
     applyAdminUI();
-    rebuildFilters();
-    render();
+    (function restoreInitialSection() {
+      let initSec = "article";
+      try {
+        const h = (location.hash || "").replace(/^#/, "");
+        if (h === "system" || h === "article") initSec = h;
+        else {
+          const saved = sessionStorage.getItem("sowell_geo_sec");
+          if (saved === "system" || saved === "article") initSec = saved;
+        }
+      } catch (e) {}
+      if (initSec !== currentSection) {
+        switchSection(initSec);
+      } else {
+        rebuildFilters();
+        render();
+      }
+    })();
     refreshRecoverBtn();
     loadRemoteData().then(refreshRecoverBtn);
   </script>
