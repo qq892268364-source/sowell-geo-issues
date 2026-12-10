@@ -83,11 +83,11 @@
       "id": "ART-11",
       "date": "2026-12-08",
       "assignee": "周游",
-      "planDate": "2026-12-09",
-      "actualDate": "",
+      "planDate": "2026-12-10 下午",
+      "actualDate": "2026-12-10 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "盛业检测",
       "description": "文章中出现电话号码，软广性质较为明显",
       "articleUrl": "",
@@ -98,7 +98,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-01",
