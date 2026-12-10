@@ -223,17 +223,35 @@
       color: #ff6961;
     }
 
-    .nav-rej-pill {
+    .seg-badge.verify-alert {
+      color: var(--accent-link);
+      font-weight: 700;
+      opacity: 1;
+    }
+
+    .seg button.active-dark .seg-badge.verify-alert {
+      color: #64d2ff;
+    }
+
+    .nav-rej-pill, .nav-verify-pill {
       display: inline-flex;
       align-items: center;
       padding: 1px 6px;
       border-radius: var(--r-pill);
-      background: var(--red-bg);
-      color: var(--red-text);
       font-size: 11px;
       font-weight: 650;
       line-height: 1.45;
       margin-left: 2px;
+    }
+
+    .nav-rej-pill {
+      background: var(--red-bg);
+      color: var(--red-text);
+    }
+
+    .nav-verify-pill {
+      background: var(--accent-bg);
+      color: var(--accent-link);
     }
 
     .empty-jump-btn {
@@ -620,8 +638,12 @@
     }
 
     .kpi-num.warn { color: #ff9f0a; }
+    .kpi-num.info { color: #64d2ff; }
     .kpi-num.ok   { color: #30d158; }
     .kpi-num.muted { color: rgba(255, 255, 255, 0.72); }
+
+    .kpi-item.clickable { cursor: pointer; border-radius: 10px; transition: background 0.16s; }
+    .kpi-item.clickable:hover { background: rgba(255, 255, 255, 0.06); }
 
     .kpi-name {
       font-size: 12px;
@@ -917,6 +939,9 @@
 
     .status-pill.rejected { color: var(--red-text); background: var(--red-bg); }
     .status-pill.rejected .dot { background: var(--red); }
+
+    .status-pill.pending { color: var(--accent-link); background: var(--accent-bg); }
+    .status-pill.pending .dot { background: var(--accent); }
 
     .status-pill.resolved { color: var(--green-text); background: var(--green-bg); }
     .status-pill.resolved .dot { background: var(--green); }
@@ -1365,12 +1390,25 @@
       transition: all 0.18s var(--ease-out);
     }
 
+    .quick-done-btn.primary {
+      border-color: rgba(48, 209, 88, 0.36);
+      background: var(--green-bg);
+      color: var(--green-text);
+      font-weight: 600;
+    }
+
     .quick-done-btn:hover {
       border-color: rgba(48, 209, 88, 0.45);
       background: var(--green-bg);
       color: var(--green-text);
     }
     .quick-done-btn:active { transform: scale(0.96); }
+
+    .ms-node.verify-wait {
+      background: var(--accent-bg);
+      color: var(--accent-link);
+      border: 1.5px solid rgba(0, 113, 227, 0.38);
+    }
 
     .due-tag {
       font-size: 11px;
@@ -1931,8 +1969,9 @@
       .media-col { max-width: 100%; }
       .media-frame { max-height: 280px; }
       .toolbar { flex-direction: column; align-items: stretch; gap: 12px; }
-      .toolbar .seg { width: 100%; }
-      .toolbar .seg button { flex: 1; justify-content: center; min-height: 36px; }
+      .toolbar .seg { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .toolbar .seg::-webkit-scrollbar { display: none; }
+      .toolbar .seg button { flex: 1 0 auto; justify-content: center; min-height: 36px; padding: 6px 12px; }
       .toolbar-right {
         width: 100%;
         display: grid;
@@ -2046,10 +2085,10 @@
       <div class="nav-center">
         <div class="seg" role="tablist" aria-label="问题板块">
           <button type="button" id="tab-article" class="active" onclick="switchSection('article')">
-            写文章问题 <span class="seg-badge" id="navCountArticle">9</span><span class="nav-rej-pill" id="navRejArticle" style="display:none;"></span>
+            写文章问题 <span class="seg-badge" id="navCountArticle">9</span><span class="nav-rej-pill" id="navRejArticle" style="display:none;"></span><span class="nav-verify-pill" id="navVerifyArticle" style="display:none;"></span>
           </button>
           <button type="button" id="tab-system" onclick="switchSection('system')">
-            GEO 系统问题 <span class="seg-badge" id="navCountSystem">6</span><span class="nav-rej-pill" id="navRejSystem" style="display:none;"></span>
+            GEO 系统问题 <span class="seg-badge" id="navCountSystem">6</span><span class="nav-rej-pill" id="navRejSystem" style="display:none;"></span><span class="nav-verify-pill" id="navVerifySystem" style="display:none;"></span>
           </button>
         </div>
       </div>
@@ -2090,27 +2129,27 @@
             <div class="ring-center" id="bannerPct">0%</div>
           </div>
           <div class="banner-headline">
-            <span class="banner-label">当前板块闭环率</span>
+            <span class="banner-label">当前板块验收闭环率</span>
             <span class="banner-status-text" id="bannerStatusText">9 项待跟进处理</span>
           </div>
         </div>
 
         <div class="banner-kpis">
-          <div class="kpi-item">
+          <div class="kpi-item clickable" onclick="setStatusFilter('all')" title="查看当前板块全部事项">
             <span class="kpi-num" id="kpiTotal">9</span>
             <span class="kpi-name">当前板块总数</span>
           </div>
-          <div class="kpi-item">
+          <div class="kpi-item clickable" onclick="setStatusFilter('open')" title="查看待修复事项">
             <span class="kpi-num warn" id="kpiUn">9</span>
-            <span class="kpi-name">待解决</span>
+            <span class="kpi-name">待修复 / 打回</span>
           </div>
-          <div class="kpi-item">
+          <div class="kpi-item clickable" onclick="setStatusFilter('pending_verify')" title="查看开发已改完、等待复测验收的事项">
+            <span class="kpi-num info" id="kpiPending">0</span>
+            <span class="kpi-name">待复测验收</span>
+          </div>
+          <div class="kpi-item clickable" onclick="setStatusFilter('verified')" title="查看复测验收通过的闭环事项">
             <span class="kpi-num ok" id="kpiRe">0</span>
-            <span class="kpi-name">已解决</span>
-          </div>
-          <div class="kpi-item">
-            <span class="kpi-num muted" id="kpiAll">15</span>
-            <span class="kpi-name">全系统总计</span>
+            <span class="kpi-name">已验收闭环</span>
           </div>
         </div>
       </div>
@@ -2120,9 +2159,10 @@
     <section class="toolbar" id="listAnchor" aria-label="筛选与搜索">
       <div class="seg">
         <button type="button" id="sf-all" class="active-dark" onclick="setStatusFilter('all')">全部 <span class="seg-badge" id="sfCountAll"></span></button>
-        <button type="button" id="sf-unresolved" onclick="setStatusFilter('unresolved')">未解决 <span class="seg-badge" id="sfCountUn"></span></button>
+        <button type="button" id="sf-open" onclick="setStatusFilter('open')">待修复 <span class="seg-badge" id="sfCountOpen"></span></button>
         <button type="button" id="sf-rejected" onclick="setStatusFilter('rejected')">已打回 <span class="seg-badge" id="sfCountRej"></span></button>
-        <button type="button" id="sf-resolved" onclick="setStatusFilter('resolved')">已解决 <span class="seg-badge" id="sfCountRe"></span></button>
+        <button type="button" id="sf-pending_verify" onclick="setStatusFilter('pending_verify')">待复测 <span class="seg-badge" id="sfCountPending"></span></button>
+        <button type="button" id="sf-verified" onclick="setStatusFilter('verified')">已验收 <span class="seg-badge" id="sfCountVerified"></span></button>
       </div>
 
       <div class="toolbar-right">
@@ -3131,11 +3171,27 @@
       window._toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
     }
 
-    // ==================== 导航与主题 ====================
+    // ==================== 导航与主题（4 态严格互斥闭环） ====================
+    // 严格互斥的 4 个生命周期阶段：
+    //   1. open           待修复（未完成且未打回）
+    //   2. rejected       已打回（复测不合格退回重改）
+    //   3. pending_verify 待复测（开发已改完，待复测验收）
+    //   4. verified       已验收（复测合格，真正闭环）
+    function getItemStage(item) {
+      if (!item) return "open";
+      const hist = Array.isArray(item.retestHistory) ? item.retestHistory : [];
+      const latestRes = hist.length > 0 ? hist[0].result : "";
+      if (item.status !== "resolved") {
+        if (item.verifyResult === "rejected" || latestRes === "rejected") return "rejected";
+        return "open";
+      }
+      if (item.verifyResult === "passed") return "verified";
+      if (item.verifyResult !== "rejected" && Boolean(item.verifier || item.verifyDate)) return "verified";
+      return "pending_verify";
+    }
+
     function isItemRejected(item) {
-      if (!item || item.status === "resolved") return false;
-      if (item.verifyResult === "rejected") return true;
-      return Array.isArray(item.retestHistory) && item.retestHistory.length > 0 && item.retestHistory[0].result === "rejected";
+      return getItemStage(item) === "rejected";
     }
 
     function switchSection(sec) {
@@ -3159,7 +3215,7 @@
       document.getElementById("assigneeSelect").value = "all";
       document.getElementById("dateSelect").value = "all";
       statusFilter = st;
-      ["all", "unresolved", "rejected", "resolved"].forEach(k => {
+      ["all", "open", "rejected", "pending_verify", "verified"].forEach(k => {
         const el = document.getElementById("sf-" + k);
         if (el) el.classList.toggle("active-dark", k === st);
       });
@@ -3175,7 +3231,7 @@
 
     function setStatusFilter(st) {
       statusFilter = st;
-      ["all", "unresolved", "rejected", "resolved"].forEach(k => {
+      ["all", "open", "rejected", "pending_verify", "verified"].forEach(k => {
         const el = document.getElementById("sf-" + k);
         if (el) el.classList.toggle("active-dark", k === st);
       });
@@ -3212,61 +3268,73 @@
       if (dates.includes(prevD)) document.getElementById("dateSelect").value = prevD;
     }
 
+    function countStages(list) {
+      const c = { open: 0, rejected: 0, pending_verify: 0, verified: 0 };
+      list.forEach(i => { c[getItemStage(i)]++; });
+      return c;
+    }
+
     function updateOverview() {
       const aList = getAllItems("article");
       const sList = getAllItems("system");
-      const aRej = aList.filter(isItemRejected).length;
-      const sRej = sList.filter(isItemRejected).length;
+      const aC = countStages(aList);
+      const sC = countStages(sList);
 
       document.getElementById("navCountArticle").textContent = aList.length;
       document.getElementById("navCountSystem").textContent = sList.length;
 
-      const navRejA = document.getElementById("navRejArticle");
-      const navRejS = document.getElementById("navRejSystem");
-      if (navRejA) {
-        navRejA.textContent = `${aRej}打回`;
-        navRejA.style.display = aRej > 0 ? "inline-flex" : "none";
-      }
-      if (navRejS) {
-        navRejS.textContent = `${sRej}打回`;
-        navRejS.style.display = sRej > 0 ? "inline-flex" : "none";
-      }
+      const setPill = (id, count, suffix) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = `${count}${suffix}`;
+        el.style.display = count > 0 ? "inline-flex" : "none";
+      };
+      setPill("navRejArticle", aC.rejected, "打回");
+      setPill("navVerifyArticle", aC.pending_verify, "待验");
+      setPill("navRejSystem", sC.rejected, "打回");
+      setPill("navVerifySystem", sC.pending_verify, "待验");
 
       document.getElementById("lastUpdatedText").textContent = DATA.lastUpdated;
 
       const list = currentSection === "article" ? aList : sList;
+      const c = currentSection === "article" ? aC : sC;
       const total = list.length;
-      const re = list.filter(i => i.status === "resolved").length;
-      const un = total - re;
-      const rej = list.filter(isItemRejected).length;
-      const pct = total ? Math.round((re / total) * 100) : 0;
+      const needFix = c.open + c.rejected;
+      const pct = total ? Math.round((c.verified / total) * 100) : 0;
 
       document.getElementById("kpiTotal").textContent = total;
-      document.getElementById("kpiUn").textContent = un;
-      document.getElementById("kpiRe").textContent = re;
-      document.getElementById("kpiAll").textContent = aList.length + sList.length;
+      document.getElementById("kpiUn").textContent = needFix;
+      document.getElementById("kpiPending").textContent = c.pending_verify;
+      document.getElementById("kpiRe").textContent = c.verified;
       document.getElementById("bannerPct").textContent = pct + "%";
 
       const statusEl = document.getElementById("bannerStatusText");
-      if (un === 0) {
-        statusEl.textContent = "全部事项已闭环";
-      } else if (rej > 0) {
-        statusEl.innerHTML = `${un} 项待跟进（含 <span style="color:#ff6961;font-weight:700;">${rej} 项已打回</span>）`;
+      if (total > 0 && c.verified === total) {
+        statusEl.textContent = "全部事项已验收闭环";
       } else {
-        statusEl.textContent = `${un} 项待跟进处理`;
+        const parts = [];
+        if (c.open > 0) parts.push(`待修复 ${c.open}`);
+        if (c.rejected > 0) parts.push(`<span style="color:#ff6961;font-weight:700;">已打回 ${c.rejected}</span>`);
+        if (c.pending_verify > 0) parts.push(`<span style="color:#64d2ff;font-weight:700;">待复测 ${c.pending_verify}</span>`);
+        statusEl.innerHTML = parts.length ? parts.join(" · ") : "暂无事项";
       }
 
       const sfAll = document.getElementById("sfCountAll");
-      const sfUn = document.getElementById("sfCountUn");
+      const sfOpen = document.getElementById("sfCountOpen");
       const sfRej = document.getElementById("sfCountRej");
-      const sfRe = document.getElementById("sfCountRe");
+      const sfPending = document.getElementById("sfCountPending");
+      const sfVerified = document.getElementById("sfCountVerified");
       if (sfAll) sfAll.textContent = total;
-      if (sfUn) sfUn.textContent = un;
+      if (sfOpen) sfOpen.textContent = c.open;
       if (sfRej) {
-        sfRej.textContent = rej;
-        sfRej.classList.toggle("rej-alert", rej > 0);
+        sfRej.textContent = c.rejected;
+        sfRej.classList.toggle("rej-alert", c.rejected > 0);
       }
-      if (sfRe) sfRe.textContent = re;
+      if (sfPending) {
+        sfPending.textContent = c.pending_verify;
+        sfPending.classList.toggle("verify-alert", c.pending_verify > 0);
+      }
+      if (sfVerified) sfVerified.textContent = c.verified;
 
       const circ = 2 * Math.PI * 31;
       document.getElementById("ringFg").style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(2);
@@ -3366,24 +3434,26 @@
     }
 
     function renderSingleCard(item, idx) {
-      const resolved = item.status === "resolved";
-      const isRejected = isItemRejected(item);
-      const isPassed = resolved && item.verifyResult === "passed";
+      const stage = getItemStage(item);
+      const resolved = stage === "pending_verify" || stage === "verified";
+      const isRejected = stage === "rejected";
+      const isPendingVerify = stage === "pending_verify";
+      const isVerified = stage === "verified";
       const rejCount = (Array.isArray(item.retestHistory) ? item.retestHistory : []).filter(r => r.result === "rejected").length;
       const hasMedia = item.images && item.images.length > 0;
       const noteText = item.solution || item.techNote || "";
       const numStr = String(idx + 1).padStart(2, "0");
 
-      const statusClass = isRejected ? "rejected" : (resolved ? "resolved" : "unresolved");
+      const statusClass = isRejected ? "rejected" : (isVerified ? "resolved" : (isPendingVerify ? "pending" : "unresolved"));
       const statusLabel = isRejected
         ? (rejCount > 1 ? `已打回 ${rejCount} 次` : "已打回重改")
-        : (isPassed ? "验收通过" : (resolved ? "已解决 · 待复测" : "未解决"));
+        : (isVerified ? "验收通过" : (isPendingVerify ? "待复测验收" : "待修复"));
 
-      const vDone = isPassed || (resolved && Boolean(item.verifier || item.verifyDate) && item.verifyResult !== "rejected");
+      const vDone = isVerified;
       const vRej = isRejected;
 
       return `
-        <article class="showcase-card ${isPassed ? "is-resolved" : (resolved ? "is-resolved" : "")}">
+        <article class="showcase-card ${isVerified ? "is-resolved" : ""}">
           <div class="card-body-grid ${hasMedia ? "has-media" : ""}">
             <div class="card-content">
               <div class="card-top">
@@ -3398,8 +3468,8 @@
                   ${item._edited ? `<span class="edited-badge">已标注</span>` : ""}
                 </div>
                 <div class="card-top-actions admin-only">
-                  ${!resolved ? `<button type="button" class="quick-done-btn" onclick="quickMarkDone('${esc(item.id)}')" title="一键标为已解决并自动填入当前半天为实际完成时间">✓ 标记完成</button>` : ""}
-                  <button type="button" class="retest-btn ${resolved && !isPassed ? "highlight" : ""}" onclick="openRetestModal('${esc(item.id)}')" title="录入复测结果，不合格可直接打回重改并附截图说明">复测验收</button>
+                  ${!resolved ? `<button type="button" class="quick-done-btn primary" onclick="quickMarkDone('${esc(item.id)}')" title="${isRejected ? "开发修改完成后点击提交复测" : "一键标为开发完成，进入待复测阶段"}">${isRejected ? "✓ 改完提测" : "✓ 标记完成"}</button>` : ""}
+                  <button type="button" class="retest-btn ${isPendingVerify ? "highlight" : ""}" onclick="openRetestModal('${esc(item.id)}')" title="录入复测结果，不合格可直接打回重改并附截图说明">复测验收</button>
                   <button type="button" class="edit-btn" onclick="openModal('${esc(item.id)}')">标注进度 ›</button>
                 </div>
               </div>
@@ -3468,22 +3538,26 @@
             <div class="ms-rail ${vDone ? "filled" : (vRej ? "rejected" : (resolved ? "active-half" : ""))}"></div>
 
             <div class="ms-step">
-              <div class="ms-node ${vDone ? "done" : (vRej ? "rejected" : "pending")}">
+              <div class="ms-node ${vDone ? "done" : (vRej ? "rejected" : (isPendingVerify ? "verify-wait" : "pending"))}">
                 ${vDone
                   ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
                   : (vRej ? `↺` : `3`)}
               </div>
               <div class="ms-info">
                 <span class="ms-label">复测验收</span>
-                <div class="ms-val ${vRej ? "" : (item.verifier ? "" : "muted")}" style="${vRej ? "color:var(--red-text);" : ""}">
+                <div class="ms-val ${vRej ? "" : (vDone ? "" : (isPendingVerify ? "" : "muted"))}" style="${vRej ? "color:var(--red-text);" : (isPendingVerify ? "color:var(--accent-link);" : "")}">
                   ${vRej
                     ? `<span>不合格 · 已打回</span>`
-                    : (item.verifier ? `<span class="ms-avatar">${esc(item.verifier.slice(0, 1))}</span><span>${esc(item.verifier)}</span>` : "待验收")}
+                    : (vDone
+                      ? (item.verifier ? `<span class="ms-avatar">${esc(item.verifier.slice(0, 1))}</span><span>${esc(item.verifier)}</span>` : "验收通过")
+                      : (isPendingVerify ? "待复测验收" : "完成后验收"))}
                 </div>
                 <div class="ms-sub">
                   <span>${vRej
                     ? `${item.verifier ? esc(item.verifier) + " · " : ""}${esc(shortDate(item.verifyDate) || "")}`
-                    : (item.verifyDate ? (isPassed ? "合格 · " : "验收于 ") + esc(shortDate(item.verifyDate)) : (resolved ? "可安排复测" : "完成后验收"))}</span>
+                    : (vDone
+                      ? (item.verifyDate ? `合格 · ${esc(shortDate(item.verifyDate))}` : "复测合格")
+                      : (isPendingVerify ? "开发已提交，等待复测" : "等待开发完成"))}</span>
                 </div>
               </div>
             </div>
@@ -3500,9 +3574,7 @@
       const sortMode = (document.getElementById("sortSelect") && document.getElementById("sortSelect").value) || "date";
 
       let list = getAllItems(currentSection).filter(item => {
-        if (statusFilter === "unresolved" && item.status === "resolved") return false;
-        if (statusFilter === "rejected" && !isItemRejected(item)) return false;
-        if (statusFilter === "resolved" && item.status !== "resolved") return false;
+        if (statusFilter !== "all" && getItemStage(item) !== statusFilter) return false;
         if (aFilter !== "all" && item.assignee !== aFilter) return false;
         if (dFilter !== "all" && item.date !== dFilter) return false;
         if (q) {
@@ -3514,10 +3586,11 @@
       });
 
       if (sortMode === "due") {
+        const stageOrder = { rejected: 0, open: 1, pending_verify: 2, verified: 3 };
         list = list.slice().sort((a, b) => {
-          const aRes = a.status === "resolved" ? 1 : 0;
-          const bRes = b.status === "resolved" ? 1 : 0;
-          if (aRes !== bRes) return aRes - bRes;
+          const aOrd = stageOrder[getItemStage(a)] ?? 9;
+          const bOrd = stageOrder[getItemStage(b)] ?? 9;
+          if (aOrd !== bOrd) return aOrd - bOrd;
           const aSlot = getHalfSlotValue(a.planDate);
           const bSlot = getHalfSlotValue(b.planDate);
           if (aSlot === null && bSlot === null) return 0;
@@ -3531,18 +3604,21 @@
 
       const box = document.getElementById("issueContainer");
       if (!list.length) {
-        if (statusFilter === "rejected") {
-          const curRej = getAllItems(currentSection).filter(isItemRejected).length;
+        if (statusFilter !== "all") {
+          const stageLabels = { open: "待修复", rejected: "已打回", pending_verify: "待复测", verified: "已验收" };
+          const stLabel = stageLabels[statusFilter] || "该状态";
+          const curCnt = getAllItems(currentSection).filter(i => getItemStage(i) === statusFilter).length;
           const otherSec = currentSection === "article" ? "system" : "article";
-          const otherRej = getAllItems(otherSec).filter(isItemRejected).length;
+          const otherCnt = getAllItems(otherSec).filter(i => getItemStage(i) === statusFilter).length;
           const curName = currentSection === "article" ? "写文章问题" : "GEO 系统问题";
           const otherName = otherSec === "article" ? "写文章问题" : "GEO 系统问题";
-          if (curRej > 0) {
-            box.innerHTML = `<div class="empty-state"><h3>当前筛选条件下暂无已打回事项</h3><p>「${curName}」共有 <strong style="color:var(--red-text);">${curRej}</strong> 项已打回，但被日期、执行人或搜索词过滤了</p><button type="button" class="empty-jump-btn" onclick="clearSubFilters()">显示全部已打回 (${curRej}) ›</button></div>`;
+          const numColor = statusFilter === "rejected" ? "var(--red-text)" : (statusFilter === "pending_verify" ? "var(--accent-link)" : "var(--text)");
+          if (curCnt > 0) {
+            box.innerHTML = `<div class="empty-state"><h3>当前筛选条件下暂无${stLabel}事项</h3><p>「${curName}」共有 <strong style="color:${numColor};">${curCnt}</strong> 项${stLabel}，但被日期、执行人或搜索词过滤了</p><button type="button" class="empty-jump-btn" onclick="clearSubFilters()">显示全部${stLabel} (${curCnt}) ›</button></div>`;
             return;
           }
-          if (otherRej > 0) {
-            box.innerHTML = `<div class="empty-state"><h3>当前「${curName}」暂无已打回事项</h3><p>「${otherName}」中有 <strong style="color:var(--red-text);">${otherRej}</strong> 项已打回重改的事项</p><button type="button" class="empty-jump-btn" onclick="jumpToSectionFilter('${otherSec}','rejected')">查看「${otherName}」已打回 (${otherRej}) ›</button></div>`;
+          if (otherCnt > 0) {
+            box.innerHTML = `<div class="empty-state"><h3>当前「${curName}」暂无${stLabel}事项</h3><p>「${otherName}」中有 <strong style="color:${numColor};">${otherCnt}</strong> 项${stLabel}事项</p><button type="button" class="empty-jump-btn" onclick="jumpToSectionFilter('${otherSec}','${statusFilter}')">查看「${otherName}」${stLabel} (${otherCnt}) ›</button></div>`;
             return;
           }
         }
@@ -3552,16 +3628,18 @@
 
       if (viewMode === "compact") {
         box.innerHTML = `<div class="compact-panel">${list.map((item, idx) => {
-          const resolved = item.status === "resolved";
-          const isRejected = isItemRejected(item);
-          const isPassed = resolved && item.verifyResult === "passed";
-          const stClass = isRejected ? "rejected" : (resolved ? "resolved" : "unresolved");
-          const stText = isRejected ? "已打回" : (isPassed ? "验收通过" : (resolved ? "待复测" : "未解决"));
+          const stage = getItemStage(item);
+          const resolved = stage === "pending_verify" || stage === "verified";
+          const isRejected = stage === "rejected";
+          const isPendingVerify = stage === "pending_verify";
+          const isVerified = stage === "verified";
+          const stClass = isRejected ? "rejected" : (isVerified ? "resolved" : (isPendingVerify ? "pending" : "unresolved"));
+          const stText = isRejected ? "已打回" : (isVerified ? "验收通过" : (isPendingVerify ? "待复测" : "待修复"));
           const hasMedia = item.images && item.images.length > 0;
           const numStr = String(idx + 1).padStart(2, "0");
           if (hasMedia) mediaMap[item.id] = item.images;
           return `
-            <article class="compact-row ${resolved ? "is-resolved" : ""}">
+            <article class="compact-row ${isVerified ? "is-resolved" : ""}">
               <span class="card-index">${numStr}</span>
               <span class="card-id" style="text-align:center;">${esc(item.id)}</span>
               <span class="status-pill ${stClass}" style="justify-content:center;">
@@ -3573,12 +3651,13 @@
                   <span>执行人 ${esc(item.assignee || "—")}</span>
                   <span>计划 ${esc(shortDate(item.planDate) || "—")} ${getDueTag(item.planDate, item.status)}</span>
                   ${item.actualDate ? `<span>实际 ${esc(shortDate(item.actualDate))}</span>` : ""}
-                  ${item.verifier ? `<span>${isRejected ? "打回" : "验收"} ${esc(item.verifier)} ${esc(shortDate(item.verifyDate))}</span>` : ""}
+                  ${(isVerified || isRejected) && item.verifier ? `<span>${isRejected ? "打回" : "验收"} ${esc(item.verifier)} ${esc(shortDate(item.verifyDate))}</span>` : ""}
                 </div>
               </div>
               <div class="compact-actions">
                 ${hasMedia && !isVideo(item.images[0]) ? `<button type="button" class="pill-btn" onclick="openLightbox('${esc(item.id)}', 0)">截图 (${item.images.length})</button>` : ""}
-                <button type="button" class="retest-btn admin-only" onclick="openRetestModal('${esc(item.id)}')">复测验收</button>
+                ${!resolved ? `<button type="button" class="quick-done-btn primary admin-only" onclick="quickMarkDone('${esc(item.id)}')">${isRejected ? "✓ 改完提测" : "✓ 标记完成"}</button>` : ""}
+                <button type="button" class="retest-btn ${isPendingVerify ? "highlight" : ""} admin-only" onclick="openRetestModal('${esc(item.id)}')">复测验收</button>
                 <button type="button" class="edit-btn admin-only" onclick="openModal('${esc(item.id)}')">标注进度 ›</button>
               </div>
             </article>
@@ -4112,20 +4191,25 @@
       if (!isAdminLoggedIn()) { openAdminModal(); return; }
       const base = findBaseItem(id);
       if (!base) return;
+      const wasRejected = isItemRejected(base);
       const sy = window.scrollY;
       const nowHalfStr = `${getTodayStr()} ${getCurrentHalf()}`;
       Object.assign(base, {
         status: "resolved",
         actualDate: nowHalfStr,
-        verifyResult: base.verifyResult === "rejected" ? "" : (base.verifyResult || "")
+        verifyResult: "",
+        verifier: "",
+        verifyDate: ""
       });
       rebuildFilters();
       render();
       window.scrollTo(0, sy);
       showToast(`正在同步 ${id}…`);
       try {
-        await pushDataJsonToGitHub(`石子平标记 ${id} 已解决`);
-        showToast(`${id} 已标记完成（${base.actualDate}）并同步上线`);
+        await pushDataJsonToGitHub(wasRejected ? `石子平将 ${id} 改完提交复测` : `石子平标记 ${id} 开发完成待复测`);
+        showToast(wasRejected
+          ? `${id} 已改完提测（${base.actualDate}），已移入「待复测」`
+          : `${id} 已标记完成（${base.actualDate}），已移入「待复测」`);
       } catch (err) {
         showToast("同步失败：" + err.message);
       }
@@ -4185,15 +4269,44 @@
       btn.disabled = true;
       btn.textContent = "同步中…";
       try {
+        const wasRejected = isItemRejected(base);
+        const prevVerifier = base.verifier || "";
+        const prevVerifyDate = base.verifyDate || "";
         const newStatus = document.getElementById("fStatus").value;
+        let newVerifier = document.getElementById("fVerifier").value.trim();
+        let newVerifyDate = readDateHalfControl("fVerifyDate");
+        let newVerifyResult = base.verifyResult || "";
+
+        if (newStatus === "resolved") {
+          if (wasRejected) {
+            if (newVerifier === prevVerifier && newVerifyDate === prevVerifyDate) {
+              newVerifier = "";
+              newVerifyDate = "";
+              newVerifyResult = "";
+            } else {
+              newVerifyResult = (newVerifier || newVerifyDate) ? "passed" : "";
+            }
+          } else if (newVerifier || newVerifyDate) {
+            newVerifyResult = "passed";
+          } else {
+            newVerifyResult = "";
+          }
+        } else {
+          if (newVerifyResult === "passed") {
+            newVerifyResult = "";
+            newVerifier = "";
+            newVerifyDate = "";
+          }
+        }
+
         Object.assign(base, {
           status: newStatus,
           assignee: document.getElementById("fAssignee").value.trim(),
           planDate: readDateHalfControl("fPlan"),
           actualDate: readDateHalfControl("fActual"),
-          verifier: document.getElementById("fVerifier").value.trim(),
-          verifyDate: readDateHalfControl("fVerifyDate"),
-          verifyResult: (newStatus === "resolved" && base.verifyResult === "rejected") ? "" : (base.verifyResult || "")
+          verifier: newVerifier,
+          verifyDate: newVerifyDate,
+          verifyResult: newVerifyResult
         });
         await pushDataJsonToGitHub(`石子平更新 ${id} 进度与验收`);
         const sy = savedScrollY;
@@ -4399,15 +4512,15 @@
 
         const sy = savedScrollY;
         closeRetestModal();
-        if (retestVerdict === "rejected" && statusFilter === "resolved") {
+        if (retestVerdict === "rejected" && statusFilter === "verified") {
           setStatusFilter("rejected");
         }
         rebuildFilters();
         render();
         window.scrollTo(0, sy);
         showToast(retestVerdict === "rejected"
-          ? `${id} 已打回重改，最新问题与截图已同步上线`
-          : `${id} 已标记验收通过并同步上线`);
+          ? `${id} 已打回重改并移入「已打回」，最新问题与截图已上线`
+          : `${id} 已复测验收通过并移入「已验收」`);
       } catch (err) {
         showToast("提交失败：" + (err.message || "请检查网络或重新登录"));
       } finally {
