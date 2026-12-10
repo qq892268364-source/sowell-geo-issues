@@ -244,11 +244,11 @@
       "id": "ART-09",
       "date": "2026-12-07",
       "assignee": "周游",
-      "planDate": "2026-12-10",
-      "actualDate": "",
+      "planDate": "2026-12-10 下午",
+      "actualDate": "2026-12-10 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "文章存在主观推断，不同文章对同一问题口径矛盾（推荐上水/下水冲突）",
       "description": "生成的文章存在明显的主观推断且口径不统一：一篇文章中写「老人孩子更适合下水节奏」，另一篇文章却写「老人优先上水 5 天 4 晚」，导致同类内容自相矛盾。",
       "articleUrl": "",
@@ -262,7 +262,8 @@
           "caption": "对比图 2 · 推荐老人优先「上水」"
         }
       ],
-      "solution": ""
+      "solution": "",
+      "verifyResult": ""
     }
   ],
   "systemIssues": [
