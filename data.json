@@ -459,10 +459,10 @@
       "date": "2026-12-09",
       "assignee": "余洪",
       "planDate": "2026-12-10 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-10 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "洞察分析中的日期选择展示不对 没有展示全",
       "description": "需要根据选择日期具体选择",
       "articleUrl": "",
@@ -477,7 +477,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-06",
