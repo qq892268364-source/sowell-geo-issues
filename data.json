@@ -262,6 +262,31 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-13",
+      "date": "2026-12-10",
+      "assignee": "余洪",
+      "planDate": "",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "森伟科技（第一个名称）",
+      "description": "在生产文章单篇生成后 质检合格 但系统不能把质检合格的内容推送到，分发链接板块",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-13-1796886205649-1.png",
+          "caption": "生成的这篇测试文档"
+        },
+        {
+          "src": "images/up-sys-13-1796886205649-2.png",
+          "caption": "质检也通过了 但就是同步不过来无法发送"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-12",
       "date": "2026-12-10",
       "assignee": "余洪",
