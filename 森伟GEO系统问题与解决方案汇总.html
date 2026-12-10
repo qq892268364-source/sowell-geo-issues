@@ -2276,15 +2276,15 @@
             <div class="ring-center" id="bannerPct">0%</div>
           </div>
           <div class="banner-headline">
-            <span class="banner-label">当前板块验收闭环率</span>
+            <span class="banner-label" id="bannerLabel">当前板块验收闭环率</span>
             <span class="banner-status-text" id="bannerStatusText">9 项待跟进处理</span>
           </div>
         </div>
 
         <div class="banner-kpis">
-          <div class="kpi-item clickable" onclick="setStatusFilter('all')" title="查看当前板块全部事项">
+          <div class="kpi-item clickable" onclick="setStatusFilter('all')" title="查看当前范围全部事项">
             <span class="kpi-num" id="kpiTotal">9</span>
-            <span class="kpi-name">当前板块总数</span>
+            <span class="kpi-name" id="kpiTotalLabel">当前板块总数</span>
           </div>
           <div class="kpi-item clickable" onclick="setStatusFilter('open')" title="查看待修复事项">
             <span class="kpi-num warn" id="kpiUn">9</span>
@@ -2965,6 +2965,73 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-15",
+      "date": "2026-12-10",
+      "assignee": "余洪",
+      "planDate": "2026-12-11 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "系统操作问题",
+      "description": "生产内容已经选好了对应的企业 在切换或者操作其他栏目的时候遇到了 把选择企业直接清除的情况 又要选择一道",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-15-1796889146298-1.png",
+          "caption": "本来选择了黄金游轮的切换的时候就没有了又要选择一次"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
+      "id": "SYS-14",
+      "date": "2026-12-10",
+      "assignee": "余洪",
+      "planDate": "2026-12-11 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "系统在点击侧边栏的时候偶尔出现侧边栏点不动的情况（多人遇到）",
+      "description": "系统在点击侧边栏的时候偶尔出现侧边栏点不动的情况（多人遇到）",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-14-1796886490708-1.png",
+          "caption": "侧边框经常遇到点着不动的情况"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
+      "id": "SYS-13",
+      "date": "2026-12-10",
+      "assignee": "余洪",
+      "planDate": "",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "森伟科技（第一个名称）",
+      "description": "在生产文章单篇生成后 质检合格 但系统不能把质检合格的内容推送到，分发链接板块",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-13-1796886205649-1.png",
+          "caption": "生成的这篇测试文档"
+        },
+        {
+          "src": "images/up-sys-13-1796886205649-2.png",
+          "caption": "质检也通过了 但就是同步不过来无法发送"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-12",
       "date": "2026-12-10",
       "assignee": "余洪",
@@ -3541,6 +3608,26 @@
       return c;
     }
 
+    function getActiveSubFilters() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const aFilter = document.getElementById("assigneeSelect").value;
+      const dFilter = document.getElementById("dateSelect").value;
+      return { q, aFilter, dFilter };
+    }
+
+    function filterBySubFilters(list, sub) {
+      return list.filter(item => {
+        if (sub.aFilter !== "all" && item.assignee !== sub.aFilter) return false;
+        if (sub.dFilter !== "all" && item.date !== sub.dFilter) return false;
+        if (sub.q) {
+          const rtText = (Array.isArray(item.retestHistory) ? item.retestHistory : []).map(r => (r.note || "") + " " + (r.verifier || "")).join(" ");
+          const hay = [item.id, item.title, item.description, item.assignee, item.verifier, item.solution, item.techNote, rtText].join(" ").toLowerCase();
+          if (!hay.includes(sub.q)) return false;
+        }
+        return true;
+      });
+    }
+
     function updateOverview() {
       const aList = getAllItems("article");
       const sList = getAllItems("system");
@@ -3563,11 +3650,30 @@
 
       document.getElementById("lastUpdatedText").textContent = DATA.lastUpdated;
 
-      const list = currentSection === "article" ? aList : sList;
-      const c = currentSection === "article" ? aC : sC;
-      const total = list.length;
+      const sub = getActiveSubFilters();
+      const secList = currentSection === "article" ? aList : sList;
+      const scopedList = filterBySubFilters(secList, sub);
+      const c = countStages(scopedList);
+      const total = scopedList.length;
       const needFix = c.open + c.rejected;
       const pct = total ? Math.round((c.verified / total) * 100) : 0;
+
+      const scopeParts = [];
+      if (sub.dFilter !== "all") scopeParts.push(sub.dFilter);
+      if (sub.aFilter !== "all") scopeParts.push(sub.aFilter);
+      if (sub.q) scopeParts.push(`搜索“${sub.q}”`);
+      const bannerLabelEl = document.getElementById("bannerLabel");
+      const kpiTotalLabelEl = document.getElementById("kpiTotalLabel");
+      if (bannerLabelEl) {
+        bannerLabelEl.textContent = scopeParts.length
+          ? `${scopeParts.join(" · ")} · 验收闭环率`
+          : "当前板块验收闭环率";
+      }
+      if (kpiTotalLabelEl) {
+        if (sub.dFilter !== "all" && sub.aFilter === "all" && !sub.q) kpiTotalLabelEl.textContent = "当日事项总数";
+        else if (scopeParts.length) kpiTotalLabelEl.textContent = "当前筛选总数";
+        else kpiTotalLabelEl.textContent = "当前板块总数";
+      }
 
       document.getElementById("kpiTotal").textContent = total;
       document.getElementById("kpiUn").textContent = needFix;
@@ -3577,7 +3683,7 @@
 
       const statusEl = document.getElementById("bannerStatusText");
       if (total > 0 && c.verified === total) {
-        statusEl.textContent = "全部事项已验收闭环";
+        statusEl.textContent = scopeParts.length ? "当前范围已全部验收闭环" : "全部事项已验收闭环";
       } else {
         const parts = [];
         if (c.open > 0) parts.push(`<span class="banner-stat-item">待修复 ${c.open}</span>`);
@@ -3852,22 +3958,12 @@
 
     function render() {
       updateOverview();
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const aFilter = document.getElementById("assigneeSelect").value;
-      const dFilter = document.getElementById("dateSelect").value;
+      const sub = getActiveSubFilters();
+      const dFilter = sub.dFilter;
       const sortMode = (document.getElementById("sortSelect") && document.getElementById("sortSelect").value) || "date";
 
-      let list = getAllItems(currentSection).filter(item => {
-        if (statusFilter !== "all" && getItemStage(item) !== statusFilter) return false;
-        if (aFilter !== "all" && item.assignee !== aFilter) return false;
-        if (dFilter !== "all" && item.date !== dFilter) return false;
-        if (q) {
-          const rtText = (Array.isArray(item.retestHistory) ? item.retestHistory : []).map(r => (r.note || "") + " " + (r.verifier || "")).join(" ");
-          const hay = [item.id, item.title, item.description, item.assignee, item.verifier, item.solution, item.techNote, rtText].join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
+      const scopedAll = filterBySubFilters(getAllItems(currentSection), sub);
+      let list = scopedAll.filter(item => statusFilter === "all" || getItemStage(item) === statusFilter);
 
       if (sortMode === "due") {
         const stageOrder = { rejected: 0, open: 1, pending_verify: 2, verified: 3 };
@@ -3898,7 +3994,11 @@
           const otherName = otherSec === "article" ? "写文章问题" : "GEO 系统问题";
           const numColor = statusFilter === "rejected" ? "var(--red-text)" : (statusFilter === "pending_verify" ? "var(--accent-link)" : "var(--text)");
           if (curCnt > 0) {
-            box.innerHTML = `<div class="empty-state"><h3>当前筛选条件下暂无${stLabel}事项</h3><p>「${curName}」共有 <strong style="color:${numColor};">${curCnt}</strong> 项${stLabel}，但被日期、执行人或搜索词过滤了</p><button type="button" class="empty-jump-btn" onclick="clearSubFilters()">显示全部${stLabel} (${curCnt}) ›</button></div>`;
+            const scopeTag = dFilter !== "all" ? `（${esc(dFilter)}）` : "";
+            const showScopedBtn = scopedAll.length > 0
+              ? `<button type="button" class="empty-jump-btn" style="background:var(--control-bg);color:var(--text);margin-right:8px;" onclick="setStatusFilter('all')">查看当前范围全部 (${scopedAll.length})</button>`
+              : "";
+            box.innerHTML = `<div class="empty-state"><h3>当前范围${scopeTag}暂无${stLabel}事项</h3><p>「${curName}」全部日期共有 <strong style="color:${numColor};">${curCnt}</strong> 项${stLabel}</p><div>${showScopedBtn}<button type="button" class="empty-jump-btn" onclick="clearSubFilters()">查看全部日期${stLabel} (${curCnt}) ›</button></div></div>`;
             return;
           }
           if (otherCnt > 0) {
