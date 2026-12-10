@@ -212,16 +212,17 @@
       "id": "ART-07",
       "date": "2026-12-07",
       "assignee": "周游",
-      "planDate": "2026-12-10",
-      "actualDate": "",
+      "planDate": "2026-12-10 下午",
+      "actualDate": "2026-12-10 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "对文章提出修改建议后，原版本文章仍存在未被覆盖",
       "description": "对已生成文章的内容提出修改建议并重新生成后，原版本的文章依然保留在列表中，没有被新版本覆盖替换。",
       "articleUrl": "",
       "images": [],
-      "solution": ""
+      "solution": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-08",
