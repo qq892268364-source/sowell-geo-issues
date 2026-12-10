@@ -191,8 +191,8 @@
       "id": "ART-06",
       "date": "2026-12-07",
       "assignee": "周游",
-      "planDate": "2026-12-10",
-      "actualDate": "",
+      "planDate": "2026-12-10 下午",
+      "actualDate": "2026-12-10 下午",
       "verifier": "",
       "verifyDate": "",
       "status": "unresolved",
@@ -205,7 +205,8 @@
           "caption": "内部核查口径外露"
         }
       ],
-      "solution": ""
+      "solution": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-07",
