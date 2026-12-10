@@ -436,11 +436,11 @@
       "id": "SYS-08",
       "date": "2026-12-09",
       "assignee": "余洪",
-      "planDate": "",
-      "actualDate": "",
+      "planDate": "2026-12-10 下午",
+      "actualDate": "2026-12-10 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "知识库上传图片没有入口了",
       "description": "上传企业知识库没有入口了 需要程序检查",
       "articleUrl": "",
@@ -451,7 +451,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-07",
