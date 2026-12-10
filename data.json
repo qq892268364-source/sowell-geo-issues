@@ -317,11 +317,11 @@
       "id": "SYS-13",
       "date": "2026-12-10",
       "assignee": "余洪",
-      "planDate": "",
-      "actualDate": "",
+      "planDate": "2026-12-10 下午",
+      "actualDate": "2026-12-10 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "森伟科技（第一个名称）",
       "description": "在生产文章单篇生成后 质检合格 但系统不能把质检合格的内容推送到，分发链接板块",
       "articleUrl": "",
@@ -336,7 +336,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-12",
