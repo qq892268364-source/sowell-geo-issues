@@ -418,8 +418,8 @@
       "assignee": "余洪",
       "planDate": "2026-12-09 下午",
       "actualDate": "2026-12-09 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-10 下午",
       "status": "resolved",
       "title": "12月9号未生产黄金游轮的文章，后台登录进去显示很多在队列中点看看是12月7号生产的文章",
       "description": "技术排查系统",
@@ -435,7 +435,18 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-10 下午",
+          "note": "罗辉已经与黄金游轮的文章问题一起验收",
+          "images": []
+        }
+      ],
+      "verifyResult": "passed"
     },
     {
       "id": "SYS-08",
