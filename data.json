@@ -383,10 +383,10 @@
       "date": "2026-12-10",
       "assignee": "余洪",
       "planDate": "2026-12-11 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-10 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "中美高新",
       "description": "8号已经发布的文章，还在内容列表中66%进度。",
       "articleUrl": "",
@@ -409,7 +409,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-09",
