@@ -782,6 +782,24 @@
     .filter-select:hover { border-color: var(--hairline-2); color: var(--text); }
     .filter-select:focus { border-color: var(--accent); }
 
+    .filter-select.is-filtered {
+      background-color: var(--accent-bg);
+      border-color: rgba(0, 113, 227, 0.34);
+      color: var(--accent-link);
+      font-weight: 600;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230071e3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    }
+
+    [data-theme="dark"] .filter-select.is-filtered {
+      border-color: rgba(41, 151, 255, 0.42);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232997ff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    }
+
+    .search-input.is-filtered {
+      background-color: var(--accent-bg);
+      border-color: rgba(0, 113, 227, 0.34);
+    }
+
     /* ── 4. Apple Showcase Cards ── */
     .cards-stack {
       display: flex;
@@ -3750,7 +3768,14 @@
       const circ = 2 * Math.PI * 31;
       document.getElementById("ringFg").style.strokeDashoffset = (circ * (1 - secPct / 100)).toFixed(2);
 
-      // 下方 5 态筛选胶囊实时联动所选日期 / 执行人 / 搜索词
+      // 下方 5 态筛选胶囊实时联动所选日期 / 执行人 / 搜索词，并高亮激活态筛选器
+      const aSel = document.getElementById("assigneeSelect");
+      const dSel = document.getElementById("dateSelect");
+      const qEl = document.getElementById("searchInput");
+      if (aSel) aSel.classList.toggle("is-filtered", sub.aFilter !== "all");
+      if (dSel) dSel.classList.toggle("is-filtered", sub.dFilter !== "all");
+      if (qEl) qEl.classList.toggle("is-filtered", Boolean(sub.q));
+
       const scopedList = filterBySubFilters(secList, sub);
       const c = countStages(scopedList);
       const total = scopedList.length;
