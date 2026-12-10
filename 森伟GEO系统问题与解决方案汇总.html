@@ -794,98 +794,54 @@
       background: var(--surface);
       border-radius: var(--r-card);
       box-shadow: var(--sh-card);
-      border: 1.5px solid var(--hairline);
+      border: 1px solid var(--hairline);
       padding: clamp(22px, 3vw, 34px);
       cursor: pointer;
       transform-origin: center center;
-      transition: transform 0.28s var(--ease-spring),
-                  box-shadow 0.26s var(--ease-out),
+      transition: transform 0.32s var(--ease-spring),
+                  box-shadow 0.30s var(--ease-out),
                   border-color 0.22s var(--ease-out),
                   background-color 0.22s var(--ease-out),
                   opacity 0.22s var(--ease-out);
     }
 
-    .showcase-card::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 24px;
-      bottom: 24px;
-      width: 4px;
-      border-radius: 0 4px 4px 0;
-      background: var(--accent);
-      opacity: 0;
-      transform: scaleY(0.35);
-      transition: opacity 0.22s var(--ease-out), transform 0.28s var(--ease-spring);
-      pointer-events: none;
-    }
-
     @media (hover: hover) {
       .showcase-card:hover {
         z-index: 2;
-        transform: translateY(-4px) scale(1.012);
-        border-color: rgba(0, 113, 227, 0.52);
-        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.09),
-                    0 4px 14px rgba(0, 113, 227, 0.10),
-                    0 0 0 3px rgba(0, 113, 227, 0.14);
+        transform: translateY(-4px) scale(1.008);
+        border-color: rgba(0, 0, 0, 0.16);
+        box-shadow: 0 24px 52px -14px rgba(0, 0, 0, 0.13),
+                    0 6px 18px -6px rgba(0, 0, 0, 0.06);
       }
 
-      .showcase-card:hover::before {
-        opacity: 1;
-        transform: scaleY(1);
-      }
-
-      .showcase-card:hover .card-index {
-        background: var(--accent);
-        color: #ffffff;
-        transform: scale(1.06);
-        box-shadow: 0 4px 12px rgba(0, 113, 227, 0.34);
-      }
-
-      .showcase-card:hover .card-title {
-        color: var(--accent-link);
-      }
-
-      .showcase-card:hover .media-frame {
-        border-color: rgba(0, 113, 227, 0.28);
+      .showcase-card:hover .media-frame img {
+        transform: scale(1.03);
       }
 
       [data-theme="dark"] .showcase-card:hover {
-        border-color: rgba(41, 151, 255, 0.62);
-        box-shadow: 0 22px 52px rgba(0, 0, 0, 0.56),
-                    0 0 0 3px rgba(41, 151, 255, 0.20);
+        background: #222224;
+        border-color: rgba(255, 255, 255, 0.20);
+        box-shadow: 0 26px 58px -12px rgba(0, 0, 0, 0.58),
+                    0 6px 20px -4px rgba(0, 0, 0, 0.36);
       }
     }
 
+    /* Apple Store Configurator Selected Card: razor-sharp 2px Apple Blue border, zero clutter */
     .showcase-card.is-selected {
       z-index: 3;
-      border-color: var(--accent);
       background: var(--surface);
       opacity: 1 !important;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08),
-                  0 4px 14px rgba(0, 113, 227, 0.12),
-                  0 0 0 3px rgba(0, 113, 227, 0.18);
-    }
-
-    .showcase-card.is-selected::before {
-      opacity: 1;
-      transform: scaleY(1);
-    }
-
-    .showcase-card.is-selected .card-index {
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.34);
-    }
-
-    .showcase-card.is-selected .card-title {
-      color: var(--accent-link);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent),
+                  0 20px 44px -14px rgba(0, 0, 0, 0.11),
+                  0 4px 14px -4px rgba(0, 0, 0, 0.05);
     }
 
     [data-theme="dark"] .showcase-card.is-selected {
-      border-color: rgba(41, 151, 255, 0.78);
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.56),
-                  0 0 0 3px rgba(41, 151, 255, 0.24);
+      background: #202022;
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent),
+                  0 24px 52px -12px rgba(0, 0, 0, 0.56);
     }
 
     .card-body-grid {
@@ -963,22 +919,6 @@
     }
 
     .compact-row.is-resolved .compact-title { color: var(--text-2); }
-
-    .showcase-card.is-resolved:hover .card-index,
-    .showcase-card.is-resolved.is-selected .card-index,
-    .compact-row.is-resolved:hover .card-index,
-    .compact-row.is-resolved.is-selected .card-index {
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.34);
-    }
-
-    .showcase-card.is-resolved:hover .card-title,
-    .showcase-card.is-resolved.is-selected .card-title,
-    .compact-row.is-resolved:hover .compact-title,
-    .compact-row.is-resolved.is-selected .compact-title {
-      color: var(--accent-link);
-    }
 
     /* Apple Newsroom Editorial Date Group Divider */
     .date-group {
@@ -1719,21 +1659,13 @@
 
     .compact-row + .compact-row { border-top: 1px solid var(--hairline); }
 
-    .compact-row:hover,
+    .compact-row:hover {
+      background: var(--surface-2);
+    }
+
     .compact-row.is-selected {
       background: var(--accent-bg);
-      box-shadow: inset 3.5px 0 0 var(--accent);
-    }
-
-    .compact-row:hover .card-index,
-    .compact-row.is-selected .card-index {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .compact-row:hover .compact-title,
-    .compact-row.is-selected .compact-title {
-      color: var(--accent-link);
+      box-shadow: inset 0 0 0 1.5px rgba(0, 113, 227, 0.45);
     }
 
     .compact-title {
