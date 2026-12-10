@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09",
+  "lastUpdated": "2026-12-10",
   "articleIssues": [
     {
       "id": "ART-13",
@@ -313,8 +313,8 @@
       "assignee": "余洪",
       "planDate": "2026-12-09 下午",
       "actualDate": "2026-12-09 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-10 上午",
       "status": "resolved",
       "title": "操作在途任务先选某企业再切回「全部」时，页面信息全部清空",
       "description": "操作在途任务时，先点击筛选某个企业，然后再点击切回「全部」，页面内容会全部清除且不显示任何信息，需要技术调整修复。",
