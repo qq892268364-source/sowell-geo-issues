@@ -384,8 +384,8 @@
       "assignee": "余洪",
       "planDate": "2026-12-11 下午",
       "actualDate": "2026-12-10 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "罗辉",
+      "verifyDate": "2026-12-10 下午",
       "status": "resolved",
       "title": "中美高新",
       "description": "8号已经发布的文章，还在内容列表中66%进度。",
@@ -410,7 +410,7 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "passed"
     },
     {
       "id": "SYS-09",
