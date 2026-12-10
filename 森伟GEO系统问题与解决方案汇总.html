@@ -790,17 +790,102 @@
     }
 
     .showcase-card {
+      position: relative;
       background: var(--surface);
       border-radius: var(--r-card);
       box-shadow: var(--sh-card);
-      border: 1px solid var(--hairline);
+      border: 1.5px solid var(--hairline);
       padding: clamp(22px, 3vw, 34px);
-      transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out);
+      cursor: pointer;
+      transform-origin: center center;
+      transition: transform 0.28s var(--ease-spring),
+                  box-shadow 0.26s var(--ease-out),
+                  border-color 0.22s var(--ease-out),
+                  background-color 0.22s var(--ease-out),
+                  opacity 0.22s var(--ease-out);
     }
 
-    .showcase-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--sh-card-hover);
+    .showcase-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 24px;
+      bottom: 24px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: var(--accent);
+      opacity: 0;
+      transform: scaleY(0.35);
+      transition: opacity 0.22s var(--ease-out), transform 0.28s var(--ease-spring);
+      pointer-events: none;
+    }
+
+    @media (hover: hover) {
+      .showcase-card:hover {
+        z-index: 2;
+        transform: translateY(-4px) scale(1.012);
+        border-color: rgba(0, 113, 227, 0.52);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.09),
+                    0 4px 14px rgba(0, 113, 227, 0.10),
+                    0 0 0 3px rgba(0, 113, 227, 0.14);
+      }
+
+      .showcase-card:hover::before {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+
+      .showcase-card:hover .card-index {
+        background: var(--accent);
+        color: #ffffff;
+        transform: scale(1.06);
+        box-shadow: 0 4px 12px rgba(0, 113, 227, 0.34);
+      }
+
+      .showcase-card:hover .card-title {
+        color: var(--accent-link);
+      }
+
+      .showcase-card:hover .media-frame {
+        border-color: rgba(0, 113, 227, 0.28);
+      }
+
+      [data-theme="dark"] .showcase-card:hover {
+        border-color: rgba(41, 151, 255, 0.62);
+        box-shadow: 0 22px 52px rgba(0, 0, 0, 0.56),
+                    0 0 0 3px rgba(41, 151, 255, 0.20);
+      }
+    }
+
+    .showcase-card.is-selected {
+      z-index: 3;
+      border-color: var(--accent);
+      background: var(--surface);
+      opacity: 1 !important;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08),
+                  0 4px 14px rgba(0, 113, 227, 0.12),
+                  0 0 0 3px rgba(0, 113, 227, 0.18);
+    }
+
+    .showcase-card.is-selected::before {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    .showcase-card.is-selected .card-index {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.34);
+    }
+
+    .showcase-card.is-selected .card-title {
+      color: var(--accent-link);
+    }
+
+    [data-theme="dark"] .showcase-card.is-selected {
+      border-color: rgba(41, 151, 255, 0.78);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.56),
+                  0 0 0 3px rgba(41, 151, 255, 0.24);
     }
 
     .card-body-grid {
@@ -852,6 +937,7 @@
       letter-spacing: -0.02em;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
       flex-shrink: 0;
+      transition: background-color 0.22s var(--ease-out), color 0.22s var(--ease-out), transform 0.24s var(--ease-spring), box-shadow 0.22s var(--ease-out);
     }
 
     .showcase-card.is-resolved {
@@ -877,6 +963,22 @@
     }
 
     .compact-row.is-resolved .compact-title { color: var(--text-2); }
+
+    .showcase-card.is-resolved:hover .card-index,
+    .showcase-card.is-resolved.is-selected .card-index,
+    .compact-row.is-resolved:hover .card-index,
+    .compact-row.is-resolved.is-selected .card-index {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.34);
+    }
+
+    .showcase-card.is-resolved:hover .card-title,
+    .showcase-card.is-resolved.is-selected .card-title,
+    .compact-row.is-resolved:hover .compact-title,
+    .compact-row.is-resolved.is-selected .compact-title {
+      color: var(--accent-link);
+    }
 
     /* Apple Newsroom Editorial Date Group Divider */
     .date-group {
@@ -1611,11 +1713,28 @@
       grid-template-columns: 40px 76px 84px minmax(0, 1fr) auto;
       gap: 14px;
       align-items: center;
-      transition: background 0.15s;
+      cursor: pointer;
+      transition: background-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
     }
 
     .compact-row + .compact-row { border-top: 1px solid var(--hairline); }
-    .compact-row:hover { background: var(--surface-2); }
+
+    .compact-row:hover,
+    .compact-row.is-selected {
+      background: var(--accent-bg);
+      box-shadow: inset 3.5px 0 0 var(--accent);
+    }
+
+    .compact-row:hover .card-index,
+    .compact-row.is-selected .card-index {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .compact-row:hover .compact-title,
+    .compact-row.is-selected .compact-title {
+      color: var(--accent-link);
+    }
 
     .compact-title {
       font-size: 15px;
@@ -3360,6 +3479,15 @@
     let statusFilter = "all";
     let viewMode = "card";
     let editingId = null;
+    let selectedCardId = null;
+
+    function onCardSelect(e, id) {
+      if (e && e.target && e.target.closest("button, a, input, select, textarea, video, .media-frame, .retest-thumb")) return;
+      selectedCardId = selectedCardId === id ? null : id;
+      document.querySelectorAll(".showcase-card, .compact-row").forEach(el => {
+        el.classList.toggle("is-selected", el.dataset.id === selectedCardId);
+      });
+    }
     const carouselIndex = {};
     const mediaMap = {};
     let lbList = [];
@@ -3843,7 +3971,7 @@
       const vRej = isRejected;
 
       return `
-        <article class="showcase-card ${isVerified ? "is-resolved" : ""}">
+        <article class="showcase-card ${isVerified ? "is-resolved" : ""} ${selectedCardId === item.id ? "is-selected" : ""}" data-id="${esc(item.id)}" onclick="onCardSelect(event, '${esc(item.id)}')">
           <div class="card-body-grid ${hasMedia ? "has-media" : ""}">
             <div class="card-content">
               <div class="card-top">
@@ -4023,7 +4151,7 @@
           const numStr = String(idx + 1).padStart(2, "0");
           if (hasMedia) mediaMap[item.id] = item.images;
           return `
-            <article class="compact-row ${isVerified ? "is-resolved" : ""}">
+            <article class="compact-row ${isVerified ? "is-resolved" : ""} ${selectedCardId === item.id ? "is-selected" : ""}" data-id="${esc(item.id)}" onclick="onCardSelect(event, '${esc(item.id)}')">
               <span class="card-index">${numStr}</span>
               <span class="card-id" style="text-align:center;">${esc(item.id)}</span>
               <span class="status-pill ${stClass}" style="justify-content:center;">
