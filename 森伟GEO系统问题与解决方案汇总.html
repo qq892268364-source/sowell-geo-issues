@@ -872,8 +872,205 @@
     .status-pill.unresolved { color: var(--orange); background: var(--orange-bg); }
     .status-pill.unresolved .dot { background: var(--orange); }
 
+    .status-pill.rejected { color: var(--red-text); background: var(--red-bg); }
+    .status-pill.rejected .dot { background: var(--red); }
+
     .status-pill.resolved { color: var(--green-text); background: var(--green-bg); }
     .status-pill.resolved .dot { background: var(--green); }
+
+    .retest-btn {
+      border: 1px solid var(--hairline-2);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 12.5px;
+      font-weight: 550;
+      padding: 4px 11px;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.18s var(--ease-out);
+    }
+
+    .retest-btn:hover {
+      border-color: rgba(0, 113, 227, 0.35);
+      background: var(--accent-bg);
+      color: var(--accent-link);
+    }
+
+    .retest-btn.highlight {
+      border-color: rgba(0, 113, 227, 0.32);
+      color: var(--accent-link);
+      background: var(--accent-bg);
+    }
+
+    /* Retest & Rejection History Section on Card */
+    .retest-box {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .retest-item {
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--hairline);
+      border-left-width: 3px;
+      background: var(--surface-2);
+    }
+
+    .retest-item.rejected {
+      border-left-color: var(--red);
+      background: rgba(255, 59, 48, 0.045);
+    }
+
+    [data-theme="dark"] .retest-item.rejected {
+      background: rgba(255, 69, 58, 0.10);
+    }
+
+    .retest-item.passed {
+      border-left-color: var(--green);
+      background: rgba(48, 209, 88, 0.055);
+    }
+
+    [data-theme="dark"] .retest-item.passed {
+      background: rgba(48, 209, 88, 0.10);
+    }
+
+    .retest-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .retest-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .retest-item.rejected .retest-badge { color: var(--red-text); }
+    .retest-item.passed .retest-badge { color: var(--green-text); }
+
+    .retest-meta {
+      font-size: 12px;
+      color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .retest-note {
+      margin-top: 7px;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    .retest-thumbs {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .retest-thumb {
+      width: 112px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: zoom-in;
+    }
+
+    .retest-thumb img {
+      width: 112px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 1px solid var(--hairline);
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s;
+    }
+
+    .retest-thumb:hover img {
+      transform: scale(1.03);
+      box-shadow: var(--sh-card);
+    }
+
+    .retest-thumb span {
+      font-size: 11px;
+      color: var(--text-3);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Retest Verdict Segmented Switch inside Modal */
+    .verdict-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .verdict-btn {
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--hairline-2);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s var(--ease-out);
+    }
+
+    .verdict-btn:hover { border-color: var(--text-3); color: var(--text); }
+
+    .verdict-btn.active-pass {
+      border-color: var(--green);
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    .verdict-btn.active-reject {
+      border-color: var(--red);
+      background: var(--red-bg);
+      color: var(--red-text);
+    }
+
+    .btn-danger-solid {
+      height: 40px;
+      padding: 0 22px;
+      border: none;
+      border-radius: var(--r-pill);
+      background: var(--red);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.16s, transform 0.14s;
+    }
+
+    .btn-danger-solid:hover { opacity: 0.92; }
+    .btn-danger-solid:active { transform: scale(0.97); }
+
+    .ms-node.rejected {
+      background: var(--red);
+      color: #ffffff;
+      box-shadow: 0 0 0 4px var(--red-bg);
+    }
+
+    .ms-rail.rejected {
+      background: linear-gradient(90deg, var(--red), rgba(255, 59, 48, 0.25));
+    }
 
     .card-date {
       font-size: 12.5px;
@@ -1881,6 +2078,7 @@
       <div class="seg">
         <button type="button" id="sf-all" class="active-dark" onclick="setStatusFilter('all')">全部</button>
         <button type="button" id="sf-unresolved" onclick="setStatusFilter('unresolved')">未解决</button>
+        <button type="button" id="sf-rejected" onclick="setStatusFilter('rejected')">已打回</button>
         <button type="button" id="sf-resolved" onclick="setStatusFilter('resolved')">已解决</button>
       </div>
 
@@ -1996,6 +2194,88 @@
         <div style="display:flex;gap:8px;">
           <button type="button" class="btn-secondary" onclick="closeModal()">取消</button>
           <button type="button" class="btn-primary" id="saveModalBtn" onclick="saveModal()">保存并同步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5D. Retest & Rejection Modal (复测验收 / 不合格打回重改) -->
+  <div class="modal-backdrop" id="retestModal" onclick="if(event.target===this)closeRetestModal()">
+    <div class="modal-sheet wide" role="dialog" aria-modal="true" aria-labelledby="retestModalTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="retestModalTitle">复测验收</h3>
+          <p id="retestModalSub"></p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeRetestModal()" aria-label="关闭">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body scroll">
+        <div class="field">
+          <label>复测结果 *</label>
+          <div class="verdict-seg">
+            <button type="button" class="verdict-btn" id="verdictPassBtn" onclick="setRetestVerdict('passed')">✓ 复测合格 · 验收通过</button>
+            <button type="button" class="verdict-btn" id="verdictRejectBtn" onclick="setRetestVerdict('rejected')">↺ 不合格 · 打回重改</button>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="rtVerifier">验收人</label>
+            <input type="text" id="rtVerifier" placeholder="如：石子平" />
+          </div>
+          <div class="field">
+            <label for="rtDate">验收时间（上午 / 下午）</label>
+            <div class="date-half-row">
+              <input type="date" id="rtDate" />
+              <div class="half-seg" data-half-for="rtDate">
+                <button type="button" data-val="上午" onclick="toggleHalf('rtDate','上午')">上午</button>
+                <button type="button" data-val="下午" onclick="toggleHalf('rtDate','下午')">下午</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" id="rtReplanWrap" style="display:none;">
+          <label for="rtNewPlan">打回后新的计划完成时间（选填，留空则保留原计划）</label>
+          <div class="date-half-row">
+            <input type="date" id="rtNewPlan" />
+            <div class="half-seg" data-half-for="rtNewPlan">
+              <button type="button" data-val="上午" onclick="toggleHalf('rtNewPlan','上午')">上午</button>
+              <button type="button" data-val="下午" onclick="toggleHalf('rtNewPlan','下午')">下午</button>
+            </div>
+          </div>
+          <div class="quick-chips" style="margin-top:4px;">
+            <span style="font-size:11.5px;color:var(--text-3);">重新排期：</span>
+            <button type="button" class="quick-chip" onclick="quickSetPlan('rtNewPlan', 0, '下午')">今天下午</button>
+            <button type="button" class="quick-chip" onclick="quickSetPlan('rtNewPlan', 1, '上午')">明天上午</button>
+            <button type="button" class="quick-chip" onclick="quickSetPlan('rtNewPlan', 1, '下午')">明天下午</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="rtNote" id="rtNoteLabel">复测说明 / 最新发现的问题</label>
+          <textarea id="rtNote" placeholder="请详细说明复测发现的最新问题、不合格原因或整改要求…"></textarea>
+        </div>
+
+        <div class="field">
+          <label>复测截图（选填，支持多张或直接 Ctrl+V 粘贴截图）</label>
+          <div class="upload-zone" id="rtUploadZone" onclick="document.getElementById('rtFilesInput').click()">
+            <p>点击选择图片，或直接拖拽 / <strong>Ctrl + V 粘贴复测截图</strong>到这里</p>
+            <small>支持 JPG / PNG / WebP，提交后自动同步到线上仓库并展示在该项目下方</small>
+            <input type="file" id="rtFilesInput" accept="image/*" multiple style="display:none;" onchange="handleRetestFiles(this.files)" />
+          </div>
+          <div class="upload-list" id="rtUploadList"></div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <span style="font-size:12px;color:var(--text-3);" id="rtFootHint">不合格打回将自动恢复为「未解决」待重改</span>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-secondary" onclick="closeRetestModal()">取消</button>
+          <button type="button" class="btn-primary" id="submitRetestBtn" onclick="submitRetest()">提交验收结果</button>
         </div>
       </div>
     </div>
@@ -2192,8 +2472,24 @@
   <script>
     // ==================== 真实数据区（15条记录完整保留） ====================
     const DATA = {
-  "lastUpdated": "2026-12-09",
+  "lastUpdated": "2026-12-10",
   "articleIssues": [
+    {
+      "id": "ART-13",
+      "date": "2026-12-09",
+      "assignee": "周游",
+      "planDate": "2026-12-09 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "内容创作中增加【增加】功能",
+      "description": "内容创作增加一个【增加】的功能，拿现在编辑的界面改，把编辑内容区域换成在线编辑器",
+      "articleUrl": "",
+      "images": [],
+      "solution": "",
+      "techNote": ""
+    },
     {
       "id": "ART-12",
       "date": "2026-12-09",
@@ -2258,8 +2554,8 @@
       "assignee": "周游",
       "planDate": "2026-12-10",
       "actualDate": "2026-12-09",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "王涛",
+      "verifyDate": "2026-12-09 下午",
       "status": "resolved",
       "title": "文章生成时设置 2 张图，实际只生成 1 张图",
       "description": "在文章生成配置中设置了生成 2 张配图，但最终生成的文章里只出现 1 张图片，配图数量与设置不符。",
@@ -2272,10 +2568,10 @@
       "date": "2026-12-07",
       "assignee": "周游",
       "planDate": "2026-12-09 下午",
-      "actualDate": "",
-      "verifier": "",
-      "verifyDate": "",
-      "status": "unresolved",
+      "actualDate": "2026-12-09 下午",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-09 下午",
+      "status": "resolved",
       "title": "生成前选择企业图，实际生成的却是 AI 图",
       "description": "文章生成前已明确选择使用企业素材图（右侧 ARTICLE MEDIA 亦标注为「企业图片」），但实际生成插入正文的是 AI 图（如《黄金游轮老人三峡游：5问避坑速查清单》，项目 #19），未按企业真实素材生效。",
       "articleUrl": "",
@@ -2291,7 +2587,7 @@
       "id": "ART-03",
       "date": "2026-12-07",
       "assignee": "周游",
-      "planDate": "2026-12-09 下午",
+      "planDate": "2026-12-10 上午",
       "actualDate": "",
       "verifier": "",
       "verifyDate": "",
@@ -2306,11 +2602,11 @@
       "id": "ART-04",
       "date": "2026-12-07",
       "assignee": "周游",
-      "planDate": "2026-12-10",
-      "actualDate": "",
-      "verifier": "",
-      "verifyDate": "",
-      "status": "unresolved",
+      "planDate": "2026-12-09 下午",
+      "actualDate": "2026-12-09 下午",
+      "verifier": "罗辉",
+      "verifyDate": "2026-12-09 下午",
+      "status": "resolved",
       "title": "文章内出现错码的制表符",
       "description": "生成的文章正文中出现未正确渲染的 Markdown 表格制表符源码（如 |---|---|），直接暴露在正文中影响阅读与排版。",
       "articleUrl": "",
@@ -2326,7 +2622,7 @@
       "id": "ART-05",
       "date": "2026-12-07",
       "assignee": "周游",
-      "planDate": "2026-12-10",
+      "planDate": "2026-12-10 上午",
       "actualDate": "",
       "verifier": "",
       "verifyDate": "",
@@ -2414,6 +2710,52 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-09",
+      "date": "2026-12-09",
+      "assignee": "余洪",
+      "planDate": "2026-12-09 下午",
+      "actualDate": "2026-12-09 下午",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "resolved",
+      "title": "12月9号未生产黄金游轮的文章，后台登录进去显示很多在队列中点看看是12月7号生产的文章",
+      "description": "技术排查系统",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-09-1796800610368-1.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-sys-09-1796800610368-2.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
+      "id": "SYS-08",
+      "date": "2026-12-09",
+      "assignee": "余洪",
+      "planDate": "",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "知识库上传图片没有入口了",
+      "description": "上传企业知识库没有入口了 需要程序检查",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-08-1796798593730-1.jpg",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-07",
       "date": "2026-12-09",
       "assignee": "余洪",
@@ -2442,11 +2784,11 @@
       "id": "SYS-06",
       "date": "2026-12-07",
       "assignee": "余洪",
-      "planDate": "2026-12-11",
-      "actualDate": "",
-      "verifier": "",
-      "verifyDate": "",
-      "status": "unresolved",
+      "planDate": "2026-12-09 下午",
+      "actualDate": "2026-12-09 下午",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-10 上午",
+      "status": "resolved",
       "title": "操作在途任务先选某企业再切回「全部」时，页面信息全部清空",
       "description": "操作在途任务时，先点击筛选某个企业，然后再点击切回「全部」，页面内容会全部清除且不显示任何信息，需要技术调整修复。",
       "articleUrl": "",
@@ -2463,11 +2805,11 @@
       "id": "SYS-05",
       "date": "2026-12-07",
       "assignee": "余洪",
-      "planDate": "2026-12-11",
-      "actualDate": "",
+      "planDate": "2026-12-09 下午",
+      "actualDate": "2026-12-09 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "刚绑定的账号容易掉线，导致授权失败与分发失败",
       "description": "在「分发执行 → 账号管理 / 分发任务」中，刚完成绑定的平台账号（如 douyin，Playwright 浏览器路径）极易掉线并出现授权失败，导致分发任务执行失败（如活动 DC-20261207-7BC4F97A 发布/验证 0/0，状态显示失败）。",
       "articleUrl": "",
@@ -2483,11 +2825,11 @@
       "id": "SYS-04",
       "date": "2026-12-07",
       "assignee": "余洪",
-      "planDate": "2026-12-11",
-      "actualDate": "",
+      "planDate": "2026-12-09 下午",
+      "actualDate": "2026-12-09 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "文章评分缺失，呈现时有时无的现象",
       "description": "在「工作台 → 文章详情页」查看已生成文章（如《重庆GEO优化公司怎么选？森伟GEO讲清信任逻辑》，项目 #29）时，右侧质量门禁区未展示文章评分，文章评分功能出现时有时无的异常。",
       "articleUrl": "",
@@ -2503,11 +2845,11 @@
       "id": "SYS-03",
       "date": "2026-12-07",
       "assignee": "余洪",
-      "planDate": "2026-12-11",
-      "actualDate": "",
+      "planDate": "2026-12-09 下午",
+      "actualDate": "2026-12-09 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "生成文章任务进行中再新建第二个任务时，第一个任务消失",
       "description": "第一次生成文章任务正在进行中，此时再创建第二次生成任务，第一次的任务会从列表不见；多次刷新页面后才可能重新出现。",
       "articleUrl": "",
@@ -2523,11 +2865,11 @@
       "id": "SYS-02",
       "date": "2026-12-07",
       "assignee": "余洪",
-      "planDate": "2026-12-11",
-      "actualDate": "",
+      "planDate": "2026-12-09 下午",
+      "actualDate": "2026-12-09 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "智能生成题库探测问题数量不对，且关闭弹窗后无记录",
       "description": "在「知识与内容 → 题库与品类词」使用「智能生成题库」功能时，探测生成的问题数量与设定不一致；且点击右上角叉号关闭弹窗后，无生成记录、无法恢复进度（尽管弹窗提示可关闭弹窗由后台继续生成）。",
       "articleUrl": "",
@@ -2543,11 +2885,11 @@
       "id": "SYS-01",
       "date": "2026-12-07",
       "assignee": "余洪",
-      "planDate": "2026-12-11",
-      "actualDate": "",
+      "planDate": "2026-12-09 下午",
+      "actualDate": "2026-12-09 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "知识库上传资料切换企业时，出现其他企业的信息",
       "description": "在「知识与内容 → 知识库」上传资料并切换企业时，列表短暂串出其他企业的资料（并提示「品牌不属于所选企业」）；来回切换企业后该异常信息不再出现。",
       "articleUrl": "",
@@ -2751,8 +3093,9 @@
 
     function setStatusFilter(st) {
       statusFilter = st;
-      ["all", "unresolved", "resolved"].forEach(k => {
-        document.getElementById("sf-" + k).classList.toggle("active-dark", k === st);
+      ["all", "unresolved", "rejected", "resolved"].forEach(k => {
+        const el = document.getElementById("sf-" + k);
+        if (el) el.classList.toggle("active-dark", k === st);
       });
       render();
     }
@@ -2864,14 +3207,67 @@
       `;
     }
 
+    function renderRetestHistory(item) {
+      const history = Array.isArray(item.retestHistory) ? item.retestHistory : [];
+      if (!history.length) return "";
+      return `
+        <div class="retest-box">
+          ${history.map((rec, rIdx) => {
+            const isRej = rec.result === "rejected";
+            const imgs = Array.isArray(rec.images) ? rec.images : [];
+            const mapKey = `rt-${item.id}-${rIdx}`;
+            if (imgs.length) mediaMap[mapKey] = imgs;
+            const roundNum = rec.round || (history.length - rIdx);
+            return `
+              <div class="retest-item ${isRej ? "rejected" : "passed"}">
+                <div class="retest-head">
+                  <span class="retest-badge">
+                    ${isRej ? `↺ 第 ${roundNum} 次复测 · 不合格打回` : `✓ 第 ${roundNum} 次复测 · 验收通过`}
+                  </span>
+                  <span class="retest-meta">
+                    ${rec.verifier ? esc(rec.verifier) + " · " : ""}${esc(shortDate(rec.date) || "")}
+                  </span>
+                </div>
+                ${rec.note ? `<div class="retest-note">${esc(rec.note)}</div>` : ""}
+                ${imgs.length ? `
+                  <div class="retest-thumbs">
+                    ${imgs.map((img, i) => {
+                      const c = cleanCaption(img.caption);
+                      return `
+                        <div class="retest-thumb" onclick="openLightbox('${esc(mapKey)}', ${i})" title="点击放大查看">
+                          <img src="${esc(img.src)}" alt="${esc(c || "复测截图")}" loading="lazy" />
+                          ${c ? `<span>${esc(c)}</span>` : ""}
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
     function renderSingleCard(item, idx) {
       const resolved = item.status === "resolved";
+      const isRejected = !resolved && item.verifyResult === "rejected";
+      const isPassed = resolved && item.verifyResult === "passed";
+      const rejCount = (Array.isArray(item.retestHistory) ? item.retestHistory : []).filter(r => r.result === "rejected").length;
       const hasMedia = item.images && item.images.length > 0;
       const noteText = item.solution || item.techNote || "";
       const numStr = String(idx + 1).padStart(2, "0");
 
+      const statusClass = isRejected ? "rejected" : (resolved ? "resolved" : "unresolved");
+      const statusLabel = isRejected
+        ? (rejCount > 1 ? `已打回 ${rejCount} 次` : "已打回重改")
+        : (isPassed ? "验收通过" : (resolved ? "已解决 · 待复测" : "未解决"));
+
+      const vDone = isPassed || (resolved && Boolean(item.verifier || item.verifyDate) && item.verifyResult !== "rejected");
+      const vRej = isRejected;
+
       return `
-        <article class="showcase-card ${resolved ? "is-resolved" : ""}">
+        <article class="showcase-card ${isPassed ? "is-resolved" : (resolved ? "is-resolved" : "")}">
           <div class="card-body-grid ${hasMedia ? "has-media" : ""}">
             <div class="card-content">
               <div class="card-top">
@@ -2880,13 +3276,14 @@
                   <span class="card-id">${esc(item.id)}</span>
                   <span class="ident-sep">·</span>
                   <span class="card-date">${esc(item.date)}</span>
-                  <span class="status-pill ${resolved ? "resolved" : "unresolved"}">
-                    <span class="dot"></span>${resolved ? "已解决" : "未解决"}
+                  <span class="status-pill ${statusClass}">
+                    <span class="dot"></span>${statusLabel}
                   </span>
                   ${item._edited ? `<span class="edited-badge">已标注</span>` : ""}
                 </div>
                 <div class="card-top-actions admin-only">
                   ${!resolved ? `<button type="button" class="quick-done-btn" onclick="quickMarkDone('${esc(item.id)}')" title="一键标为已解决并自动填入当前半天为实际完成时间">✓ 标记完成</button>` : ""}
+                  <button type="button" class="retest-btn ${resolved && !isPassed ? "highlight" : ""}" onclick="openRetestModal('${esc(item.id)}')" title="录入复测结果，不合格可直接打回重改并附截图说明">复测验收</button>
                   <button type="button" class="edit-btn" onclick="openModal('${esc(item.id)}')">标注进度 ›</button>
                 </div>
               </div>
@@ -2912,6 +3309,8 @@
             ${hasMedia ? renderMedia(item) : ""}
           </div>
 
+          ${renderRetestHistory(item)}
+
           <div class="card-meta-footer">
             <div class="ms-step">
               <div class="ms-node ${resolved ? "done" : "active"}">
@@ -2931,7 +3330,7 @@
               </div>
             </div>
 
-            <div class="ms-rail ${resolved ? "filled" : "active-half"}"></div>
+            <div class="ms-rail ${resolved ? "filled" : (vRej ? "rejected" : "active-half")}"></div>
 
             <div class="ms-step">
               <div class="ms-node ${resolved ? "done" : "pending"}">
@@ -2942,29 +3341,33 @@
               <div class="ms-info">
                 <span class="ms-label">实际完成</span>
                 <div class="ms-val ${resolved || item.actualDate ? "" : "muted"}">
-                  ${item.actualDate ? esc(shortDate(item.actualDate)) : (resolved ? "已完成" : "推进中")}
+                  ${item.actualDate ? esc(shortDate(item.actualDate)) : (resolved ? "已完成" : (vRej ? "打回重改中" : "推进中"))}
                 </div>
                 <div class="ms-sub">
-                  ${getCompletionDeltaHtml(item)}
+                  ${vRej ? `<span style="color:var(--red-text);">请按复测说明修改</span>` : getCompletionDeltaHtml(item)}
                 </div>
               </div>
             </div>
 
-            <div class="ms-rail ${(item.verifier || item.verifyDate) ? "filled" : (resolved ? "active-half" : "")}"></div>
+            <div class="ms-rail ${vDone ? "filled" : (vRej ? "rejected" : (resolved ? "active-half" : ""))}"></div>
 
             <div class="ms-step">
-              <div class="ms-node ${(item.verifier || item.verifyDate) ? "done" : "pending"}">
-                ${(item.verifier || item.verifyDate)
+              <div class="ms-node ${vDone ? "done" : (vRej ? "rejected" : "pending")}">
+                ${vDone
                   ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
-                  : `3`}
+                  : (vRej ? `↺` : `3`)}
               </div>
               <div class="ms-info">
                 <span class="ms-label">复测验收</span>
-                <div class="ms-val ${item.verifier ? "" : "muted"}">
-                  ${item.verifier ? `<span class="ms-avatar">${esc(item.verifier.slice(0, 1))}</span><span>${esc(item.verifier)}</span>` : "待验收"}
+                <div class="ms-val ${vRej ? "" : (item.verifier ? "" : "muted")}" style="${vRej ? "color:var(--red-text);" : ""}">
+                  ${vRej
+                    ? `<span>不合格 · 已打回</span>`
+                    : (item.verifier ? `<span class="ms-avatar">${esc(item.verifier.slice(0, 1))}</span><span>${esc(item.verifier)}</span>` : "待验收")}
                 </div>
                 <div class="ms-sub">
-                  <span>${item.verifyDate ? "验收于 " + esc(shortDate(item.verifyDate)) : (resolved ? "可安排复测" : "完成后验收")}</span>
+                  <span>${vRej
+                    ? `${item.verifier ? esc(item.verifier) + " · " : ""}${esc(shortDate(item.verifyDate) || "")}`
+                    : (item.verifyDate ? (isPassed ? "合格 · " : "验收于 ") + esc(shortDate(item.verifyDate)) : (resolved ? "可安排复测" : "完成后验收"))}</span>
                 </div>
               </div>
             </div>
@@ -2982,11 +3385,13 @@
 
       let list = getAllItems(currentSection).filter(item => {
         if (statusFilter === "unresolved" && item.status === "resolved") return false;
+        if (statusFilter === "rejected" && !(item.status !== "resolved" && item.verifyResult === "rejected")) return false;
         if (statusFilter === "resolved" && item.status !== "resolved") return false;
         if (aFilter !== "all" && item.assignee !== aFilter) return false;
         if (dFilter !== "all" && item.date !== dFilter) return false;
         if (q) {
-          const hay = [item.id, item.title, item.description, item.assignee, item.verifier, item.solution, item.techNote].join(" ").toLowerCase();
+          const rtText = (Array.isArray(item.retestHistory) ? item.retestHistory : []).map(r => (r.note || "") + " " + (r.verifier || "")).join(" ");
+          const hay = [item.id, item.title, item.description, item.assignee, item.verifier, item.solution, item.techNote, rtText].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -3017,6 +3422,10 @@
       if (viewMode === "compact") {
         box.innerHTML = `<div class="compact-panel">${list.map((item, idx) => {
           const resolved = item.status === "resolved";
+          const isRejected = !resolved && item.verifyResult === "rejected";
+          const isPassed = resolved && item.verifyResult === "passed";
+          const stClass = isRejected ? "rejected" : (resolved ? "resolved" : "unresolved");
+          const stText = isRejected ? "已打回" : (isPassed ? "验收通过" : (resolved ? "待复测" : "未解决"));
           const hasMedia = item.images && item.images.length > 0;
           const numStr = String(idx + 1).padStart(2, "0");
           if (hasMedia) mediaMap[item.id] = item.images;
@@ -3024,8 +3433,8 @@
             <article class="compact-row ${resolved ? "is-resolved" : ""}">
               <span class="card-index">${numStr}</span>
               <span class="card-id" style="text-align:center;">${esc(item.id)}</span>
-              <span class="status-pill ${resolved ? "resolved" : "unresolved"}" style="justify-content:center;">
-                <span class="dot"></span>${resolved ? "已解决" : "未解决"}
+              <span class="status-pill ${stClass}" style="justify-content:center;">
+                <span class="dot"></span>${stText}
               </span>
               <div style="min-width:0;">
                 <div class="compact-title">${esc(item.title)}</div>
@@ -3033,11 +3442,12 @@
                   <span>执行人 ${esc(item.assignee || "—")}</span>
                   <span>计划 ${esc(shortDate(item.planDate) || "—")} ${getDueTag(item.planDate, item.status)}</span>
                   ${item.actualDate ? `<span>实际 ${esc(shortDate(item.actualDate))}</span>` : ""}
-                  ${item.verifier ? `<span>验收 ${esc(item.verifier)} ${esc(shortDate(item.verifyDate))}</span>` : ""}
+                  ${item.verifier ? `<span>${isRejected ? "打回" : "验收"} ${esc(item.verifier)} ${esc(shortDate(item.verifyDate))}</span>` : ""}
                 </div>
               </div>
               <div class="compact-actions">
                 ${hasMedia && !isVideo(item.images[0]) ? `<button type="button" class="pill-btn" onclick="openLightbox('${esc(item.id)}', 0)">截图 (${item.images.length})</button>` : ""}
+                <button type="button" class="retest-btn admin-only" onclick="openRetestModal('${esc(item.id)}')">复测验收</button>
                 <button type="button" class="edit-btn admin-only" onclick="openModal('${esc(item.id)}')">标注进度 ›</button>
               </div>
             </article>
@@ -3559,7 +3969,8 @@
       const nowHalfStr = `${getTodayStr()} ${getCurrentHalf()}`;
       Object.assign(base, {
         status: "resolved",
-        actualDate: base.actualDate || nowHalfStr
+        actualDate: nowHalfStr,
+        verifyResult: base.verifyResult === "rejected" ? "" : (base.verifyResult || "")
       });
       rebuildFilters();
       render();
@@ -3627,13 +4038,15 @@
       btn.disabled = true;
       btn.textContent = "同步中…";
       try {
+        const newStatus = document.getElementById("fStatus").value;
         Object.assign(base, {
-          status: document.getElementById("fStatus").value,
+          status: newStatus,
           assignee: document.getElementById("fAssignee").value.trim(),
           planDate: readDateHalfControl("fPlan"),
           actualDate: readDateHalfControl("fActual"),
           verifier: document.getElementById("fVerifier").value.trim(),
-          verifyDate: readDateHalfControl("fVerifyDate")
+          verifyDate: readDateHalfControl("fVerifyDate"),
+          verifyResult: (newStatus === "resolved" && base.verifyResult === "rejected") ? "" : (base.verifyResult || "")
         });
         await pushDataJsonToGitHub(`石子平更新 ${id} 进度与验收`);
         const sy = savedScrollY;
@@ -3683,9 +4096,180 @@
       }
     }
 
+    // ==================== 复测验收与不合格打回重改 ====================
+    let retestId = null;
+    let retestVerdict = "passed";
+    let retestUploads = [];
+
+    function openRetestModal(id) {
+      if (!isAdminLoggedIn()) { openAdminModal(); return; }
+      const base = findBaseItem(id);
+      if (!base) return;
+      retestId = id;
+      retestUploads = [];
+      savedScrollY = window.scrollY;
+      const roundNum = (Array.isArray(base.retestHistory) ? base.retestHistory.length : 0) + 1;
+      document.getElementById("retestModalTitle").textContent = `复测验收 · ${base.id}（第 ${roundNum} 次）`;
+      document.getElementById("retestModalSub").textContent = base.title;
+      document.getElementById("rtVerifier").value = base.verifier || "石子平";
+      setNowHalf("rtDate");
+      setDateHalfControl("rtNewPlan", "");
+      document.getElementById("rtNote").value = "";
+      renderRetestUploadList();
+      setRetestVerdict(base.status === "resolved" ? "passed" : "rejected");
+      document.getElementById("retestModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeRetestModal() {
+      document.getElementById("retestModal").classList.remove("open");
+      document.body.style.overflow = "";
+      retestId = null;
+      retestUploads = [];
+    }
+
+    function setRetestVerdict(v) {
+      retestVerdict = v;
+      const passBtn = document.getElementById("verdictPassBtn");
+      const rejBtn = document.getElementById("verdictRejectBtn");
+      const replan = document.getElementById("rtReplanWrap");
+      const noteLabel = document.getElementById("rtNoteLabel");
+      const noteEl = document.getElementById("rtNote");
+      const submitBtn = document.getElementById("submitRetestBtn");
+      const hint = document.getElementById("rtFootHint");
+
+      passBtn.className = "verdict-btn" + (v === "passed" ? " active-pass" : "");
+      rejBtn.className = "verdict-btn" + (v === "rejected" ? " active-reject" : "");
+
+      if (v === "rejected") {
+        replan.style.display = "flex";
+        noteLabel.textContent = "不合格原因 / 最新发现的问题 *";
+        noteEl.placeholder = "请写明本次复测发现的最新问题、哪里未达标或整改要求…";
+        submitBtn.className = "btn-danger-solid";
+        submitBtn.textContent = "打回重改并同步";
+        hint.textContent = "打回后将自动重置为「已打回重改」，最新问题与截图将罗列在卡片内";
+      } else {
+        replan.style.display = "none";
+        noteLabel.textContent = "复测验收说明（选填）";
+        noteEl.placeholder = "选填：确认问题已修复、复测通过的具体说明…";
+        submitBtn.className = "btn-primary";
+        submitBtn.textContent = "确认验收通过并同步";
+        hint.textContent = "通过后状态将标为「验收通过」并记录验收人与半天时间";
+      }
+    }
+
+    function handleRetestFiles(fileList) {
+      Array.from(fileList || []).forEach(file => {
+        if (!file.type.startsWith("image/")) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+          const dataUrl = e.target.result;
+          const base64 = dataUrl.split(",")[1];
+          const ext = (file.type.split("/")[1] || "png").replace("jpeg", "jpg");
+          retestUploads.push({
+            dataUrl,
+            base64,
+            ext,
+            caption: cleanCaption(file.name ? file.name.replace(/\.[^.]+$/, "") : "")
+          });
+          renderRetestUploadList();
+        };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById("rtFilesInput").value = "";
+    }
+
+    function renderRetestUploadList() {
+      const box = document.getElementById("rtUploadList");
+      if (!retestUploads.length) { box.innerHTML = ""; return; }
+      box.innerHTML = retestUploads.map((u, i) => `
+        <div class="upload-item">
+          <img src="${u.dataUrl}" alt="预览" />
+          <input type="text" value="${esc(u.caption)}" placeholder="复测截图说明（选填）"
+                 oninput="retestUploads[${i}].caption=this.value" />
+          <button type="button" class="upload-rm" onclick="retestUploads.splice(${i},1);renderRetestUploadList()" title="移除">×</button>
+        </div>
+      `).join("");
+    }
+
+    async function submitRetest() {
+      if (!retestId || !isAdminLoggedIn()) return;
+      const id = retestId;
+      const base = findBaseItem(id);
+      if (!base) return;
+
+      const note = document.getElementById("rtNote").value.trim();
+      if (retestVerdict === "rejected" && !note && !retestUploads.length) {
+        showToast("打回重改时请至少填写最新问题说明或附上复测截图");
+        return;
+      }
+
+      const verifier = document.getElementById("rtVerifier").value.trim() || "石子平";
+      const rtDate = readDateHalfControl("rtDate") || `${getTodayStr()} ${getCurrentHalf()}`;
+      const btn = document.getElementById("submitRetestBtn");
+      btn.disabled = true;
+      btn.textContent = "正在同步…";
+
+      try {
+        const uploadedImages = [];
+        const stamp = Date.now();
+        for (let i = 0; i < retestUploads.length; i++) {
+          const u = retestUploads[i];
+          const filename = `images/rt-${id.toLowerCase()}-${stamp}-${i + 1}.${u.ext}`;
+          btn.textContent = `上传复测截图 (${i + 1}/${retestUploads.length})…`;
+          await ghPutFile(filename, u.base64, `上传 ${id} 复测截图`);
+          uploadedImages.push({ src: filename, caption: u.caption || "" });
+        }
+
+        if (!Array.isArray(base.retestHistory)) base.retestHistory = [];
+        const round = base.retestHistory.length + 1;
+        base.retestHistory.unshift({
+          round,
+          result: retestVerdict,
+          verifier,
+          date: rtDate,
+          note,
+          images: uploadedImages
+        });
+
+        base.verifier = verifier;
+        base.verifyDate = rtDate;
+        base.verifyResult = retestVerdict;
+
+        if (retestVerdict === "rejected") {
+          base.status = "unresolved";
+          base.actualDate = "";
+          const newPlan = readDateHalfControl("rtNewPlan");
+          if (newPlan) base.planDate = newPlan;
+        } else {
+          base.status = "resolved";
+          if (!base.actualDate) base.actualDate = rtDate;
+        }
+
+        btn.textContent = "更新线上数据…";
+        const actionLabel = retestVerdict === "rejected" ? "复测不合格打回重改" : "复测验收通过";
+        await pushDataJsonToGitHub(`石子平提交 ${id} 第 ${round} 次${actionLabel}`);
+
+        const sy = savedScrollY;
+        closeRetestModal();
+        rebuildFilters();
+        render();
+        window.scrollTo(0, sy);
+        showToast(retestVerdict === "rejected"
+          ? `${id} 已打回重改，最新问题与截图已同步上线`
+          : `${id} 已标记验收通过并同步上线`);
+      } catch (err) {
+        showToast("提交失败：" + (err.message || "请检查网络或重新登录"));
+      } finally {
+        btn.disabled = false;
+        setRetestVerdict(retestVerdict);
+      }
+    }
+
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         if (document.getElementById("lightbox").classList.contains("open")) closeLightbox();
+        else if (document.getElementById("retestModal").classList.contains("open")) closeRetestModal();
         else if (document.getElementById("adminModal").classList.contains("open")) closeAdminModal();
         else if (document.getElementById("addModal").classList.contains("open")) closeAddModal();
         else if (document.getElementById("editModal").classList.contains("open")) closeModal();
@@ -3695,9 +4279,11 @@
       }
     });
 
-    // 支持在新增弹窗中直接 Ctrl+V 粘贴截图 & 拖拽上传
+    // 支持在新增弹窗或复测弹窗中直接 Ctrl+V 粘贴截图 & 拖拽上传
     document.addEventListener("paste", e => {
-      if (!document.getElementById("addModal").classList.contains("open")) return;
+      const addOpen = document.getElementById("addModal").classList.contains("open");
+      const rtOpen = document.getElementById("retestModal").classList.contains("open");
+      if (!addOpen && !rtOpen) return;
       const items = (e.clipboardData && e.clipboardData.items) || [];
       const files = [];
       for (const it of items) {
@@ -3707,21 +4293,25 @@
         }
       }
       if (files.length) {
-        handleAddFiles(files);
+        if (rtOpen) handleRetestFiles(files);
+        else handleAddFiles(files);
         showToast(`已粘贴 ${files.length} 张截图`);
       }
     });
 
-    const uploadZoneEl = document.getElementById("uploadZone");
-    if (uploadZoneEl) {
-      uploadZoneEl.addEventListener("dragover", e => { e.preventDefault(); uploadZoneEl.classList.add("drag"); });
-      uploadZoneEl.addEventListener("dragleave", () => uploadZoneEl.classList.remove("drag"));
-      uploadZoneEl.addEventListener("drop", e => {
+    function bindDropZone(elId, handler) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.addEventListener("dragover", e => { e.preventDefault(); el.classList.add("drag"); });
+      el.addEventListener("dragleave", () => el.classList.remove("drag"));
+      el.addEventListener("drop", e => {
         e.preventDefault();
-        uploadZoneEl.classList.remove("drag");
-        if (e.dataTransfer && e.dataTransfer.files) handleAddFiles(e.dataTransfer.files);
+        el.classList.remove("drag");
+        if (e.dataTransfer && e.dataTransfer.files) handler(e.dataTransfer.files);
       });
     }
+    bindDropZone("uploadZone", handleAddFiles);
+    bindDropZone("rtUploadZone", handleRetestFiles);
 
     // 初始化：应用账号权限，并自动拉取线上最新 data.json
     applyAdminUI();
