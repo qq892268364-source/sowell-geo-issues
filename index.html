@@ -2705,6 +2705,31 @@
   "lastUpdated": "2026-12-10",
   "articleIssues": [
     {
+      "id": "ART-14",
+      "date": "2026-12-10",
+      "assignee": "周游",
+      "planDate": "",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "盛业检测",
+      "description": "小红书文章中出现MD文档标识\n小红书的内容超长了，显示不全",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-art-14-1796880929144-1.png",
+          "caption": "MD文档标识"
+        },
+        {
+          "src": "images/up-art-14-1796880929144-2.png",
+          "caption": "小红书文章太长显示不全"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "ART-13",
       "date": "2026-12-09",
       "assignee": "周游",
@@ -2939,6 +2964,76 @@
     }
   ],
   "systemIssues": [
+    {
+      "id": "SYS-12",
+      "date": "2026-12-10",
+      "assignee": "余洪",
+      "planDate": "",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "文章生产系统问题",
+      "description": "现在内容列表中，卡着生产进度的文章，实际部分已经发布，卡着看不到时间。分不清什么时候生成或发布的。",
+      "articleUrl": "",
+      "images": [],
+      "solution": "",
+      "techNote": ""
+    },
+    {
+      "id": "SYS-11",
+      "date": "2026-12-10",
+      "assignee": "余洪",
+      "planDate": "",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "文章生产",
+      "description": "冻结分发的没有这么多实际文章可发 生产中的也没有9篇文章 待人工审核的页面点进去页面对不上",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-11-1796881503439-1.png",
+          "caption": "示意图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
+      "id": "SYS-10",
+      "date": "2026-12-10",
+      "assignee": "余洪",
+      "planDate": "2026-12-11 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "中美高新",
+      "description": "8号已经发布的文章，还在内容列表中66%进度。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-10-1796881419369-1.png",
+          "caption": "图一"
+        },
+        {
+          "src": "images/up-sys-10-1796881419369-2.png",
+          "caption": "图二"
+        },
+        {
+          "src": "images/up-sys-10-1796881419369-3.png",
+          "caption": "图三"
+        },
+        {
+          "src": "images/up-sys-10-1796881419369-4.png",
+          "caption": "图四"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
     {
       "id": "SYS-09",
       "date": "2026-12-09",
@@ -3513,6 +3608,21 @@
     }
 
     // ==================== 渲染卡片与清单 ====================
+    const localImgCache = {};
+
+    function resolveImgSrc(src) {
+      if (!src) return "";
+      return localImgCache[src] || src;
+    }
+
+    function onImgFallback(el, origSrc) {
+      if (!el || !origSrc || el.dataset.fbDone) return;
+      el.dataset.fbDone = "1";
+      if (/^(https?:|data:|blob:)/i.test(origSrc)) return;
+      const cleanPath = origSrc.replace(/^\.?\//, "");
+      el.src = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/${GH_BRANCH}/${cleanPath}`;
+    }
+
     function renderMedia(item) {
       const imgs = item.images || [];
       if (!imgs.length) return "";
@@ -3536,7 +3646,8 @@
       return `
         <div class="media-col">
           <div class="media-frame" data-carousel="${esc(item.id)}">
-            <img src="${esc(cur.src)}" alt="${esc(cap || item.title)}" loading="lazy"
+            <img src="${esc(resolveImgSrc(cur.src))}" alt="${esc(cap || item.title)}" loading="lazy"
+                 onerror="onImgFallback(this, '${esc(cur.src)}')"
                  onclick="openLightbox('${esc(item.id)}', ${idx})" />
             <span class="media-zoom-hint">点击全屏预览</span>
             ${multi ? `
@@ -3591,7 +3702,8 @@
                       const c = cleanCaption(img.caption);
                       return `
                         <div class="retest-thumb" onclick="openLightbox('${esc(mapKey)}', ${i})" title="点击放大查看">
-                          <img src="${esc(img.src)}" alt="${esc(c || "复测截图")}" loading="lazy" />
+                          <img src="${esc(resolveImgSrc(img.src))}" alt="${esc(c || "复测截图")}" loading="lazy"
+                               onerror="onImgFallback(this, '${esc(img.src)}')" />
                           ${c ? `<span>${esc(c)}</span>` : ""}
                         </div>
                       `;
@@ -3901,7 +4013,10 @@
     function updateLightbox() {
       const cur = lbList[lbIdx];
       if (!cur) return;
-      document.getElementById("lbImg").src = cur.src;
+      const lbImg = document.getElementById("lbImg");
+      lbImg.dataset.fbDone = "";
+      lbImg.onerror = () => onImgFallback(lbImg, cur.src);
+      lbImg.src = resolveImgSrc(cur.src);
       const multi = lbList.length > 1;
       document.getElementById("lbPrev").style.display = multi ? "flex" : "none";
       document.getElementById("lbNext").style.display = multi ? "flex" : "none";
@@ -4310,6 +4425,7 @@
           const filename = `images/up-${newId.toLowerCase()}-${stamp}-${i + 1}.${u.ext}`;
           btn.textContent = `上传截图 (${i + 1}/${pendingUploads.length})…`;
           await ghPutFile(filename, u.base64, `上传问题截图 ${newId}`);
+          localImgCache[filename] = u.dataUrl;
           uploadedImages.push({ src: filename, caption: u.caption || "问题截图" });
         }
 
@@ -4650,6 +4766,7 @@
           const filename = `images/rt-${id.toLowerCase()}-${stamp}-${i + 1}.${u.ext}`;
           btn.textContent = `上传复测截图 (${i + 1}/${retestUploads.length})…`;
           await ghPutFile(filename, u.base64, `上传 ${id} 复测截图`);
+          localImgCache[filename] = u.dataUrl;
           uploadedImages.push({ src: filename, caption: u.caption || "" });
         }
 
