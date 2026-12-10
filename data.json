@@ -48,10 +48,10 @@
       "date": "2026-12-09",
       "assignee": "周游",
       "planDate": "2026-12-10 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-10 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "生成文章失败：选择企业库图片，没有企业图片或者没合适的图就提示生成失败",
       "description": "需要将该逻辑修改下",
       "articleUrl": "",
@@ -62,7 +62,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-10",
