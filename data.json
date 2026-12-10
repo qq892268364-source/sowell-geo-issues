@@ -274,11 +274,11 @@
       "id": "SYS-15",
       "date": "2026-12-10",
       "assignee": "余洪",
-      "planDate": "2026-12-11 下午",
-      "actualDate": "",
+      "planDate": "2026-12-10 下午",
+      "actualDate": "2026-12-10 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "系统操作问题",
       "description": "生产内容已经选好了对应的企业 在切换或者操作其他栏目的时候遇到了 把选择企业直接清除的情况 又要选择一道",
       "articleUrl": "",
@@ -289,7 +289,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-14",
