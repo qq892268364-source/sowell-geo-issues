@@ -343,17 +343,18 @@
       "id": "SYS-12",
       "date": "2026-12-10",
       "assignee": "余洪",
-      "planDate": "",
-      "actualDate": "",
+      "planDate": "2026-12-10 下午",
+      "actualDate": "2026-12-10 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "文章生产系统问题",
       "description": "现在内容列表中，卡着生产进度的文章，实际部分已经发布，卡着看不到时间。分不清什么时候生成或发布的。",
       "articleUrl": "",
       "images": [],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-11",
