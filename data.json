@@ -344,10 +344,10 @@
       "date": "2026-12-07",
       "assignee": "余洪",
       "planDate": "2026-12-09 下午",
-      "actualDate": "2026-12-09 下午",
-      "verifier": "",
-      "verifyDate": "",
-      "status": "resolved",
+      "actualDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-10 上午",
+      "status": "unresolved",
       "title": "刚绑定的账号容易掉线，导致授权失败与分发失败",
       "description": "在「分发执行 → 账号管理 / 分发任务」中，刚完成绑定的平台账号（如 douyin，Playwright 浏览器路径）极易掉线并出现授权失败，导致分发任务执行失败（如活动 DC-20261207-7BC4F97A 发布/验证 0/0，状态显示失败）。",
       "articleUrl": "",
@@ -357,7 +357,31 @@
           "caption": "分发任务失败现场"
         }
       ],
-      "techNote": ""
+      "techNote": "",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "rejected",
+          "verifier": "石子平",
+          "date": "2026-12-10 上午",
+          "note": "重新绑定新账号后人出现上面的问题：排查是账号掉了还是文章结构被平台限制了",
+          "images": [
+            {
+              "src": "images/rt-sys-05-1796873102686-1.png",
+              "caption": "账号健康度是100但是发布不出去"
+            },
+            {
+              "src": "images/rt-sys-05-1796873102686-2.png",
+              "caption": "文章发布失败"
+            },
+            {
+              "src": "images/rt-sys-05-1796873102686-3.png",
+              "caption": "账号状态"
+            }
+          ]
+        }
+      ],
+      "verifyResult": "rejected"
     },
     {
       "id": "SYS-04",
