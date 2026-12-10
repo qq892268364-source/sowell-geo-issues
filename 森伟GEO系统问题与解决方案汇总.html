@@ -606,10 +606,25 @@
     }
 
     .banner-status-text {
-      font-size: clamp(17px, 2vw, 20px);
+      font-size: clamp(16px, 2vw, 20px);
       font-weight: 650;
       letter-spacing: -0.02em;
+      line-height: 1.38;
       color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 6px;
+    }
+
+    .banner-stat-item {
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .banner-stat-sep {
+      color: rgba(255, 255, 255, 0.35);
+      user-select: none;
     }
 
     .banner-kpis {
@@ -761,6 +776,8 @@
 
     .filter-select::-ms-expand,
     .field select::-ms-expand { display: none; }
+    .filter-select::picker-icon,
+    .field select::picker-icon { display: none; }
 
     .filter-select:hover { border-color: var(--hairline-2); color: var(--text); }
     .filter-select:focus { border-color: var(--accent); }
@@ -2159,6 +2176,29 @@
       .lb-close { top: 14px; right: 14px; }
     }
 
+    @media (max-width: 520px) {
+      .toolbar .seg {
+        width: 100%;
+        padding: 3px;
+        gap: 1px;
+        overflow-x: hidden;
+      }
+      .toolbar .seg button {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 0 6px;
+        gap: 3px;
+        font-size: 12px;
+        min-height: 34px;
+      }
+      .toolbar .seg .seg-badge {
+        font-size: 10.5px;
+      }
+      .banner-status-text {
+        font-size: 15.5px;
+      }
+    }
+
     @media (max-width: 480px) {
       .nav-verify-pill { display: none !important; }
     }
@@ -2221,7 +2261,7 @@
     <section class="hero-section">
       <div class="hero-eyebrow">
         <span class="live-dot"></span>
-        <span>SOWELL GEO · 质量追踪报告 · 更新于 <span id="lastUpdatedText">2026-12-08</span></span>
+        <span>SOWELL GEO · 质量追踪报告 · 更新于 <span id="lastUpdatedText" style="white-space:nowrap;">2026-12-08</span></span>
       </div>
       <h1 class="hero-title" id="heroTitle">写文章问题与解决方案</h1>
       <p class="hero-sub" id="heroSub">聚焦文章生成中的配图匹配、事实引用、排版规范与内容口径问题，实时同步执行人进度与验收记录。</p>
@@ -3445,10 +3485,10 @@
         statusEl.textContent = "全部事项已验收闭环";
       } else {
         const parts = [];
-        if (c.open > 0) parts.push(`待修复 ${c.open}`);
-        if (c.rejected > 0) parts.push(`<span style="color:#ff6961;font-weight:700;">已打回 ${c.rejected}</span>`);
-        if (c.pending_verify > 0) parts.push(`<span style="color:#64d2ff;font-weight:700;">待复测 ${c.pending_verify}</span>`);
-        statusEl.innerHTML = parts.length ? parts.join(" · ") : "暂无事项";
+        if (c.open > 0) parts.push(`<span class="banner-stat-item">待修复 ${c.open}</span>`);
+        if (c.rejected > 0) parts.push(`<span class="banner-stat-item" style="color:#ff6961;font-weight:700;">已打回 ${c.rejected}</span>`);
+        if (c.pending_verify > 0) parts.push(`<span class="banner-stat-item" style="color:#64d2ff;font-weight:700;">待复测 ${c.pending_verify}</span>`);
+        statusEl.innerHTML = parts.length ? parts.join(`<span class="banner-stat-sep">·</span>`) : "暂无事项";
       }
 
       const sfAll = document.getElementById("sfCountAll");
