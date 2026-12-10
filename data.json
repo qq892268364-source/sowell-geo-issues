@@ -176,15 +176,16 @@
       "date": "2026-12-07",
       "assignee": "周游",
       "planDate": "2026-12-10 上午",
-      "actualDate": "",
+      "actualDate": "2026-12-10 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "文章中出现反常的错误描述（行业级旅游景区、长江系列等）",
       "description": "生成的文章正文中出现不符合常识与事实的反常错误描述，例如「行业级旅游景区」、「长江系列」等。",
       "articleUrl": "",
       "images": [],
-      "solution": ""
+      "solution": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-06",
