@@ -262,6 +262,39 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-10",
+      "date": "2026-12-10",
+      "assignee": "余洪",
+      "planDate": "2026-12-11 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "中美高新",
+      "description": "8号已经发布的文章，还在内容列表中66%进度。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-10-1796881419369-1.png",
+          "caption": "图一"
+        },
+        {
+          "src": "images/up-sys-10-1796881419369-2.png",
+          "caption": "图二"
+        },
+        {
+          "src": "images/up-sys-10-1796881419369-3.png",
+          "caption": "图三"
+        },
+        {
+          "src": "images/up-sys-10-1796881419369-4.png",
+          "caption": "图四"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-09",
       "date": "2026-12-09",
       "assignee": "余洪",
