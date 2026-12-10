@@ -140,15 +140,16 @@
       "date": "2026-12-07",
       "assignee": "周游",
       "planDate": "2026-12-10 上午",
-      "actualDate": "",
+      "actualDate": "2026-12-10 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "FAQ 和事实卡已有的价格与退改规则，所有文章均未正确提及",
       "description": "知识库的 FAQ 和事实卡中已经明确录入了价格和退改规则，但生成的所有文章均未能正确引用和提及这些关键信息。",
       "articleUrl": "",
       "images": [],
-      "solution": ""
+      "solution": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-04",
