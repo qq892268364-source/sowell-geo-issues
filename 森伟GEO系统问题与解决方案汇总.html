@@ -2401,19 +2401,19 @@
         </div>
 
         <div class="banner-kpis">
-          <div class="kpi-item clickable" onclick="setStatusFilter('all')" title="查看当前范围全部事项">
+          <div class="kpi-item clickable" onclick="jumpFromBanner('all')" title="查看当前板块全部事项">
             <span class="kpi-num" id="kpiTotal">9</span>
             <span class="kpi-name" id="kpiTotalLabel">当前板块总数</span>
           </div>
-          <div class="kpi-item clickable" onclick="setStatusFilter('open')" title="查看待修复事项">
+          <div class="kpi-item clickable" onclick="jumpFromBanner('open')" title="查看当前板块待修复事项">
             <span class="kpi-num warn" id="kpiUn">9</span>
             <span class="kpi-name">待修复 / 打回</span>
           </div>
-          <div class="kpi-item clickable" onclick="setStatusFilter('pending_verify')" title="查看开发已改完、等待复测验收的事项">
+          <div class="kpi-item clickable" onclick="jumpFromBanner('pending_verify')" title="查看当前板块待复测验收事项">
             <span class="kpi-num info" id="kpiPending">0</span>
             <span class="kpi-name">待复测验收</span>
           </div>
-          <div class="kpi-item clickable" onclick="setStatusFilter('verified')" title="查看复测验收通过的闭环事项">
+          <div class="kpi-item clickable" onclick="jumpFromBanner('verified')" title="查看当前板块已验收闭环事项">
             <span class="kpi-num ok" id="kpiRe">0</span>
             <span class="kpi-name">已验收闭环</span>
           </div>
@@ -3691,6 +3691,13 @@
       render();
     }
 
+    function jumpFromBanner(st) {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("assigneeSelect").value = "all";
+      document.getElementById("dateSelect").value = "all";
+      setStatusFilter(st);
+    }
+
     function setStatusFilter(st) {
       statusFilter = st;
       ["all", "open", "rejected", "pending_verify", "verified"].forEach(k => {
@@ -3780,45 +3787,41 @@
 
       const sub = getActiveSubFilters();
       const secList = currentSection === "article" ? aList : sList;
+      const secC = currentSection === "article" ? aC : sC;
+      const secTotal = secList.length;
+      const secNeedFix = secC.open + secC.rejected;
+      const secPct = secTotal ? Math.round((secC.verified / secTotal) * 100) : 0;
+
+      // 深色总览横幅始终展示当前板块总览大盘（不随日期/搜索变动）
+      const bannerLabelEl = document.getElementById("bannerLabel");
+      const kpiTotalLabelEl = document.getElementById("kpiTotalLabel");
+      if (bannerLabelEl) bannerLabelEl.textContent = "当前板块验收闭环率";
+      if (kpiTotalLabelEl) kpiTotalLabelEl.textContent = "当前板块总数";
+
+      document.getElementById("kpiTotal").textContent = secTotal;
+      document.getElementById("kpiUn").textContent = secNeedFix;
+      document.getElementById("kpiPending").textContent = secC.pending_verify;
+      document.getElementById("kpiRe").textContent = secC.verified;
+      document.getElementById("bannerPct").textContent = secPct + "%";
+
+      const statusEl = document.getElementById("bannerStatusText");
+      if (secTotal > 0 && secC.verified === secTotal) {
+        statusEl.textContent = "全部事项已验收闭环";
+      } else {
+        const parts = [];
+        if (secC.open > 0) parts.push(`<span class="banner-stat-item">待修复 ${secC.open}</span>`);
+        if (secC.rejected > 0) parts.push(`<span class="banner-stat-item" style="color:#ff6961;font-weight:700;">已打回 ${secC.rejected}</span>`);
+        if (secC.pending_verify > 0) parts.push(`<span class="banner-stat-item" style="color:#64d2ff;font-weight:700;">待复测 ${secC.pending_verify}</span>`);
+        statusEl.innerHTML = parts.length ? parts.join(`<span class="banner-stat-sep">·</span>`) : "暂无事项";
+      }
+
+      const circ = 2 * Math.PI * 31;
+      document.getElementById("ringFg").style.strokeDashoffset = (circ * (1 - secPct / 100)).toFixed(2);
+
+      // 下方 5 态筛选胶囊实时联动所选日期 / 执行人 / 搜索词
       const scopedList = filterBySubFilters(secList, sub);
       const c = countStages(scopedList);
       const total = scopedList.length;
-      const needFix = c.open + c.rejected;
-      const pct = total ? Math.round((c.verified / total) * 100) : 0;
-
-      const scopeParts = [];
-      if (sub.dFilter !== "all") scopeParts.push(sub.dFilter);
-      if (sub.aFilter !== "all") scopeParts.push(sub.aFilter);
-      if (sub.q) scopeParts.push(`搜索“${sub.q}”`);
-      const bannerLabelEl = document.getElementById("bannerLabel");
-      const kpiTotalLabelEl = document.getElementById("kpiTotalLabel");
-      if (bannerLabelEl) {
-        bannerLabelEl.textContent = scopeParts.length
-          ? `${scopeParts.join(" · ")} · 验收闭环率`
-          : "当前板块验收闭环率";
-      }
-      if (kpiTotalLabelEl) {
-        if (sub.dFilter !== "all" && sub.aFilter === "all" && !sub.q) kpiTotalLabelEl.textContent = "当日事项总数";
-        else if (scopeParts.length) kpiTotalLabelEl.textContent = "当前筛选总数";
-        else kpiTotalLabelEl.textContent = "当前板块总数";
-      }
-
-      document.getElementById("kpiTotal").textContent = total;
-      document.getElementById("kpiUn").textContent = needFix;
-      document.getElementById("kpiPending").textContent = c.pending_verify;
-      document.getElementById("kpiRe").textContent = c.verified;
-      document.getElementById("bannerPct").textContent = pct + "%";
-
-      const statusEl = document.getElementById("bannerStatusText");
-      if (total > 0 && c.verified === total) {
-        statusEl.textContent = scopeParts.length ? "当前范围已全部验收闭环" : "全部事项已验收闭环";
-      } else {
-        const parts = [];
-        if (c.open > 0) parts.push(`<span class="banner-stat-item">待修复 ${c.open}</span>`);
-        if (c.rejected > 0) parts.push(`<span class="banner-stat-item" style="color:#ff6961;font-weight:700;">已打回 ${c.rejected}</span>`);
-        if (c.pending_verify > 0) parts.push(`<span class="banner-stat-item" style="color:#64d2ff;font-weight:700;">待复测 ${c.pending_verify}</span>`);
-        statusEl.innerHTML = parts.length ? parts.join(`<span class="banner-stat-sep">·</span>`) : "暂无事项";
-      }
 
       const sfAll = document.getElementById("sfCountAll");
       const sfOpen = document.getElementById("sfCountOpen");
@@ -3836,9 +3839,6 @@
         sfPending.classList.toggle("verify-alert", c.pending_verify > 0);
       }
       if (sfVerified) sfVerified.textContent = c.verified;
-
-      const circ = 2 * Math.PI * 31;
-      document.getElementById("ringFg").style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(2);
     }
 
     // ==================== 渲染卡片与清单 ====================
