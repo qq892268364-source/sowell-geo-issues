@@ -262,6 +262,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-11",
+      "date": "2026-12-10",
+      "assignee": "余洪",
+      "planDate": "",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "文章生产",
+      "description": "冻结分发的没有这么多实际文章可发 生产中的也没有9篇文章 待人工审核的页面点进去页面对不上",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-11-1796881503439-1.png",
+          "caption": "示意图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-10",
       "date": "2026-12-10",
       "assignee": "余洪",
