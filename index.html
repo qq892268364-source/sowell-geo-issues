@@ -3088,6 +3088,31 @@
   ]
 };
 
+    // ==================== 本地标注持久化 ====================
+    const STORAGE_KEY = "sowell_geo_track_v4";
+    let overrides = {};
+    try { overrides = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (e) { overrides = {}; }
+
+    function saveOverrides() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides)); } catch (e) {}
+      updateSyncBar();
+    }
+
+    function getMergedItem(item) {
+      const ov = overrides[item.id];
+      return ov ? Object.assign({}, item, ov, { _edited: true }) : item;
+    }
+
+    function getAllItems(section) {
+      const list = section === "article" ? DATA.articleIssues : DATA.systemIssues;
+      return list.map(getMergedItem);
+    }
+
+    function findBaseItem(id) {
+      return DATA.articleIssues.find(i => i.id === id) || DATA.systemIssues.find(i => i.id === id);
+    }
+
+    // ==================== 状态与工具 ====================
     let currentSection = "article";
     let statusFilter = "all";
     let viewMode = "card";
