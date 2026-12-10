@@ -262,6 +262,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-14",
+      "date": "2026-12-10",
+      "assignee": "余洪",
+      "planDate": "2026-12-11 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "系统在点击侧边栏的时候偶尔出现侧边栏点不动的情况（多人遇到）",
+      "description": "系统在点击侧边栏的时候偶尔出现侧边栏点不动的情况（多人遇到）",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-14-1796886490708-1.png",
+          "caption": "侧边框经常遇到点着不动的情况"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-13",
       "date": "2026-12-10",
       "assignee": "余洪",
