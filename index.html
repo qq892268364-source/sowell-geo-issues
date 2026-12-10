@@ -377,17 +377,17 @@
     }
 
     .upload-zone {
-      border: 1.5px dashed var(--hairline-2);
+      border: 1px dashed var(--hairline-2);
       border-radius: 14px;
       padding: 16px;
       text-align: center;
-      background: var(--bg);
+      background: var(--surface-2);
       cursor: pointer;
       transition: border-color 0.18s, background 0.18s;
     }
 
     .upload-zone:hover, .upload-zone.drag {
-      border-color: var(--accent);
+      border-color: rgba(0, 113, 227, 0.48);
       background: var(--accent-bg);
     }
 
@@ -1077,58 +1077,76 @@
       white-space: nowrap;
     }
 
-    /* Retest Verdict Segmented Switch inside Modal */
+    /* Retest Verdict Segmented Switch inside Modal (Apple HIG Segmented Track) */
     .verdict-seg {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 13px;
+      background: var(--control-bg);
     }
 
     .verdict-btn {
-      height: 44px;
-      border-radius: 12px;
-      border: 1.5px solid var(--hairline-2);
-      background: var(--surface);
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
       color: var(--text-2);
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 550;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: all 0.18s var(--ease-out);
+      white-space: nowrap;
+      transition: all 0.2s var(--ease-out);
     }
 
-    .verdict-btn:hover { border-color: var(--text-3); color: var(--text); }
+    .verdict-btn:hover { color: var(--text); }
 
     .verdict-btn.active-pass {
-      border-color: var(--green);
-      background: var(--green-bg);
+      background: var(--surface);
       color: var(--green-text);
+      font-weight: 650;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10), 0 0 0 1px rgba(48, 209, 88, 0.26);
     }
 
     .verdict-btn.active-reject {
-      border-color: var(--red);
-      background: var(--red-bg);
+      background: var(--surface);
       color: var(--red-text);
+      font-weight: 650;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10), 0 0 0 1px rgba(255, 59, 48, 0.26);
     }
 
     .btn-danger-solid {
-      height: 40px;
-      padding: 0 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      min-width: 96px;
+      padding: 0 20px;
       border: none;
       border-radius: var(--r-pill);
       background: var(--red);
       color: #fff;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
-      transition: opacity 0.16s, transform 0.14s;
+      box-shadow: 0 1px 2px rgba(255, 59, 48, 0.24);
+      transition: filter 0.16s, transform 0.14s var(--ease-out);
     }
 
-    .btn-danger-solid:hover { opacity: 0.92; }
+    .btn-danger-solid:hover { filter: brightness(1.06); }
     .btn-danger-solid:active { transform: scale(0.97); }
+    .btn-danger-solid:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .ms-node.rejected {
       background: var(--red);
@@ -1770,53 +1788,95 @@
     .quick-chip:hover { color: var(--text); background: var(--hairline-2); }
 
     .modal-foot {
-      padding: 16px 24px 20px;
+      padding: 15px 24px 18px;
       border-top: 1px solid var(--hairline);
+      background: var(--surface-2);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-foot-hint {
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-3);
+    }
+
+    .modal-foot-actions {
+      display: inline-flex;
+      align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .btn-primary {
-      height: 40px;
-      padding: 0 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      min-width: 96px;
+      padding: 0 20px;
       border: none;
       border-radius: var(--r-pill);
       background: var(--accent);
       color: #fff;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
-      transition: opacity 0.16s, transform 0.14s;
+      box-shadow: 0 1px 2px rgba(0, 113, 227, 0.24);
+      transition: filter 0.16s, transform 0.14s var(--ease-out);
     }
 
-    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:hover { filter: brightness(1.06); }
     .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .btn-secondary {
-      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      min-width: 72px;
       padding: 0 18px;
-      border: 1px solid var(--hairline-2);
+      border: none;
       border-radius: var(--r-pill);
-      background: transparent;
+      background: var(--control-bg);
       color: var(--text);
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 13.5px;
+      font-weight: 550;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
+      transition: background 0.16s, transform 0.14s var(--ease-out);
     }
 
-    .btn-secondary:hover { background: var(--control-bg); }
+    .btn-secondary:hover { background: var(--hairline-2); }
+    .btn-secondary:active { transform: scale(0.97); }
 
     .btn-text-danger {
       border: none;
       background: transparent;
       color: var(--text-3);
       font-size: 13px;
+      font-weight: 500;
+      padding: 6px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
+      transition: color 0.16s, background 0.16s;
     }
 
-    .btn-text-danger:hover { color: var(--red-text); }
+    .btn-text-danger:hover { color: var(--red-text); background: var(--red-bg); }
 
     /* ── 6. Quick Look Lightbox ── */
     .lightbox {
@@ -2047,7 +2107,13 @@
       .modal-backdrop.open .modal-sheet { transform: translateY(0); }
       .modal-body { overflow-y: auto; padding: 16px 18px; }
       .modal-head { padding: 18px 18px 14px; }
-      .modal-foot { padding: 14px 18px calc(16px + env(safe-area-inset-bottom)); }
+      .modal-foot {
+        padding: 14px 18px calc(16px + env(safe-area-inset-bottom));
+        flex-wrap: wrap;
+        gap: 10px 12px;
+      }
+      .modal-foot-hint { flex: 1 1 100%; }
+      .modal-foot-actions { margin-left: auto; }
       .field-grid { grid-template-columns: 1fr; }
       .date-half-row { flex-wrap: nowrap; }
       .lb-nav { width: 38px; height: 38px; }
@@ -2274,9 +2340,9 @@
 
       <div class="modal-foot">
         <button type="button" class="btn-text-danger" id="deleteIssueBtn" onclick="deleteCurrentIssue()">删除此条</button>
-        <div style="display:flex;gap:8px;">
+        <div class="modal-foot-actions">
           <button type="button" class="btn-secondary" onclick="closeModal()">取消</button>
-          <button type="button" class="btn-primary" id="saveModalBtn" onclick="saveModal()">保存并同步</button>
+          <button type="button" class="btn-primary" id="saveModalBtn" onclick="saveModal()">保存修改</button>
         </div>
       </div>
     </div>
@@ -2355,10 +2421,10 @@
       </div>
 
       <div class="modal-foot">
-        <span style="font-size:12px;color:var(--text-3);" id="rtFootHint">不合格打回将自动恢复为「未解决」待重改</span>
-        <div style="display:flex;gap:8px;">
+        <span class="modal-foot-hint" id="rtFootHint">提交后自动同步至线上报告</span>
+        <div class="modal-foot-actions">
           <button type="button" class="btn-secondary" onclick="closeRetestModal()">取消</button>
-          <button type="button" class="btn-primary" id="submitRetestBtn" onclick="submitRetest()">提交验收结果</button>
+          <button type="button" class="btn-primary" id="submitRetestBtn" onclick="submitRetest()">验收通过</button>
         </div>
       </div>
     </div>
@@ -2484,8 +2550,8 @@
       </div>
 
       <div class="modal-foot">
-        <span style="font-size:12px;color:var(--text-3);">当前管理员：石子平</span>
-        <div style="display:flex;gap:8px;">
+        <span class="modal-foot-hint">当前管理员：石子平</span>
+        <div class="modal-foot-actions">
           <button type="button" class="btn-secondary" onclick="closeAddModal()">取消</button>
           <button type="button" class="btn-primary" id="submitAddBtn" onclick="submitNewIssue()">发布上线</button>
         </div>
@@ -2525,9 +2591,9 @@
 
       <div class="modal-foot">
         <button type="button" class="btn-text-danger" id="logoutBtn" onclick="adminLogout()">退出登录</button>
-        <div style="display:flex;gap:8px;">
+        <div class="modal-foot-actions">
           <button type="button" class="btn-secondary" onclick="closeAdminModal()">取消</button>
-          <button type="button" class="btn-primary" id="adminLoginBtn" onclick="adminLogin()">登录并直连</button>
+          <button type="button" class="btn-primary" id="adminLoginBtn" onclick="adminLogin()">登录直连</button>
         </div>
       </div>
     </div>
@@ -3881,7 +3947,7 @@
       document.getElementById("adminAccountInput").value = ALLOWED_ADMIN;
       document.getElementById("adminTokenInput").value = auth ? auth.token : "";
       document.getElementById("logoutBtn").style.display = auth ? "inline-block" : "none";
-      document.getElementById("adminLoginBtn").textContent = auth ? "更新并重新验证" : "登录并直连";
+      document.getElementById("adminLoginBtn").textContent = auth ? "重新验证" : "登录直连";
       document.getElementById("adminModal").classList.add("open");
       document.body.style.overflow = "hidden";
     }
@@ -3923,7 +3989,7 @@
         showToast(err.message || "验证失败，请检查密钥");
       } finally {
         btn.disabled = false;
-        btn.textContent = "登录并直连";
+        btn.textContent = "登录直连";
       }
     }
 
@@ -4319,7 +4385,7 @@
         showToast("同步失败：" + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = "保存并同步";
+        btn.textContent = "保存修改";
       }
     }
 
@@ -4406,15 +4472,15 @@
         noteLabel.textContent = "不合格原因 / 最新发现的问题 *";
         noteEl.placeholder = "请写明本次复测发现的最新问题、哪里未达标或整改要求…";
         submitBtn.className = "btn-danger-solid";
-        submitBtn.textContent = "打回重改并同步";
-        hint.textContent = "打回后将自动重置为「已打回重改」，最新问题与截图将罗列在卡片内";
+        submitBtn.textContent = "确认打回";
+        hint.textContent = "将移入「已打回」并附最新问题与截图";
       } else {
         replan.style.display = "none";
         noteLabel.textContent = "复测验收说明（选填）";
         noteEl.placeholder = "选填：确认问题已修复、复测通过的具体说明…";
         submitBtn.className = "btn-primary";
-        submitBtn.textContent = "确认验收通过并同步";
-        hint.textContent = "通过后状态将标为「验收通过」并记录验收人与半天时间";
+        submitBtn.textContent = "验收通过";
+        hint.textContent = "将移入「已验收」并计入闭环率";
       }
     }
 
