@@ -237,10 +237,10 @@
       "date": "2026-12-07",
       "assignee": "周游",
       "planDate": "2026-12-09 下午",
-      "actualDate": "2026-12-09 下午",
-      "verifier": "罗辉",
-      "verifyDate": "2026-12-09 下午",
-      "status": "resolved",
+      "actualDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-11 下午",
+      "status": "unresolved",
       "title": "文章内出现错码的制表符",
       "description": "生成的文章正文中出现未正确渲染的 Markdown 表格制表符源码（如 |---|---|），直接暴露在正文中影响阅读与排版。",
       "articleUrl": "",
@@ -250,7 +250,27 @@
           "caption": "正文暴露制表符源码"
         }
       ],
-      "solution": ""
+      "solution": "",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "rejected",
+          "verifier": "石子平",
+          "date": "2026-12-11 下午",
+          "note": "现在小红书发布出去的也出现的#号 *号",
+          "images": [
+            {
+              "src": "images/rt-art-04-1796967623075-1.jpg",
+              "caption": ""
+            },
+            {
+              "src": "images/rt-art-04-1796967623075-2.jpg",
+              "caption": ""
+            }
+          ]
+        }
+      ],
+      "verifyResult": "rejected"
     },
     {
       "id": "ART-05",
