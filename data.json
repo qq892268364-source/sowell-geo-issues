@@ -2,6 +2,27 @@
   "lastUpdated": "2026-12-11",
   "articleIssues": [
     {
+      "id": "ART-15",
+      "date": "2026-12-11",
+      "assignee": "周游",
+      "planDate": "2026-12-12 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "中美高新 百家号文章，内容显示配图完成，去人工审核的时候，显示配图未文成。",
+      "description": "中美高新 百家号文章，内容显示配图完成，去人工审核的时候，显示配图未文成。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-art-15-1796959753379-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "ART-14",
       "date": "2026-12-10",
       "assignee": "周游",
