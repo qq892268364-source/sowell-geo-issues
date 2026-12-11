@@ -369,6 +369,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-25",
+      "date": "2026-12-11",
+      "assignee": "余洪",
+      "planDate": "2026-12-12 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "删除衍生词",
+      "description": "删除衍生词  删除有问题",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-25-1796969533843-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-24",
       "date": "2026-12-11",
       "assignee": "余洪",
