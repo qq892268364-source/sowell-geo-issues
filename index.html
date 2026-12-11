@@ -2460,6 +2460,30 @@
       </div>
 
       <div class="modal-body">
+        <div class="admin-only-full">
+          <div class="field">
+            <label for="fTitle">问题标题（可修改）</label>
+            <input type="text" id="fTitle" placeholder="一句话说清问题" />
+          </div>
+          <div class="field">
+            <label for="fDesc">问题描述（可修改）</label>
+            <textarea id="fDesc" rows="3" placeholder="现象、复现步骤、期望结果"></textarea>
+          </div>
+          <div class="field">
+            <label for="fUrl">参考文章链接（选填）</label>
+            <input type="url" id="fUrl" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label>附件管理（截图 / 录屏，可增可删）</label>
+            <div class="upload-list" id="editMediaList"></div>
+            <div class="upload-zone" style="margin-top:8px;padding:12px;" onclick="document.getElementById('editFilesInput').click()">
+              <p>点击或拖拽，追加图片 / 视频</p>
+              <small>图片 JPG / PNG / WebP；视频 MP4 / WebM / MOV（≤30MB）；保存时同步线上</small>
+              <input type="file" id="editFilesInput" accept="image/*,video/mp4,video/webm,video/quicktime" multiple style="display:none;" onchange="handleEditFiles(this.files)" />
+            </div>
+          </div>
+        </div>
+
         <div class="field-grid">
           <div class="field">
             <label for="fStatus">当前状态</label>
@@ -2527,7 +2551,7 @@
       </div>
 
       <div class="modal-foot">
-        <button type="button" class="btn-text-danger" id="deleteIssueBtn" onclick="deleteCurrentIssue()">删除此条</button>
+        <button type="button" class="btn-text-danger admin-only-full" id="deleteIssueBtn" onclick="deleteCurrentIssue()">删除此条</button>
         <div class="modal-foot-actions">
           <button type="button" class="btn-secondary" onclick="closeModal()">取消</button>
           <button type="button" class="btn-primary" id="saveModalBtn" onclick="saveModal()">保存修改</button>
@@ -4036,7 +4060,7 @@
                 <div class="card-top-actions admin-only">
                   ${!resolved ? `<button type="button" class="quick-done-btn primary" onclick="quickMarkDone('${esc(item.id)}')" title="${isRejected ? "开发修改完成后点击提交复测" : "一键标为开发完成，进入待复测阶段"}">${isRejected ? "✓ 改完提测" : "✓ 标记完成"}</button>` : ""}
                   <button type="button" class="retest-btn ${isPendingVerify ? "highlight" : ""} admin-only admin-only-full" onclick="openRetestModal('${esc(item.id)}')" title="录入复测结果，不合格可直接打回重改并附截图说明">复测验收</button>
-                  <button type="button" class="edit-btn" onclick="openModal('${esc(item.id)}')">标注进度 ›</button>
+                  <button type="button" class="edit-btn" onclick="openModal('${esc(item.id)}')">标注 / 编辑 ›</button>
                 </div>
               </div>
 
@@ -4218,7 +4242,7 @@
                 ${hasMedia && !isVideo(item.images[0]) ? `<button type="button" class="pill-btn" onclick="openLightbox('${esc(item.id)}', 0)">截图 (${item.images.length})</button>` : ""}
                 ${!resolved ? `<button type="button" class="quick-done-btn primary admin-only" onclick="quickMarkDone('${esc(item.id)}')">${isRejected ? "✓ 改完提测" : "✓ 标记完成"}</button>` : ""}
                 <button type="button" class="retest-btn ${isPendingVerify ? "highlight" : ""} admin-only admin-only-full" onclick="openRetestModal('${esc(item.id)}')">复测验收</button>
-                <button type="button" class="edit-btn admin-only" onclick="openModal('${esc(item.id)}')">标注进度 ›</button>
+                <button type="button" class="edit-btn admin-only" onclick="openModal('${esc(item.id)}')">标注 / 编辑 ›</button>
               </div>
             </article>
           `;
@@ -4746,6 +4770,31 @@
       return await putRes.json();
     }
 
+    async function ghDeleteFile(repoPath, message) {
+      const auth = getAdminAuth();
+      if (!auth) return false;
+      const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${repoPath}`;
+      try {
+        const getRes = await fetch(apiUrl + `?ref=${GH_BRANCH}&t=${Date.now()}`, {
+          headers: { Authorization: `Bearer ${auth.token}`, Accept: "application/vnd.github+json" }
+        });
+        if (!getRes.ok) return false;
+        const meta = await getRes.json();
+        const delRes = await fetch(apiUrl, {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${auth.token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ message, sha: meta.sha, branch: GH_BRANCH })
+        });
+        return delRes.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
     async function pushDataJsonToGitHub(commitMsg) {
       DATA.lastUpdated = getTodayStr();
       const jsonStr = JSON.stringify(DATA, null, 2);
@@ -4909,6 +4958,93 @@
       `).join("");
     }
 
+    function handleEditFiles(fileList) {
+      Array.from(fileList || []).forEach(file => {
+        const isImage = (file.type || "").startsWith("image/");
+        const isVid = (file.type || "").startsWith("video/");
+        if (!isImage && !isVid) {
+          showToast("仅支持图片或 MP4 / WebM / MOV 视频");
+          return;
+        }
+        if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
+          showToast(`${file.name || "该文件"} 超过 ${MAX_UPLOAD_MB}MB，请压缩后再上传`);
+          return;
+        }
+        if (isVid && !VIDEO_EXT_MAP[file.type]) {
+          showToast("视频请使用 MP4 / WebM / MOV 格式");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = e => {
+          const dataUrl = e.target.result;
+          editNewMedia.push({
+            dataUrl,
+            base64: dataUrl.split(",")[1],
+            ext: isVid ? VIDEO_EXT_MAP[file.type] : (file.type.split("/")[1] || "png").replace("jpeg", "jpg"),
+            kind: isVid ? "video" : "image",
+            sizeMB: (file.size / 1024 / 1024).toFixed(1),
+            caption: ""
+          });
+          renderEditMediaList();
+        };
+        reader.readAsDataURL(file);
+      });
+      const inp = document.getElementById("editFilesInput");
+      if (inp) inp.value = "";
+    }
+
+    function removeEditMedia(i) {
+      const m = editExistingMedia.splice(i, 1)[0];
+      if (m && m.src) editRemovedMedia.push(m.src);
+      renderEditMediaList();
+    }
+
+    function isMediaUsedElsewhere(src, exceptId) {
+      if (!src) return false;
+      return getAllItems("article").concat(getAllItems("system")).some(it =>
+        it.id !== exceptId && Array.isArray(it.images) && it.images.some(m => m.src === src)
+      );
+    }
+
+    function renderEditMediaList() {
+      const box = document.getElementById("editMediaList");
+      if (!box) return;
+      const parts = [];
+      editExistingMedia.forEach((m, i) => {
+        const isV = m.type === "video" || /\.(mp4|webm|mov)$/i.test(m.src || "");
+        parts.push(`
+          <div class="upload-item${isV ? " is-video" : ""}">
+            ${isV
+              ? `<video class="upload-thumb" src="${esc(m.src)}" muted playsinline preload="metadata"></video>`
+              : `<img src="${esc(resolveImgSrc(m.src))}" alt="预览" onerror="onImgFallback(this, '${esc(m.src)}')" />`}
+            <div class="upload-meta">
+              <input type="text" value="${esc(cleanCaption(m.caption) || "")}" placeholder="说明（选填）"
+                     oninput="editExistingMedia[${i}].caption=this.value" />
+              <span class="upload-tag">已有${isV ? "视频" : "图片"} · 点 × 移除</span>
+            </div>
+            <button type="button" class="upload-rm" onclick="removeEditMedia(${i})" title="移除">×</button>
+          </div>
+        `);
+      });
+      editNewMedia.forEach((u, i) => {
+        const isV = u.kind === "video";
+        parts.push(`
+          <div class="upload-item${isV ? " is-video" : ""}">
+            ${isV
+              ? `<video class="upload-thumb" src="${u.dataUrl}" muted playsinline preload="metadata"></video>`
+              : `<img src="${u.dataUrl}" alt="预览" />`}
+            <div class="upload-meta">
+              <input type="text" value="${esc(u.caption)}" placeholder="说明（选填）"
+                     oninput="editNewMedia[${i}].caption=this.value" />
+              <span class="upload-tag">待上传${isV ? "视频 · " + (u.sizeMB || "?") + "MB" : "图片"}</span>
+            </div>
+            <button type="button" class="upload-rm" onclick="editNewMedia.splice(${i},1);renderEditMediaList()" title="移除">×</button>
+          </div>
+        `);
+      });
+      box.innerHTML = parts.join("");
+    }
+
     async function submitNewIssue() {
       if (!isAdminLoggedIn()) { openAdminModal(); return; }
       const cat = document.getElementById("addCategory").value;
@@ -4980,6 +5116,9 @@
     }
 
     let savedScrollY = 0;
+    let editExistingMedia = [];
+    let editNewMedia = [];
+    let editRemovedMedia = [];
 
     async function quickMarkDone(id) {
       if (!guardEdit(sectionOfItem(id))) return;
@@ -5027,8 +5166,18 @@
       const base = findBaseItem(id);
       if (!base) return;
       editingId = id;
-      document.getElementById("modalTitle").textContent = `标注进度 · ${base.id}`;
+      document.getElementById("modalTitle").textContent = `标注 / 编辑 · ${base.id}`;
       document.getElementById("modalSub").textContent = base.title;
+      const fTitle = document.getElementById("fTitle");
+      if (fTitle) {
+        fTitle.value = base.title || "";
+        document.getElementById("fDesc").value = base.description || "";
+        document.getElementById("fUrl").value = base.articleUrl || "";
+        editExistingMedia = Array.isArray(base.images) ? base.images.slice() : [];
+        editNewMedia = [];
+        editRemovedMedia = [];
+        renderEditMediaList();
+      }
       document.getElementById("fStatus").value = base.status || "unresolved";
       document.getElementById("fAssignee").value = base.assignee || "";
       setDateHalfControl("fPlan", base.planDate || "");
@@ -5050,6 +5199,9 @@
       document.getElementById("editModal").classList.remove("open");
       document.body.style.overflow = "";
       editingId = null;
+      editExistingMedia = [];
+      editNewMedia = [];
+      editRemovedMedia = [];
     }
 
     function setToday(inputId) {
@@ -5063,6 +5215,8 @@
       if (!canEditSection(sectionOfItem(editingId))) { showToast("当前账号无该板块标注权限"); return; }
       const id = editingId;
       const base = findBaseItem(id);
+      if (!base) return;
+      const beforeSnapshot = JSON.parse(JSON.stringify(base));
       const btn = document.getElementById("saveModalBtn");
       btn.disabled = true;
       btn.textContent = "同步中…";
@@ -5104,6 +5258,18 @@
           newVerifyResult = base.verifyResult || "";
         }
 
+        // 管理员可修改标题 / 描述 / 链接 / 附件
+        const removedSrcs = [];
+        if (auth.role === "admin") {
+          const tTitle = document.getElementById("fTitle").value.trim();
+          const tDesc = document.getElementById("fDesc").value.trim();
+          if (tTitle) base.title = tTitle;
+          base.description = tDesc || base.title;
+          base.articleUrl = document.getElementById("fUrl").value.trim();
+          removedSrcs.push(...editRemovedMedia);
+          base.images = (base.images || []).filter(m => !editRemovedMedia.includes(m.src));
+        }
+
         Object.assign(base, {
           status: newStatus,
           assignee: document.getElementById("fAssignee").value.trim(),
@@ -5113,7 +5279,30 @@
           verifyDate: newVerifyDate,
           verifyResult: newVerifyResult
         });
+        if (auth.role === "admin" && editNewMedia.length) {
+          const stamp = Date.now();
+          for (let i = 0; i < editNewMedia.length; i++) {
+            const u = editNewMedia[i];
+            btn.textContent = `上传附件 (${i + 1}/${editNewMedia.length})…`;
+            const filename = `images/up-${id.toLowerCase()}-${stamp}-${i + 1}.${u.ext}`;
+            await ghPutFile(filename, u.base64, `上传问题附件 ${id}`);
+            localImgCache[filename] = u.dataUrl;
+            const media = { src: filename, caption: u.caption || (u.kind === "video" ? "现场录屏" : "问题截图") };
+            if (u.kind === "video") media.type = "video";
+            base.images = base.images || [];
+            base.images.push(media);
+          }
+        }
+
+        btn.textContent = "同步中…";
         await pushDataJsonToGitHub(`${auth.user}更新 ${id} 进度与验收`);
+
+        // 已移除的附件做物理清理（仍被别处引用则保留）
+        for (const src of removedSrcs) {
+          if (/^images\//.test(src) && !isMediaUsedElsewhere(src, id)) {
+            await ghDeleteFile(src, `删除附件 ${id}`);
+          }
+        }
         const sy = savedScrollY;
         closeModal();
         rebuildFilters();
@@ -5121,6 +5310,12 @@
         window.scrollTo(0, sy);
         showToast(`${id} 已保存并同步上线`);
       } catch (err) {
+        // 同步失败：把本地改动回滚，避免页面显示与线上不一致
+        try {
+          Object.assign(base, beforeSnapshot);
+          rebuildFilters();
+          render();
+        } catch (e) {}
         showToast("同步失败：" + err.message);
       } finally {
         btn.disabled = false;
@@ -5129,16 +5324,25 @@
     }
 
     async function deleteCurrentIssue() {
-      if (!editingId || !isAdminLoggedIn()) return;
+      if (!editingId) return;
+      const auth = getAdminAuth();
+      if (!auth) { showToast("请先登录账号"); openAdminModal(); return; }
+      if (auth.role !== "admin") { showToast("仅管理员可删除事项"); return; }
       const id = editingId;
-      if (!confirm(`确定要从线上永久删除 ${id} 吗？`)) return;
+      const base = findBaseItem(id);
+      if (!base) return;
+      if (!confirm(`删除 ${id}「${base.title}」？\n\n附件会一起删除，不可撤销；如需找回，可在 GitHub 提交历史里恢复。`)) return;
+      const imgs = (base.images || []).map(m => m.src).filter(src => /^images\//.test(src) && !isMediaUsedElsewhere(src, id));
       DATA.articleIssues = DATA.articleIssues.filter(i => i.id !== id);
       DATA.systemIssues = DATA.systemIssues.filter(i => i.id !== id);
       closeModal();
       rebuildFilters();
       render();
       try {
-        await pushDataJsonToGitHub(`石子平删除事项 ${id}`);
+        await pushDataJsonToGitHub(`${auth.user}删除事项 ${id}`);
+        for (const src of imgs) {
+          await ghDeleteFile(src, `删除事项附件 ${id}`);
+        }
         showToast(`${id} 已从线上删除`);
       } catch (err) {
         showToast("删除同步失败：" + err.message);
