@@ -390,6 +390,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-26",
+      "date": "2026-12-11",
+      "assignee": "余洪",
+      "planDate": "",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "新增问题现在都在下面（要放在最上面）",
+      "description": "新增问题现在都在下面（都要把最新的置顶）",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-26-1796969920506-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-25",
       "date": "2026-12-11",
       "assignee": "余洪",
