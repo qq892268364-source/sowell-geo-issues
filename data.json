@@ -7,8 +7,8 @@
       "assignee": "周游",
       "planDate": "2026-12-12 下午",
       "actualDate": "2026-12-11 上午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-11 上午",
       "status": "resolved",
       "title": "中美高新 百家号文章，内容显示配图完成，去人工审核的时候，显示配图未文成。",
       "description": "中美高新 百家号文章，内容显示配图完成，去人工审核的时候，显示配图未文成。",
@@ -21,7 +21,17 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "passed",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-11 上午",
+          "note": "石子平验收",
+          "images": []
+        }
+      ]
     },
     {
       "id": "ART-14",
