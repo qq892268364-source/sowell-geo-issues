@@ -369,6 +369,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-21",
+      "date": "2026-12-11",
+      "assignee": "余洪",
+      "planDate": "2026-12-12 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "文章生成的主题  跟文章实际生成的标题不一样，生成后的内容很不科学",
+      "description": "文章生成的主题 跟文章实际生成的标题不一样  生成后的内容很不科学",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-21-1796968545126-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-20",
       "date": "2026-12-11",
       "assignee": "余洪",
