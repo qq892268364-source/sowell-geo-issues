@@ -2,6 +2,27 @@
   "lastUpdated": "2026-12-11",
   "articleIssues": [
     {
+      "id": "ART-18",
+      "date": "2026-12-11",
+      "assignee": "周游",
+      "planDate": "2026-12-12 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "鼎辉国际文章出现游轮AI图。",
+      "description": "鼎辉国际文章出现游轮AI图。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-art-18-1796969783999-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "ART-17",
       "date": "2026-12-11",
       "assignee": "周游",
