@@ -390,6 +390,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-31",
+      "date": "2026-12-11",
+      "assignee": "余洪",
+      "planDate": "",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "批量生产文章不能生产出来",
+      "description": "批量生产文章不能生产出来",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-31-1796975693985-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-30",
       "date": "2026-12-11",
       "assignee": "余洪",
