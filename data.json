@@ -390,6 +390,39 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-29",
+      "date": "2026-12-11",
+      "assignee": "余洪",
+      "planDate": "2026-12-12 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "系统自动发布正常文章被封号",
+      "description": "系统自动发布正常文章被封号",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-29-1796973892639-1.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-sys-29-1796973892639-2.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-sys-29-1796973892639-3.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-sys-29-1796973892639-4.jpg",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-28",
       "date": "2026-12-11",
       "assignee": "余洪",
