@@ -369,6 +369,31 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-23",
+      "date": "2026-12-11",
+      "assignee": "余洪",
+      "planDate": "2026-12-12 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "同一时间出现了两条记录，两篇文章内容一致",
+      "description": "同一时间出现了两条记录，两篇文章内容一致",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-23-1796969310234-1.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-sys-23-1796969310234-2.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-22",
       "date": "2026-12-11",
       "assignee": "余洪",
