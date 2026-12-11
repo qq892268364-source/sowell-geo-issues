@@ -233,16 +233,17 @@
       "date": "2026-12-08",
       "assignee": "周游",
       "planDate": "",
-      "actualDate": "",
+      "actualDate": "2026-12-11 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "黄金游轮文章问题",
       "description": ".黄金游轮昨天通过系统，知乎平台发文，文章被删除，账号被警告了，需要排查是文章结构的问题还是通过系统发布这一操作的问题？",
       "articleUrl": "",
       "images": [],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-09",
@@ -580,10 +581,10 @@
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
-      "actualDate": "2026-12-11 下午",
+      "actualDate": "",
       "verifier": "",
       "verifyDate": "",
-      "status": "resolved",
+      "status": "unresolved",
       "title": "删除衍生词",
       "description": "删除衍生词  删除有问题",
       "articleUrl": "",
@@ -594,18 +595,17 @@
         }
       ],
       "solution": "",
-      "techNote": "",
-      "verifyResult": ""
+      "techNote": ""
     },
     {
       "id": "SYS-24",
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
-      "actualDate": "2026-12-11 下午",
+      "actualDate": "",
       "verifier": "",
       "verifyDate": "",
-      "status": "resolved",
+      "status": "unresolved",
       "title": "生产文章单篇生成 数量选择4  耗时40分钟",
       "description": "生产文章单篇生成  数量选择4  耗时40分钟",
       "articleUrl": "",
@@ -616,8 +616,7 @@
         }
       ],
       "solution": "",
-      "techNote": "",
-      "verifyResult": ""
+      "techNote": ""
     },
     {
       "id": "SYS-23",
@@ -649,10 +648,10 @@
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
-      "actualDate": "2026-12-11 下午",
+      "actualDate": "",
       "verifier": "",
       "verifyDate": "",
-      "status": "resolved",
+      "status": "unresolved",
       "title": "文章列表弹框问题",
       "description": "已进入文章列表有有弹框，切换也有弹框",
       "articleUrl": "",
@@ -663,8 +662,7 @@
         }
       ],
       "solution": "",
-      "techNote": "",
-      "verifyResult": ""
+      "techNote": ""
     },
     {
       "id": "SYS-20",
