@@ -393,7 +393,7 @@
       "id": "SYS-30",
       "date": "2026-12-11",
       "assignee": "余洪",
-      "planDate": "2026-12-12 下午",
+      "planDate": "",
       "actualDate": "",
       "verifier": "",
       "verifyDate": "",
@@ -408,7 +408,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-29",
