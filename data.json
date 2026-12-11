@@ -2,6 +2,27 @@
   "lastUpdated": "2026-12-11",
   "articleIssues": [
     {
+      "id": "ART-19",
+      "date": "2026-12-11",
+      "assignee": "周游",
+      "planDate": "",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "黄金游轮",
+      "description": "这些信息都在FAQ中出现了的，结果合规检查的时候说没有信息来源。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-art-19-1796976640797-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "ART-18",
       "date": "2026-12-11",
       "assignee": "周游",
