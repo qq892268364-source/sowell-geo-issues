@@ -439,12 +439,30 @@
       border: 1px solid var(--hairline);
     }
 
-    .upload-item img {
+    .upload-item img,
+    .upload-item .upload-thumb {
       width: 48px;
       height: 36px;
       object-fit: cover;
       border-radius: 7px;
       flex-shrink: 0;
+      background: var(--surface-2);
+    }
+
+    .upload-item .upload-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .upload-item .upload-meta input { width: 100%; }
+
+    .upload-item .upload-tag {
+      font-size: 11px;
+      color: var(--text-3, #888);
+      line-height: 1;
     }
 
     .upload-item input {
@@ -2711,9 +2729,9 @@
         <div class="field">
           <label>附带截图（选填，支持多张或直接 Ctrl+V 粘贴截图）</label>
           <div class="upload-zone" id="uploadZone" onclick="document.getElementById('addFilesInput').click()">
-            <p>点击选择图片，或直接拖拽 / <strong>Ctrl + V 粘贴截图</strong>到这里</p>
-            <small>支持 JPG / PNG / WebP，发布时自动同步到 GitHub 线上仓库</small>
-            <input type="file" id="addFilesInput" accept="image/*" multiple style="display:none;" onchange="handleAddFiles(this.files)" />
+            <p>点击选择图片或视频，也可直接拖拽 / <strong>Ctrl + V 粘贴截图</strong>到这里</p>
+            <small>图片支持 JPG / PNG / WebP；视频支持 MP4 / WebM / MOV（单个视频建议 ≤30MB）</small>
+            <input type="file" id="addFilesInput" accept="image/*,video/mp4,video/webm,video/quicktime" multiple style="display:none;" onchange="handleAddFiles(this.files)" />
           </div>
           <div class="upload-list" id="uploadList"></div>
         </div>
@@ -3880,10 +3898,29 @@
       if (isVideo(cur)) {
         return `
           <div class="media-col">
-            <div class="media-frame">
-              <video src="${esc(cur.src)}" controls playsinline preload="metadata"></video>
+            <div class="media-frame" data-carousel="${esc(item.id)}">
+              <video src="${esc(cur.src)}" controls playsinline preload="metadata"
+                     onerror="onImgFallback(this, '${esc(cur.src)}')"></video>
+              ${multi ? `
+                <span class="carousel-counter">${idx + 1} / ${imgs.length}</span>
+                <button type="button" class="carousel-btn prev" onclick="stepCarousel('${esc(item.id)}', -1)" aria-label="上一个">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button type="button" class="carousel-btn next" onclick="stepCarousel('${esc(item.id)}', 1)" aria-label="下一个">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              ` : ""}
             </div>
-            ${cap ? `<div class="media-foot"><span class="media-caption">${esc(cap)}</span></div>` : ""}
+            ${(cap || multi) ? `
+              <div class="media-foot">
+                <span class="media-caption">${esc(cap)}</span>
+                ${multi ? `
+                  <div class="carousel-dots">
+                    ${imgs.map((_, i) => `<button type="button" class="carousel-dot ${i === idx ? "active" : ""}" onclick="setCarousel('${esc(item.id)}', ${i})" aria-label="第 ${i + 1} 个"></button>`).join("")}
+                  </div>
+                ` : ""}
+              </div>
+            ` : ""}
           </div>
         `;
       }
@@ -4813,19 +4850,39 @@
       document.body.style.overflow = "";
     }
 
+    const MAX_UPLOAD_MB = 30;
+    const VIDEO_EXT_MAP = { "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov" };
+
     function handleAddFiles(fileList) {
       Array.from(fileList || []).forEach(file => {
-        if (!file.type.startsWith("image/")) return;
+        const isImage = (file.type || "").startsWith("image/");
+        const isVid = (file.type || "").startsWith("video/");
+        if (!isImage && !isVid) {
+          showToast("仅支持图片或 MP4 / WebM / MOV 视频");
+          return;
+        }
+        if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
+          showToast(`${file.name || "该文件"} 超过 ${MAX_UPLOAD_MB}MB，请压缩后再上传`);
+          return;
+        }
+        if (isVid && !VIDEO_EXT_MAP[file.type]) {
+          showToast("视频请使用 MP4 / WebM / MOV 格式（MOV 建议先转成 MP4 更兼容）");
+          return;
+        }
         const reader = new FileReader();
         reader.onload = e => {
           const dataUrl = e.target.result;
           const base64 = dataUrl.split(",")[1];
-          const ext = (file.type.split("/")[1] || "png").replace("jpeg", "jpg");
+          const ext = isVid
+            ? VIDEO_EXT_MAP[file.type]
+            : (file.type.split("/")[1] || "png").replace("jpeg", "jpg");
           pendingUploads.push({
             dataUrl,
             base64,
             ext,
-            caption: cleanCaption(file.name ? file.name.replace(/\.[^.]+$/, "") : "")
+            kind: isVid ? "video" : "image",
+            sizeMB: (file.size / 1024 / 1024).toFixed(1),
+            caption: cleanCaption(!isVid && file.name ? file.name.replace(/\.[^.]+$/, "") : "")
           });
           renderUploadList();
         };
@@ -4838,10 +4895,15 @@
       const box = document.getElementById("uploadList");
       if (!pendingUploads.length) { box.innerHTML = ""; return; }
       box.innerHTML = pendingUploads.map((u, i) => `
-        <div class="upload-item">
-          <img src="${u.dataUrl}" alt="预览" />
-          <input type="text" value="${esc(u.caption)}" placeholder="图片说明（选填）"
-                 oninput="pendingUploads[${i}].caption=this.value" />
+        <div class="upload-item${u.kind === "video" ? " is-video" : ""}">
+          ${u.kind === "video"
+            ? `<video class="upload-thumb" src="${u.dataUrl}" muted playsinline preload="metadata"></video>`
+            : `<img src="${u.dataUrl}" alt="预览" />`}
+          <div class="upload-meta">
+            <input type="text" value="${esc(u.caption)}" placeholder="${u.kind === "video" ? "视频说明（选填）" : "图片说明（选填）"}"
+                   oninput="pendingUploads[${i}].caption=this.value" />
+            ${u.kind === "video" ? `<span class="upload-tag">视频 · ${u.sizeMB || "?"}MB</span>` : ""}
+          </div>
           <button type="button" class="upload-rm" onclick="pendingUploads.splice(${i},1);renderUploadList()" title="移除">×</button>
         </div>
       `).join("");
@@ -4865,10 +4927,12 @@
         for (let i = 0; i < pendingUploads.length; i++) {
           const u = pendingUploads[i];
           const filename = `images/up-${newId.toLowerCase()}-${stamp}-${i + 1}.${u.ext}`;
-          btn.textContent = `上传截图 (${i + 1}/${pendingUploads.length})…`;
-          await ghPutFile(filename, u.base64, `上传问题截图 ${newId}`);
+          btn.textContent = `上传${u.kind === "video" ? "视频" : "截图"} (${i + 1}/${pendingUploads.length})…`;
+          await ghPutFile(filename, u.base64, `上传问题${u.kind === "video" ? "视频" : "截图"} ${newId}`);
           localImgCache[filename] = u.dataUrl;
-          uploadedImages.push({ src: filename, caption: u.caption || "问题截图" });
+          const media = { src: filename, caption: u.caption || (u.kind === "video" ? "现场录屏" : "问题截图") };
+          if (u.kind === "video") media.type = "video";
+          uploadedImages.push(media);
         }
 
         const newItem = {
