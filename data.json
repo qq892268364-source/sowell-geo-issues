@@ -390,6 +390,31 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-27",
+      "date": "2026-12-11",
+      "assignee": "余洪",
+      "planDate": "2026-12-12 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "AI配图删除后，质检通过后，配图又出来了。",
+      "description": "AI配图删除后，质检通过后，配图又出来了。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-27-1796973698591-1.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-sys-27-1796973698591-2.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-26",
       "date": "2026-12-11",
       "assignee": "余洪",
