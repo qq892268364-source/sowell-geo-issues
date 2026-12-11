@@ -2754,14 +2754,40 @@
         </div>
         <div class="gh-guide" id="adminRoleTip" style="display:none;"></div>
 
-        <div class="field">
-          <label for="adminTokenInput">GitHub 直连密钥（本人专属，请勿转借）</label>
+        <div class="field" id="tokenFieldWrap">
+          <label for="adminTokenInput">GitHub 直连密钥（管理员本人使用）</label>
           <input type="password" id="adminTokenInput" placeholder="粘贴 ghp_ 或 github_pat_ 密钥" />
         </div>
 
-        <div class="gh-guide">
-          密钥由石子平统一发放（每人一把，只对该仓库有读写权限），首次登录粘贴一次后自动保持登录：<br/>
-          石子平自己生成密钥可点此 <a href="https://github.com/settings/tokens/new?description=SowellGEO%20Admin&scopes=public_repo" target="_blank" rel="noopener noreferrer">一键前往 GitHub 生成密钥 ›</a> → 滑到底部点绿色 <strong>Generate token</strong> → 复制粘贴到上方即可。
+        <div class="field" id="authPassField" style="display:none;">
+          <label for="authPassInput">访问口令</label>
+          <input type="password" id="authPassInput" placeholder="输入石子平发给你的访问口令" onkeydown="if(event.key==='Enter')adminLogin()" />
+        </div>
+
+        <div id="passSetupBox" style="display:none;">
+          <div class="gh-guide" style="margin-bottom:10px;">
+            给执行人设置访问口令（令牌加密后写入线上，页面与仓库里都看不到明文；留空表示不修改该人）
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="passYu">余洪 的口令</label>
+              <input type="text" id="passYu" placeholder="至少 10 位，如 hong2026geo" />
+            </div>
+            <div class="field">
+              <label for="passZhou">周游 的口令</label>
+              <input type="text" id="passZhou" placeholder="至少 10 位，如 zhou2026geo" />
+            </div>
+          </div>
+          <button type="button" class="btn-secondary" onclick="savePassSetup()" style="width:100%;margin-top:8px;">加密并写入线上</button>
+          <p id="passSetupState" style="font-size:12px;color:var(--text-3,#888);margin:8px 0 0;"></p>
+        </div>
+
+        <div class="gh-guide" id="adminGuideToken">
+          石子平本人登录需要 GitHub 直连密钥（只存于本机浏览器）：<br/>
+          点此 <a href="https://github.com/settings/tokens/new?description=SowellGEO%20Admin&scopes=public_repo" target="_blank" rel="noopener noreferrer">一键前往 GitHub 生成密钥 ›</a> → 滑到底部点绿色 <strong>Generate token</strong> → 复制粘贴到上方即可。
+        </div>
+        <div class="gh-guide" id="adminGuidePass" style="display:none;">
+          执行人无需 GitHub 密钥：请选择自己的账号，然后输入石子平发给你的访问口令。
         </div>
       </div>
 
@@ -4430,23 +4456,50 @@
       const auth = getAdminAuth();
       document.getElementById("adminAccountInput").value = auth ? auth.user : "";
       document.getElementById("adminTokenInput").value = auth ? auth.token : "";
+      document.getElementById("authPassInput").value = "";
       document.getElementById("logoutBtn").style.display = auth ? "inline-block" : "none";
-      document.getElementById("adminLoginBtn").textContent = auth ? "重新验证" : "登录直连";
+      const setupBox = document.getElementById("passSetupBox");
+      if (setupBox) setupBox.style.display = (auth && auth.role === "admin") ? "block" : "none";
+      if (setupBox && auth && auth.role === "admin") refreshPassSetupState();
+      onAuthUserChange();
       document.getElementById("adminModal").classList.add("open");
       document.body.style.overflow = "hidden";
+    }
+
+    async function refreshPassSetupState() {
+      const el = document.getElementById("passSetupState");
+      if (!el) return;
+      el.textContent = "读取线上口令状态…";
+      const store = await loadPassEntries();
+      const list = store && Array.isArray(store.entries) ? store.entries : [];
+      el.textContent = list.length
+        ? `线上已设置口令：${list.map(e => e.user + "（" + (e.updatedAt || "已设置") + "）").join("、")}`
+        : "线上尚未设置任何口令，执行人目前无法用口令登录。";
     }
 
     function onAuthUserChange() {
       const profile = getAuthProfile(document.getElementById("adminAccountInput").value);
       const tip = document.getElementById("adminRoleTip");
-      if (!tip) return;
-      if (profile) {
-        tip.textContent = "当前账号权限：" + profile.label;
-        tip.style.display = "block";
-      } else {
-        tip.textContent = "";
-        tip.style.display = "none";
+      const tokenWrap = document.getElementById("tokenFieldWrap");
+      const passField = document.getElementById("authPassField");
+      const btn = document.getElementById("adminLoginBtn");
+      const isAdminUser = profile ? profile.role === "admin" : true;
+      if (tip) {
+        if (profile) {
+          tip.textContent = "当前账号权限：" + profile.label + (isAdminUser ? "" : "（使用口令登录，无需 GitHub 密钥）");
+          tip.style.display = "block";
+        } else {
+          tip.textContent = "";
+          tip.style.display = "none";
+        }
       }
+      if (tokenWrap) tokenWrap.style.display = isAdminUser ? "" : "none";
+      if (passField) passField.style.display = (profile && !isAdminUser) ? "" : "none";
+      if (btn && !btn.disabled) btn.textContent = isAdminUser ? "登录直连" : "口令登录";
+      const guideToken = document.getElementById("adminGuideToken");
+      const guidePass = document.getElementById("adminGuidePass");
+      if (guideToken) guideToken.style.display = isAdminUser ? "" : "none";
+      if (guidePass) guidePass.style.display = (profile && !isAdminUser) ? "" : "none";
     }
 
     function closeAdminModal() {
@@ -4454,37 +4507,58 @@
       document.body.style.overflow = "";
     }
 
+    // 校验密钥可用后写入登录态
+    async function verifyTokenThenLogin(user, token) {
+      const profile = getAuthProfile(user);
+      if (!profile) throw new Error("账号不在白名单内");
+      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}`, {
+        headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+      });
+      if (!res.ok) throw new Error("密钥无效或网络异常");
+      const repo = await res.json();
+      if (repo.permissions && !repo.permissions.push) {
+        throw new Error("该密钥缺少仓库写入权限");
+      }
+      localStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ user, token }));
+      applyAdminUI();
+      closeAdminModal();
+      loadRemoteData();
+      showToast(`欢迎回来，${user}！${profile.label}，修改将自动发布上线`);
+    }
+
     async function adminLogin() {
       const user = document.getElementById("adminAccountInput").value.trim();
-      const token = document.getElementById("adminTokenInput").value.trim();
       const profile = getAuthProfile(user);
       if (!profile) {
         showToast("请选择登录账号（石子平 / 余洪 / 周游），其他人员请直接浏览");
         return;
       }
-      if (!token) {
-        showToast("请粘贴本人的 GitHub 直连密钥");
-        return;
-      }
       const btn = document.getElementById("adminLoginBtn");
+      const usePass = profile.role !== "admin";
       btn.disabled = true;
       btn.textContent = "验证中…";
       try {
-        const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}`, {
-          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
-        });
-        if (!res.ok) throw new Error("密钥无效或网络异常");
-        const repo = await res.json();
-        if (repo.permissions && !repo.permissions.push) {
-          throw new Error("该密钥缺少仓库写入权限，请勾选 public_repo");
+        if (usePass) {
+          const pass = document.getElementById("authPassInput").value.trim();
+          if (!pass) throw new Error("请输入石子平发给你的访问口令");
+          if (!window.crypto || !crypto.subtle) throw new Error("当前浏览器环境不支持口令解密，请用 https 链接打开");
+          const store = await loadPassEntries();
+          const entry = store && Array.isArray(store.entries) ? store.entries.find(e => e.user === user) : null;
+          if (!entry) throw new Error("管理员尚未为你设置口令，请联系石子平");
+          let token = "";
+          try {
+            token = await decryptTokenWithPass(pass, entry);
+          } catch (e) {
+            throw new Error("访问口令不正确");
+          }
+          await verifyTokenThenLogin(user, token);
+        } else {
+          const token = document.getElementById("adminTokenInput").value.trim();
+          if (!token) throw new Error("请粘贴你的 GitHub 直连密钥");
+          await verifyTokenThenLogin(user, token);
         }
-        localStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ user, token }));
-        applyAdminUI();
-        closeAdminModal();
-        loadRemoteData();
-        showToast(`欢迎回来，${user}！${profile.label}，修改将自动发布上线`);
       } catch (err) {
-        showToast(err.message || "验证失败，请检查密钥");
+        showToast(err.message || "登录失败，请重试");
       } finally {
         btn.disabled = false;
         btn.textContent = "登录直连";
@@ -4503,6 +4577,101 @@
       let bin = "";
       bytes.forEach(b => { bin += String.fromCharCode(b); });
       return btoa(bin);
+    }
+
+    // ==================== 执行人口令登录（密钥只以密文形式存放） ====================
+    const AUTH_KEY_PATH = "auth/key.json";
+    const PASS_ITERATIONS = 250000;
+
+    function bufToB64(buf) {
+      const bytes = new Uint8Array(buf);
+      let bin = "";
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function derivePassKey(passphrase, saltBytes, iterations) {
+      const baseKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(passphrase), "PBKDF2", false, ["deriveKey"]);
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: saltBytes, iterations: iterations, hash: "SHA-256" },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+      );
+    }
+
+    async function encryptTokenWithPass(token, passphrase) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await derivePassKey(passphrase, salt, PASS_ITERATIONS);
+      const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(token));
+      return { salt: bufToB64(salt), iv: bufToB64(iv), ct: bufToB64(ct), iter: PASS_ITERATIONS };
+    }
+
+    async function decryptTokenWithPass(passphrase, entry) {
+      const iterations = entry.iter || PASS_ITERATIONS;
+      const key = await derivePassKey(passphrase, b64ToBytes(entry.salt), iterations);
+      const plain = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(entry.iv) },
+        key,
+        b64ToBytes(entry.ct)
+      );
+      return new TextDecoder().decode(plain);
+    }
+
+    async function loadPassEntries() {
+      try {
+        const res = await fetch(`${AUTH_KEY_PATH}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function savePassSetup() {
+      const auth = getAdminAuth();
+      if (!auth || auth.role !== "admin") { showToast("仅管理员可设置执行人口令"); return; }
+      const yu = document.getElementById("passYu").value.trim();
+      const zhou = document.getElementById("passZhou").value.trim();
+      if (!yu && !zhou) { showToast("请至少填写一个人的口令"); return; }
+      if ((yu && yu.length < 10) || (zhou && zhou.length < 10)) {
+        showToast("口令请至少 10 位（建议字母+数字+符号混合），否则密文可能被猜到");
+        return;
+      }
+      const stateEl = document.getElementById("passSetupState");
+      try {
+        stateEl.textContent = "加密并写入线上…";
+        const store = (await loadPassEntries()) || { entries: [] };
+        const entries = Array.isArray(store.entries) ? store.entries.slice() : [];
+        const upsert = async (user, pass) => {
+          if (!pass) return;
+          const enc = await encryptTokenWithPass(auth.token, pass);
+          const rec = Object.assign({ user, updatedAt: getTodayStr() }, enc);
+          const i = entries.findIndex(e => e.user === user);
+          if (i >= 0) entries[i] = rec; else entries.push(rec);
+        };
+        await upsert("余洪", yu);
+        await upsert("周游", zhou);
+        const body = { updatedAt: new Date().toISOString(), note: "口令加密存放，仅本人可解密", entries };
+        await ghPutFile(AUTH_KEY_PATH, utf8ToBase64(JSON.stringify(body, null, 2)), "石子平更新执行人口令");
+        document.getElementById("passYu").value = "";
+        document.getElementById("passZhou").value = "";
+        const names = entries.map(e => e.user).join("、");
+        stateEl.textContent = `已写入线上（已设置：${names}）。约 10 秒后生效，可让本人试登录。`;
+        showToast("口令已加密写入线上，约 10 秒生效");
+      } catch (err) {
+        stateEl.textContent = "保存失败：" + (err.message || "请检查网络或重新登录");
+        showToast(err.message || "保存失败");
+      }
     }
 
     async function ghPutFile(repoPath, base64Content, message) {
