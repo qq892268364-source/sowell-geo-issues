@@ -2,6 +2,27 @@
   "lastUpdated": "2026-12-11",
   "articleIssues": [
     {
+      "id": "ART-16",
+      "date": "2026-12-11",
+      "assignee": "周游",
+      "planDate": "2026-12-12 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "大禾袁术AI配图",
+      "description": "大禾袁术AI配图不出现龙门浩，出现的是洪崖洞",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-art-16-1796961022973-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "ART-15",
       "date": "2026-12-11",
       "assignee": "周游",
