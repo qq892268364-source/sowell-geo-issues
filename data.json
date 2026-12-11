@@ -6,10 +6,10 @@
       "date": "2026-12-11",
       "assignee": "周游",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-11 上午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "中美高新 百家号文章，内容显示配图完成，去人工审核的时候，显示配图未文成。",
       "description": "中美高新 百家号文章，内容显示配图完成，去人工审核的时候，显示配图未文成。",
       "articleUrl": "",
@@ -20,7 +20,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-14",
