@@ -369,6 +369,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-24",
+      "date": "2026-12-11",
+      "assignee": "余洪",
+      "planDate": "2026-12-12 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "生产文章单篇生成 数量选择4  耗时40分钟",
+      "description": "生产文章单篇生成  数量选择4  耗时40分钟",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-24-1796969430986-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-23",
       "date": "2026-12-11",
       "assignee": "余洪",
