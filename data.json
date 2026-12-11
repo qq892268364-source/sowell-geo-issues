@@ -303,6 +303,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-20",
+      "date": "2026-12-11",
+      "assignee": "余洪",
+      "planDate": "2026-12-12 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "系统生产文章一直显示0%，完成后就到了审批到了66%",
+      "description": "系统生产文章一直显示0%，完成回就到了审批到了66%",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-20-1796960825633-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-19",
       "date": "2026-12-11",
       "assignee": "余洪",
