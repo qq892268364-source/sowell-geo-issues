@@ -303,6 +303,24 @@
     .pill-btn.icon-only { width: 32px; padding: 0; }
 
     body:not(.is-admin) .admin-only { display: none !important; }
+    /* 仅管理员（石子平）可见：录入、找回、复测验收 */
+    body:not(.role-admin) .admin-only-full { display: none !important; }
+    /* 板块级权限：执行人只能在自己的板块内标注 */
+    body.is-admin.role-article.sec-system .admin-only { display: none !important; }
+    body.is-admin.role-system.sec-article .admin-only { display: none !important; }
+    .section-lock-hint {
+      display: none;
+      margin: 0 0 16px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+      background: var(--orange-bg, #fff4e6);
+      color: var(--orange, #b26a00);
+      border: 1px solid rgba(255, 153, 0, 0.25);
+    }
+    body.role-system.sec-article #artLockHint,
+    body.role-article.sec-system #sysLockHint { display: block; }
 
     .pill-btn.add-btn {
       background: var(--text);
@@ -2287,7 +2305,7 @@
     }
   </style>
 </head>
-<body>
+<body class="sec-article">
 
   <!-- 1. Top Frosted Navigation -->
   <header class="topbar">
@@ -2310,8 +2328,8 @@
       </div>
 
       <div class="nav-right">
-        <button type="button" class="pill-btn admin-only" id="recoverBtn" style="display:none;background:var(--orange-bg);color:var(--orange);font-weight:600;" onclick="recoverDraft()"></button>
-        <button type="button" class="pill-btn add-btn admin-only" onclick="openAddModal()">+ 录入问题</button>
+        <button type="button" class="pill-btn admin-only admin-only-full" id="recoverBtn" style="display:none;background:var(--orange-bg);color:var(--orange);font-weight:600;" onclick="recoverDraft()"></button>
+        <button type="button" class="pill-btn add-btn admin-only admin-only-full" onclick="openAddModal()">+ 录入问题</button>
         <button type="button" class="pill-btn hide-sm" onclick="toggleViewMode()">
           <span id="viewBtnLabel">极简清单</span>
         </button>
@@ -2400,6 +2418,8 @@
     </section>
 
     <!-- 4. Showcase Cards Container -->
+    <p class="section-lock-hint" id="artLockHint">当前账号仅可标注「GEO 系统问题」。本板块为只读浏览。</p>
+    <p class="section-lock-hint" id="sysLockHint">当前账号仅可标注「写文章问题」。本板块为只读浏览。</p>
     <section id="issueContainer" aria-live="polite"></section>
 
     <footer class="page-foot">
@@ -2470,7 +2490,7 @@
           </div>
         </div>
 
-        <div class="field-grid">
+        <div class="field-grid admin-only-full">
           <div class="field">
             <label for="fVerifier">验收人</label>
             <input type="text" id="fVerifier" placeholder="填写验收人姓名" oninput="onVerifierInput()" />
@@ -2714,8 +2734,8 @@
     <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
       <div class="modal-head">
         <div>
-          <h3 id="adminModalTitle">管理员账号管理</h3>
-          <p id="adminModalSub">仅限「石子平」账号直连 GitHub 管理与发布，其他人员默认只读浏览</p>
+          <h3 id="adminModalTitle">账号登录</h3>
+          <p id="adminModalSub">仅限 石子平（全部板块）、余洪（GEO 系统问题）、周游（写文章问题）三人登录标注，其他人员默认只读浏览</p>
         </div>
         <button type="button" class="modal-close" onclick="closeAdminModal()" aria-label="关闭">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -2724,18 +2744,24 @@
 
       <div class="modal-body">
         <div class="field">
-          <label for="adminAccountInput">管理员账号</label>
-          <input type="text" id="adminAccountInput" value="石子平" placeholder="请输入管理员姓名" />
+          <label for="adminAccountInput">登录账号</label>
+          <select id="adminAccountInput" onchange="onAuthUserChange()">
+            <option value="">请选择账号</option>
+            <option value="石子平">石子平 · 管理员（全部板块可标注）</option>
+            <option value="余洪">余洪 · 执行人（仅 GEO 系统问题）</option>
+            <option value="周游">周游 · 执行人（仅写文章问题）</option>
+          </select>
         </div>
+        <div class="gh-guide" id="adminRoleTip" style="display:none;"></div>
 
         <div class="field">
-          <label for="adminTokenInput">GitHub 直连密钥（仅石子平持有）</label>
+          <label for="adminTokenInput">GitHub 直连密钥（本人专属，请勿转借）</label>
           <input type="password" id="adminTokenInput" placeholder="粘贴 ghp_ 或 github_pat_ 密钥" />
         </div>
 
         <div class="gh-guide">
-          首次登录获取直连密钥（只需一次，之后自动保持登录）：<br/>
-          点此 <a href="https://github.com/settings/tokens/new?description=SowellGEO%20Admin&scopes=public_repo" target="_blank" rel="noopener noreferrer">一键前往 GitHub 生成密钥 ›</a> → 滑到底部点绿色 <strong>Generate token</strong> → 复制粘贴到上方即可。
+          密钥由石子平统一发放（每人一把，只对该仓库有读写权限），首次登录粘贴一次后自动保持登录：<br/>
+          石子平自己生成密钥可点此 <a href="https://github.com/settings/tokens/new?description=SowellGEO%20Admin&scopes=public_repo" target="_blank" rel="noopener noreferrer">一键前往 GitHub 生成密钥 ›</a> → 滑到底部点绿色 <strong>Generate token</strong> → 复制粘贴到上方即可。
         </div>
       </div>
 
@@ -3614,6 +3640,8 @@
       } catch (e) {}
       document.getElementById("tab-article").classList.toggle("active", sec === "article");
       document.getElementById("tab-system").classList.toggle("active", sec === "system");
+      document.body.classList.toggle("sec-article", sec === "article");
+      document.body.classList.toggle("sec-system", sec === "system");
       document.getElementById("heroTitle").textContent = sec === "article" ? "写文章问题与解决方案" : "GEO 系统问题汇总";
       document.getElementById("heroSub").textContent = sec === "article"
         ? "聚焦文章生成中的配图匹配、事实引用、排版规范与内容口径问题，实时同步执行人进度与验收记录。"
@@ -3944,7 +3972,7 @@
                 </div>
                 <div class="card-top-actions admin-only">
                   ${!resolved ? `<button type="button" class="quick-done-btn primary" onclick="quickMarkDone('${esc(item.id)}')" title="${isRejected ? "开发修改完成后点击提交复测" : "一键标为开发完成，进入待复测阶段"}">${isRejected ? "✓ 改完提测" : "✓ 标记完成"}</button>` : ""}
-                  <button type="button" class="retest-btn ${isPendingVerify ? "highlight" : ""}" onclick="openRetestModal('${esc(item.id)}')" title="录入复测结果，不合格可直接打回重改并附截图说明">复测验收</button>
+                  <button type="button" class="retest-btn ${isPendingVerify ? "highlight" : ""} admin-only admin-only-full" onclick="openRetestModal('${esc(item.id)}')" title="录入复测结果，不合格可直接打回重改并附截图说明">复测验收</button>
                   <button type="button" class="edit-btn" onclick="openModal('${esc(item.id)}')">标注进度 ›</button>
                 </div>
               </div>
@@ -4126,7 +4154,7 @@
               <div class="compact-actions">
                 ${hasMedia && !isVideo(item.images[0]) ? `<button type="button" class="pill-btn" onclick="openLightbox('${esc(item.id)}', 0)">截图 (${item.images.length})</button>` : ""}
                 ${!resolved ? `<button type="button" class="quick-done-btn primary admin-only" onclick="quickMarkDone('${esc(item.id)}')">${isRejected ? "✓ 改完提测" : "✓ 标记完成"}</button>` : ""}
-                <button type="button" class="retest-btn ${isPendingVerify ? "highlight" : ""} admin-only" onclick="openRetestModal('${esc(item.id)}')">复测验收</button>
+                <button type="button" class="retest-btn ${isPendingVerify ? "highlight" : ""} admin-only admin-only-full" onclick="openRetestModal('${esc(item.id)}')">复测验收</button>
                 <button type="button" class="edit-btn admin-only" onclick="openModal('${esc(item.id)}')">标注进度 ›</button>
               </div>
             </article>
@@ -4221,20 +4249,32 @@
       document.body.style.overflow = "";
     }
 
-    // ==================== 账号权限管理（仅石子平可 GitHub 直连） ====================
-    const ALLOWED_ADMIN = "石子平";
+    // ==================== 账号权限管理（三人可标注：石子平 / 余洪 / 周游） ====================
     const GH_OWNER = "qq892268364-source";
     const GH_REPO = "sowell-geo-issues";
     const GH_BRANCH = "main";
     const ADMIN_AUTH_KEY = "sowell_geo_admin_v1";
+    // 权限白名单：admin 全板块；article 仅写文章问题；system 仅 GEO 系统问题
+    const AUTH_USERS = {
+      "石子平": { role: "admin", label: "管理员 · 全部板块可标注" },
+      "余洪": { role: "system", label: "执行人 · 仅可标注 GEO 系统问题" },
+      "周游": { role: "article", label: "执行人 · 仅可标注写文章问题" }
+    };
     let pendingUploads = [];
+
+    function getAuthProfile(name) {
+      return Object.prototype.hasOwnProperty.call(AUTH_USERS, name) ? AUTH_USERS[name] : null;
+    }
 
     function getAdminAuth() {
       try {
         const raw = localStorage.getItem(ADMIN_AUTH_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.user === ALLOWED_ADMIN && parsed.token) return parsed;
+        const profile = parsed && getAuthProfile(parsed.user);
+        if (profile && parsed.token) {
+          return { user: parsed.user, token: parsed.token, role: profile.role, label: profile.label };
+        }
       } catch (e) {}
       return null;
     }
@@ -4243,24 +4283,62 @@
       return Boolean(getAdminAuth());
     }
 
+    // 当前账号是否可以标注指定板块（article / system）
+    function canEditSection(sec) {
+      const auth = getAdminAuth();
+      if (!auth) return false;
+      if (auth.role === "admin") return true;
+      return auth.role === (sec === "system" ? "system" : "article");
+    }
+
+    function sectionOfItem(id) {
+      if (DATA && Array.isArray(DATA.articleIssues) && DATA.articleIssues.some(i => i.id === id)) return "article";
+      if (DATA && Array.isArray(DATA.systemIssues) && DATA.systemIssues.some(i => i.id === id)) return "system";
+      return currentSection;
+    }
+
+    // 统一入口校验：未登录先引导登录，越权直接提示
+    function guardEdit(sec) {
+      const auth = getAdminAuth();
+      if (!auth) {
+        showToast("请先登录账号再标注进度");
+        openAdminModal();
+        return false;
+      }
+      if (canEditSection(sec)) return true;
+      showToast(`${auth.user} 仅可标注${auth.role === "article" ? "写文章问题" : "GEO 系统问题"}，本板块只读`);
+      return false;
+    }
+    // 复测验收属管理员动作，执行人只负责「标记完成」
+    function guardVerify(sec) {
+      if (!guardEdit(sec)) return false;
+      const auth = getAdminAuth();
+      if (auth && auth.role === "admin") return true;
+      showToast("复测验收仅限管理员（石子平）操作，执行人请点「标记完成」");
+      return false;
+    }
+
     function applyAdminUI() {
-      const loggedIn = isAdminLoggedIn();
+      const auth = getAdminAuth();
+      const loggedIn = Boolean(auth);
       document.body.classList.toggle("is-admin", loggedIn);
+      document.body.classList.remove("role-admin", "role-article", "role-system");
+      if (loggedIn) document.body.classList.add("role-" + auth.role);
 
       const adminBtn = document.getElementById("adminBtn");
       const footBtn = document.getElementById("footAdminBtn");
       if (loggedIn) {
         adminBtn.classList.add("admin-pill-active");
         adminBtn.classList.remove("icon-only");
-        adminBtn.innerHTML = `<span class="gh-dot connected"></span><span>石子平</span>`;
-        adminBtn.title = "已登录管理员：石子平（点击管理或退出）";
-        if (footBtn) footBtn.textContent = "· 当前管理员：石子平（退出）";
+        adminBtn.innerHTML = `<span class="gh-dot connected"></span><span>${esc(auth.user)}</span>`;
+        adminBtn.title = `已登录：${auth.user}（${auth.label}），点击管理或退出`;
+        if (footBtn) footBtn.textContent = `· 当前：${auth.user}（${auth.role === "admin" ? "管理员" : "执行人"}·退出）`;
       } else {
         adminBtn.classList.remove("admin-pill-active");
         adminBtn.classList.add("icon-only");
         adminBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
-        adminBtn.title = "管理员登录（仅限石子平）";
-        if (footBtn) footBtn.textContent = "· 管理员登录";
+        adminBtn.title = "账号登录（石子平 / 余洪 / 周游）";
+        if (footBtn) footBtn.textContent = "· 账号登录";
       }
     }
 
@@ -4350,12 +4428,25 @@
 
     function openAdminModal() {
       const auth = getAdminAuth();
-      document.getElementById("adminAccountInput").value = ALLOWED_ADMIN;
+      document.getElementById("adminAccountInput").value = auth ? auth.user : "";
       document.getElementById("adminTokenInput").value = auth ? auth.token : "";
       document.getElementById("logoutBtn").style.display = auth ? "inline-block" : "none";
       document.getElementById("adminLoginBtn").textContent = auth ? "重新验证" : "登录直连";
       document.getElementById("adminModal").classList.add("open");
       document.body.style.overflow = "hidden";
+    }
+
+    function onAuthUserChange() {
+      const profile = getAuthProfile(document.getElementById("adminAccountInput").value);
+      const tip = document.getElementById("adminRoleTip");
+      if (!tip) return;
+      if (profile) {
+        tip.textContent = "当前账号权限：" + profile.label;
+        tip.style.display = "block";
+      } else {
+        tip.textContent = "";
+        tip.style.display = "none";
+      }
     }
 
     function closeAdminModal() {
@@ -4366,12 +4457,13 @@
     async function adminLogin() {
       const user = document.getElementById("adminAccountInput").value.trim();
       const token = document.getElementById("adminTokenInput").value.trim();
-      if (user !== ALLOWED_ADMIN) {
-        showToast("仅限「石子平」账号登录管理，其他人员请直接浏览");
+      const profile = getAuthProfile(user);
+      if (!profile) {
+        showToast("请选择登录账号（石子平 / 余洪 / 周游），其他人员请直接浏览");
         return;
       }
       if (!token) {
-        showToast("请粘贴 GitHub 直连密钥");
+        showToast("请粘贴本人的 GitHub 直连密钥");
         return;
       }
       const btn = document.getElementById("adminLoginBtn");
@@ -4386,11 +4478,11 @@
         if (repo.permissions && !repo.permissions.push) {
           throw new Error("该密钥缺少仓库写入权限，请勾选 public_repo");
         }
-        localStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ user: ALLOWED_ADMIN, token }));
+        localStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ user, token }));
         applyAdminUI();
         closeAdminModal();
         loadRemoteData();
-        showToast("欢迎回来，石子平！已直连 GitHub，修改将自动发布上线");
+        showToast(`欢迎回来，${user}！${profile.label}，修改将自动发布上线`);
       } catch (err) {
         showToast(err.message || "验证失败，请检查密钥");
       } finally {
@@ -4403,7 +4495,7 @@
       localStorage.removeItem(ADMIN_AUTH_KEY);
       applyAdminUI();
       closeAdminModal();
-      showToast("已退出管理员账号，当前为只读浏览模式");
+      showToast("已退出账号，当前为只读浏览模式");
     }
 
     function utf8ToBase64(str) {
@@ -4415,7 +4507,7 @@
 
     async function ghPutFile(repoPath, base64Content, message) {
       const auth = getAdminAuth();
-      if (!auth) throw new Error("请先使用石子平账号登录");
+      if (!auth) throw new Error("请先登录账号再标注进度");
       const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${repoPath}`;
       let sha = undefined;
       try {
@@ -4516,11 +4608,7 @@
     }
 
     function openAddModal() {
-      if (!isAdminLoggedIn()) {
-        showToast("录入需先以「石子平」账号登录");
-        openAdminModal();
-        return;
-      }
+      if (!guardEdit(currentSection)) return;
       pendingUploads = [];
       document.getElementById("addCategory").value = currentSection;
       updateNextIdPreview();
@@ -4661,7 +4749,7 @@
     let savedScrollY = 0;
 
     async function quickMarkDone(id) {
-      if (!isAdminLoggedIn()) { openAdminModal(); return; }
+      if (!guardEdit(sectionOfItem(id))) return;
       const base = findBaseItem(id);
       if (!base) return;
       const wasRejected = isItemRejected(base);
@@ -4679,7 +4767,8 @@
       window.scrollTo(0, sy);
       showToast(`正在同步 ${id}…`);
       try {
-        await pushDataJsonToGitHub(wasRejected ? `石子平将 ${id} 改完提交复测` : `石子平标记 ${id} 开发完成待复测`);
+        const actor = (getAdminAuth() || {}).user || "石子平";
+        await pushDataJsonToGitHub(wasRejected ? `${actor}将 ${id} 改完提交复测` : `${actor}标记 ${id} 开发完成待复测`);
         showToast(wasRejected
           ? `${id} 已改完提测（${base.actualDate}），已移入「待复测」`
           : `${id} 已标记完成（${base.actualDate}），已移入「待复测」`);
@@ -4701,7 +4790,7 @@
     }
 
     function openModal(id, focusField) {
-      if (!isAdminLoggedIn()) { openAdminModal(); return; }
+      if (!guardEdit(sectionOfItem(id))) return;
       const base = findBaseItem(id);
       if (!base) return;
       editingId = id;
@@ -4735,7 +4824,10 @@
     }
 
     async function saveModal() {
-      if (!editingId || !isAdminLoggedIn()) return;
+      if (!editingId) return;
+      const auth = getAdminAuth();
+      if (!auth) { showToast("请先登录账号再保存"); openAdminModal(); return; }
+      if (!canEditSection(sectionOfItem(editingId))) { showToast("当前账号无该板块标注权限"); return; }
       const id = editingId;
       const base = findBaseItem(id);
       const btn = document.getElementById("saveModalBtn");
@@ -4772,6 +4864,13 @@
           }
         }
 
+        // 执行人保存时不得改动验收结论（验收权归管理员）
+        if (auth.role !== "admin") {
+          newVerifier = prevVerifier;
+          newVerifyDate = prevVerifyDate;
+          newVerifyResult = base.verifyResult || "";
+        }
+
         Object.assign(base, {
           status: newStatus,
           assignee: document.getElementById("fAssignee").value.trim(),
@@ -4781,7 +4880,7 @@
           verifyDate: newVerifyDate,
           verifyResult: newVerifyResult
         });
-        await pushDataJsonToGitHub(`石子平更新 ${id} 进度与验收`);
+        await pushDataJsonToGitHub(`${auth.user}更新 ${id} 进度与验收`);
         const sy = savedScrollY;
         closeModal();
         rebuildFilters();
@@ -4835,7 +4934,7 @@
     let retestUploads = [];
 
     function openRetestModal(id) {
-      if (!isAdminLoggedIn()) { openAdminModal(); return; }
+      if (!guardVerify(sectionOfItem(id))) return;
       const base = findBaseItem(id);
       if (!base) return;
       retestId = id;
