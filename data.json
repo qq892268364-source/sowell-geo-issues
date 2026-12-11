@@ -2,6 +2,31 @@
   "lastUpdated": "2026-12-11",
   "articleIssues": [
     {
+      "id": "ART-17",
+      "date": "2026-12-11",
+      "assignee": "周游",
+      "planDate": "2026-12-12 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "小红书文章能发布出去但是机构及内容有问题",
+      "description": "内容不对   文章中还有#和*** 排版布局有问题",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-art-17-1796967478513-1.jpg",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-art-17-1796967478513-2.jpg",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "ART-16",
       "date": "2026-12-11",
       "assignee": "周游",
