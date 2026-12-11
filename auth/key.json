@@ -1,0 +1,22 @@
+{
+  "updatedAt": "2026-12-11T08:57:56.176Z",
+  "note": "口令加密存放，仅本人可解密",
+  "entries": [
+    {
+      "user": "余洪",
+      "updatedAt": "2026-12-11",
+      "salt": "luF6Dmh62Gf3HAr+CViWpA==",
+      "iv": "sgcpyeymGOe3NNBJ",
+      "ct": "uglrf0kTMovt7H+nUoeOp/cTtIXmNduD7HdCfmRTLceJnI8EwvZgTn2UUe+GvjCBNoneA+JOLAo=",
+      "iter": 250000
+    },
+    {
+      "user": "周游",
+      "updatedAt": "2026-12-11",
+      "salt": "7F65gSLDWkjdTz0xryaFxA==",
+      "iv": "mNb7tEXDVQxt6HBv",
+      "ct": "Q7DFP6+VDvdy6NobR4FKhzzlhdpwnac3tFq0MXMCeq2kQ2d9EEmxk5DLo9tYVI1iwgaprjOiBjc=",
+      "iter": 250000
+    }
+  ]
+}
