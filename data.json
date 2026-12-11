@@ -271,6 +271,31 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-17",
+      "date": "2026-12-11",
+      "assignee": "余洪",
+      "planDate": "2026-12-12 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "生成文章根据AI提示的修改后只需要在原稿上修改生成，不需要单独在生成了",
+      "description": "生成文章根据AI提示的修改后只需要在原稿上修改生成，不需要单独在生成了",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-17-1796958452785-1.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-sys-17-1796958452785-2.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-16",
       "date": "2026-12-11",
       "assignee": "余洪",
