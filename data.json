@@ -369,6 +369,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-22",
+      "date": "2026-12-11",
+      "assignee": "余洪",
+      "planDate": "2026-12-12 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "文章列表弹框问题",
+      "description": "已进入文章列表有有弹框，切换也有弹框",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-22-1796968749773-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-21",
       "date": "2026-12-11",
       "assignee": "余洪",
