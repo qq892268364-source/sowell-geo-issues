@@ -48,10 +48,10 @@
       "date": "2026-12-11",
       "assignee": "周游",
       "planDate": "2026-12-12 下午",
-      "actualDate": "2026-12-11 下午",
+      "actualDate": "",
       "verifier": "",
       "verifyDate": "",
-      "status": "resolved",
+      "status": "unresolved",
       "title": "鼎辉国际文章出现游轮AI图。",
       "description": "鼎辉国际文章出现游轮AI图。",
       "articleUrl": "",
@@ -62,18 +62,17 @@
         }
       ],
       "solution": "",
-      "techNote": "",
-      "verifyResult": ""
+      "techNote": ""
     },
     {
       "id": "ART-17",
       "date": "2026-12-11",
       "assignee": "周游",
       "planDate": "2026-12-12 下午",
-      "actualDate": "2026-12-11 下午",
+      "actualDate": "",
       "verifier": "",
       "verifyDate": "",
-      "status": "resolved",
+      "status": "unresolved",
       "title": "小红书文章能发布出去但是机构及内容有问题",
       "description": "内容不对   文章中还有#和*** 排版布局有问题",
       "articleUrl": "",
@@ -88,18 +87,17 @@
         }
       ],
       "solution": "",
-      "techNote": "",
-      "verifyResult": ""
+      "techNote": ""
     },
     {
       "id": "ART-16",
       "date": "2026-12-11",
       "assignee": "周游",
       "planDate": "2026-12-12 下午",
-      "actualDate": "2026-12-11 下午",
+      "actualDate": "",
       "verifier": "",
       "verifyDate": "",
-      "status": "resolved",
+      "status": "unresolved",
       "title": "大禾袁术AI配图",
       "description": "大禾袁术AI配图不出现龙门浩，出现的是洪崖洞",
       "articleUrl": "",
@@ -110,8 +108,7 @@
         }
       ],
       "solution": "",
-      "techNote": "",
-      "verifyResult": ""
+      "techNote": ""
     },
     {
       "id": "ART-15",
@@ -150,10 +147,10 @@
       "date": "2026-12-10",
       "assignee": "周游",
       "planDate": "",
-      "actualDate": "2026-12-11 下午",
+      "actualDate": "",
       "verifier": "",
       "verifyDate": "",
-      "status": "resolved",
+      "status": "unresolved",
       "title": "盛业检测",
       "description": "小红书文章中出现MD文档标识\n小红书的内容超长了，显示不全",
       "articleUrl": "",
@@ -168,8 +165,7 @@
         }
       ],
       "solution": "",
-      "techNote": "",
-      "verifyResult": ""
+      "techNote": ""
     },
     {
       "id": "ART-13",
@@ -237,17 +233,16 @@
       "date": "2026-12-08",
       "assignee": "周游",
       "planDate": "",
-      "actualDate": "2026-12-11 下午",
+      "actualDate": "",
       "verifier": "",
       "verifyDate": "",
-      "status": "resolved",
+      "status": "unresolved",
       "title": "黄金游轮文章问题",
       "description": ".黄金游轮昨天通过系统，知乎平台发文，文章被删除，账号被警告了，需要排查是文章结构的问题还是通过系统发布这一操作的问题？",
       "articleUrl": "",
       "images": [],
       "solution": "",
-      "techNote": "",
-      "verifyResult": ""
+      "techNote": ""
     },
     {
       "id": "ART-09",
@@ -585,10 +580,10 @@
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-11 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "删除衍生词",
       "description": "删除衍生词  删除有问题",
       "articleUrl": "",
@@ -599,17 +594,18 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-24",
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-11 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "生产文章单篇生成 数量选择4  耗时40分钟",
       "description": "生产文章单篇生成  数量选择4  耗时40分钟",
       "articleUrl": "",
@@ -620,7 +616,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-23",
@@ -652,10 +649,10 @@
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-11 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "文章列表弹框问题",
       "description": "已进入文章列表有有弹框，切换也有弹框",
       "articleUrl": "",
@@ -666,17 +663,18 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-20",
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-11 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "系统生产文章一直显示0%，完成后就到了审批到了66%",
       "description": "系统生产文章一直显示0%，完成回就到了审批到了66%",
       "articleUrl": "",
@@ -687,17 +685,18 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-19",
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-11 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "单篇文章写的时候任然有选择生成篇数",
       "description": "生成单篇文章任然后选择生成篇数",
       "articleUrl": "",
@@ -708,7 +707,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-18",
@@ -1052,10 +1052,10 @@
       "date": "2026-12-07",
       "assignee": "余洪",
       "planDate": "2026-12-09 下午",
-      "actualDate": "",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-10 上午",
-      "status": "unresolved",
+      "actualDate": "2026-12-11 下午",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "resolved",
       "title": "刚绑定的账号容易掉线，导致授权失败与分发失败",
       "description": "在「分发执行 → 账号管理 / 分发任务」中，刚完成绑定的平台账号（如 douyin，Playwright 浏览器路径）极易掉线并出现授权失败，导致分发任务执行失败（如活动 DC-20261207-7BC4F97A 发布/验证 0/0，状态显示失败）。",
       "articleUrl": "",
@@ -1089,7 +1089,7 @@
           ]
         }
       ],
-      "verifyResult": "rejected"
+      "verifyResult": ""
     },
     {
       "id": "SYS-04",
