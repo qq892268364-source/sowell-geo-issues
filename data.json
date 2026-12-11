@@ -292,6 +292,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-19",
+      "date": "2026-12-11",
+      "assignee": "余洪",
+      "planDate": "2026-12-12 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "单篇文章写的时候任然有选择生成篇数",
+      "description": "生成单篇文章任然后选择生成篇数",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-19-1796959980158-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-18",
       "date": "2026-12-11",
       "assignee": "余洪",
