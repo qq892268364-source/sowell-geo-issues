@@ -390,6 +390,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-28",
+      "date": "2026-12-11",
+      "assignee": "余洪",
+      "planDate": "2026-12-12 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "文章链接跟发布后的链接不是同一个链接",
+      "description": "文章链接跟发布后的链接不是同一个链接",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-28-1796973818121-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-27",
       "date": "2026-12-11",
       "assignee": "余洪",
