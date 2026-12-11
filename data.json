@@ -271,6 +271,31 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-18",
+      "date": "2026-12-11",
+      "assignee": "余洪",
+      "planDate": "",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "系统产文章问题",
+      "description": "生产文章不管单篇还是多篇都很时长，批量生产更有问题，显示在执行，又显示各平台阻断，下面又显示已审批",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-18-1796959674242-1.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-sys-18-1796959674242-2.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-17",
       "date": "2026-12-11",
       "assignee": "余洪",
