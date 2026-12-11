@@ -2934,7 +2934,8 @@
           <label for="adminAccountInput">登录账号</label>
           <select id="adminAccountInput" onchange="onAuthUserChange()">
             <option value="">请选择账号</option>
-            <option value="石子平">石子平 · 管理员（全部板块可标注）</option>
+            <option value="石子平">石子平 · 管理员（全部板块 + 录入/删除）</option>
+            <option value="周启兵">周启兵 · 全域操作（全部板块 + 录入/删除）</option>
             <option value="余洪">余洪 · 执行人（仅 GEO 系统问题）</option>
             <option value="周游">周游 · 执行人（仅写文章问题）</option>
           </select>
@@ -2956,6 +2957,10 @@
             给执行人设置访问口令（令牌加密后写入线上，页面与仓库里都看不到明文；留空表示不修改该人）
           </div>
           <div class="field-grid">
+            <div class="field">
+              <label for="passZhouqb">周启兵 的口令（全域）</label>
+              <input type="text" id="passZhouqb" placeholder="至少 10 位，如 qibing2026geo" />
+            </div>
             <div class="field">
               <label for="passYu">余洪 的口令</label>
               <input type="text" id="passYu" placeholder="至少 10 位，如 hong2026geo" />
@@ -4541,9 +4546,10 @@
     const ADMIN_AUTH_KEY = "sowell_geo_admin_v1";
     // 权限白名单：admin 全板块；article 仅写文章问题；system 仅 GEO 系统问题
     const AUTH_USERS = {
-      "石子平": { role: "admin", label: "管理员 · 全部板块可标注" },
-      "余洪": { role: "system", label: "执行人 · 仅可标注 GEO 系统问题" },
-      "周游": { role: "article", label: "执行人 · 仅可标注写文章问题" }
+      "石子平": { role: "admin", pass: false, label: "管理员 · 全部板块 + 录入/删除/验收" },
+      "周启兵": { role: "admin", pass: true, label: "全域操作 · 全部板块 + 录入/删除/验收" },
+      "余洪": { role: "system", pass: true, label: "执行人 · 仅可标注 GEO 系统问题" },
+      "周游": { role: "article", pass: true, label: "执行人 · 仅可标注写文章问题" }
     };
     let pendingUploads = [];
 
@@ -4742,7 +4748,7 @@
       const tokenWrap = document.getElementById("tokenFieldWrap");
       const passField = document.getElementById("authPassField");
       const btn = document.getElementById("adminLoginBtn");
-      const isAdminUser = profile ? profile.role === "admin" : true;
+      const isAdminUser = profile ? profile.pass !== true : true;
       if (tip) {
         if (profile) {
           tip.textContent = "当前账号权限：" + profile.label + (isAdminUser ? "" : "（使用口令登录，无需 GitHub 密钥）");
@@ -4793,7 +4799,7 @@
         return;
       }
       const btn = document.getElementById("adminLoginBtn");
-      const usePass = profile.role !== "admin";
+      const usePass = profile.pass === true;
       btn.disabled = true;
       btn.textContent = "验证中…";
       try {
@@ -4899,10 +4905,11 @@
     async function savePassSetup() {
       const auth = getAdminAuth();
       if (!auth || auth.role !== "admin") { showToast("仅管理员可设置执行人口令"); return; }
+      const qb = document.getElementById("passZhouqb").value.trim();
       const yu = document.getElementById("passYu").value.trim();
       const zhou = document.getElementById("passZhou").value.trim();
-      if (!yu && !zhou) { showToast("请至少填写一个人的口令"); return; }
-      if ((yu && yu.length < 10) || (zhou && zhou.length < 10)) {
+      if (!yu && !zhou && !qb) { showToast("请至少填写一个人的口令"); return; }
+      if ((qb && qb.length < 10) || (yu && yu.length < 10) || (zhou && zhou.length < 10)) {
         showToast("口令请至少 10 位（建议字母+数字+符号混合），否则密文可能被猜到");
         return;
       }
@@ -4918,10 +4925,12 @@
           const i = entries.findIndex(e => e.user === user);
           if (i >= 0) entries[i] = rec; else entries.push(rec);
         };
+        await upsert("周启兵", qb);
         await upsert("余洪", yu);
         await upsert("周游", zhou);
         const body = { updatedAt: new Date().toISOString(), note: "口令加密存放，仅本人可解密", entries };
         await ghPutFile(AUTH_KEY_PATH, utf8ToBase64(JSON.stringify(body, null, 2)), "石子平更新执行人口令");
+        document.getElementById("passZhouqb").value = "";
         document.getElementById("passYu").value = "";
         document.getElementById("passZhou").value = "";
         const names = entries.map(e => e.user).join("、");
