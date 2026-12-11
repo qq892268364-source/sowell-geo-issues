@@ -2,6 +2,27 @@
   "lastUpdated": "2026-12-11",
   "articleIssues": [
     {
+      "id": "ART-20",
+      "date": "2026-12-11",
+      "assignee": "余洪",
+      "planDate": "2026-12-12 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "文章生成的主题  跟文章实际生成的标题不一样，生成后的内容很不科学",
+      "description": "文章生成的主题 跟文章实际生成的标题不一样  生成后的内容很不科学",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-art-20-1796977804513-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "ART-19",
       "date": "2026-12-11",
       "assignee": "周游",
@@ -186,22 +207,6 @@
       "verifyResult": ""
     },
     {
-      "id": "ART-10",
-      "date": "2026-12-08",
-      "assignee": "周游",
-      "planDate": "",
-      "actualDate": "",
-      "verifier": "",
-      "verifyDate": "",
-      "status": "unresolved",
-      "title": "黄金游轮文章问题",
-      "description": ".黄金游轮昨天通过系统，知乎平台发文，文章被删除，账号被警告了，需要排查是文章结构的问题还是通过系统发布这一操作的问题？",
-      "articleUrl": "",
-      "images": [],
-      "solution": "",
-      "techNote": ""
-    },
-    {
       "id": "ART-11",
       "date": "2026-12-08",
       "assignee": "周游",
@@ -224,42 +229,101 @@
       "verifyResult": ""
     },
     {
-      "id": "ART-01",
-      "date": "2026-12-07",
+      "id": "ART-10",
+      "date": "2026-12-08",
       "assignee": "周游",
-      "planDate": "2026-12-10",
-      "actualDate": "2026-12-09",
-      "verifier": "王涛",
-      "verifyDate": "2026-12-09 下午",
-      "status": "resolved",
-      "title": "文章生成时设置 2 张图，实际只生成 1 张图",
-      "description": "在文章生成配置中设置了生成 2 张配图，但最终生成的文章里只出现 1 张图片，配图数量与设置不符。",
+      "planDate": "",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "黄金游轮文章问题",
+      "description": ".黄金游轮昨天通过系统，知乎平台发文，文章被删除，账号被警告了，需要排查是文章结构的问题还是通过系统发布这一操作的问题？",
       "articleUrl": "",
       "images": [],
-      "solution": ""
+      "solution": "",
+      "techNote": ""
     },
     {
-      "id": "ART-02",
+      "id": "ART-09",
       "date": "2026-12-07",
       "assignee": "周游",
-      "planDate": "2026-12-09 下午",
-      "actualDate": "2026-12-09 下午",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-09 下午",
+      "planDate": "2026-12-10 下午",
+      "actualDate": "2026-12-10 下午",
+      "verifier": "",
+      "verifyDate": "",
       "status": "resolved",
-      "title": "生成前选择企业图，实际生成的却是 AI 图",
-      "description": "文章生成前已明确选择使用企业素材图（右侧 ARTICLE MEDIA 亦标注为「企业图片」），但实际生成插入正文的是 AI 图（如《黄金游轮老人三峡游：5问避坑速查清单》，项目 #19），未按企业真实素材生效。",
+      "title": "文章存在主观推断，不同文章对同一问题口径矛盾（推荐上水/下水冲突）",
+      "description": "生成的文章存在明显的主观推断且口径不统一：一篇文章中写「老人孩子更适合下水节奏」，另一篇文章却写「老人优先上水 5 天 4 晚」，导致同类内容自相矛盾。",
       "articleUrl": "",
       "images": [
         {
-          "src": "images/art-02-01.jpg",
-          "caption": "标注企业图片但实际为 AI 图"
+          "src": "images/art-10-01.jpg",
+          "caption": "对比图 1 · 推荐老人适合「下水」"
+        },
+        {
+          "src": "images/art-10-02.jpg",
+          "caption": "对比图 2 · 推荐老人优先「上水」"
         }
       ],
-      "solution": ""
+      "solution": "",
+      "verifyResult": ""
     },
     {
-      "id": "ART-03",
+      "id": "ART-08",
+      "date": "2026-12-07",
+      "assignee": "周游",
+      "planDate": "2026-12-10 下午",
+      "actualDate": "2026-12-10 下午",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "resolved",
+      "title": "把辅助信息当作主要信息来宣传（例如知识库中提到的「猴哥」）",
+      "description": "文章生成时未能区分主次重点，把知识库里仅作辅助提及的信息当成核心卖点/主要信息大篇幅宣传，例如知识库中提到的「猴哥」。",
+      "articleUrl": "",
+      "images": [],
+      "solution": "",
+      "verifyResult": ""
+    },
+    {
+      "id": "ART-07",
+      "date": "2026-12-07",
+      "assignee": "周游",
+      "planDate": "2026-12-10 下午",
+      "actualDate": "2026-12-10 下午",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "resolved",
+      "title": "对文章提出修改建议后，原版本文章仍存在未被覆盖",
+      "description": "对已生成文章的内容提出修改建议并重新生成后，原版本的文章依然保留在列表中，没有被新版本覆盖替换。",
+      "articleUrl": "",
+      "images": [],
+      "solution": "",
+      "verifyResult": ""
+    },
+    {
+      "id": "ART-06",
+      "date": "2026-12-07",
+      "assignee": "周游",
+      "planDate": "2026-12-10 下午",
+      "actualDate": "2026-12-10 下午",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "resolved",
+      "title": "文章中多次出现「现有事实」「现有资料显示」「根据知识库资料」等内部表述",
+      "description": "生成文章的正文里反复出现「现有事实」、「现有资料显示」、「根据知识库资料」、「可信事实没有提供/没有给出」等明显带有内部检索与核查痕迹的生硬措辞，影响正常阅读体验。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/art-06-01.jpg",
+          "caption": "内部核查口径外露"
+        }
+      ],
+      "solution": "",
+      "verifyResult": ""
+    },
+    {
+      "id": "ART-05",
       "date": "2026-12-07",
       "assignee": "周游",
       "planDate": "2026-12-10 上午",
@@ -267,8 +331,8 @@
       "verifier": "",
       "verifyDate": "",
       "status": "resolved",
-      "title": "FAQ 和事实卡已有的价格与退改规则，所有文章均未正确提及",
-      "description": "知识库的 FAQ 和事实卡中已经明确录入了价格和退改规则，但生成的所有文章均未能正确引用和提及这些关键信息。",
+      "title": "文章中出现反常的错误描述（行业级旅游景区、长江系列等）",
+      "description": "生成的文章正文中出现不符合常识与事实的反常错误描述，例如「行业级旅游景区」、「长江系列」等。",
       "articleUrl": "",
       "images": [],
       "solution": "",
@@ -315,7 +379,7 @@
       "verifyResult": "rejected"
     },
     {
-      "id": "ART-05",
+      "id": "ART-03",
       "date": "2026-12-07",
       "assignee": "周游",
       "planDate": "2026-12-10 上午",
@@ -323,90 +387,47 @@
       "verifier": "",
       "verifyDate": "",
       "status": "resolved",
-      "title": "文章中出现反常的错误描述（行业级旅游景区、长江系列等）",
-      "description": "生成的文章正文中出现不符合常识与事实的反常错误描述，例如「行业级旅游景区」、「长江系列」等。",
+      "title": "FAQ 和事实卡已有的价格与退改规则，所有文章均未正确提及",
+      "description": "知识库的 FAQ 和事实卡中已经明确录入了价格和退改规则，但生成的所有文章均未能正确引用和提及这些关键信息。",
       "articleUrl": "",
       "images": [],
       "solution": "",
       "verifyResult": ""
     },
     {
-      "id": "ART-06",
+      "id": "ART-02",
       "date": "2026-12-07",
       "assignee": "周游",
-      "planDate": "2026-12-10 下午",
-      "actualDate": "2026-12-10 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "planDate": "2026-12-09 下午",
+      "actualDate": "2026-12-09 下午",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-09 下午",
       "status": "resolved",
-      "title": "文章中多次出现「现有事实」「现有资料显示」「根据知识库资料」等内部表述",
-      "description": "生成文章的正文里反复出现「现有事实」、「现有资料显示」、「根据知识库资料」、「可信事实没有提供/没有给出」等明显带有内部检索与核查痕迹的生硬措辞，影响正常阅读体验。",
+      "title": "生成前选择企业图，实际生成的却是 AI 图",
+      "description": "文章生成前已明确选择使用企业素材图（右侧 ARTICLE MEDIA 亦标注为「企业图片」），但实际生成插入正文的是 AI 图（如《黄金游轮老人三峡游：5问避坑速查清单》，项目 #19），未按企业真实素材生效。",
       "articleUrl": "",
       "images": [
         {
-          "src": "images/art-06-01.jpg",
-          "caption": "内部核查口径外露"
+          "src": "images/art-02-01.jpg",
+          "caption": "标注企业图片但实际为 AI 图"
         }
       ],
-      "solution": "",
-      "verifyResult": ""
+      "solution": ""
     },
     {
-      "id": "ART-07",
+      "id": "ART-01",
       "date": "2026-12-07",
       "assignee": "周游",
-      "planDate": "2026-12-10 下午",
-      "actualDate": "2026-12-10 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "planDate": "2026-12-10",
+      "actualDate": "2026-12-09",
+      "verifier": "王涛",
+      "verifyDate": "2026-12-09 下午",
       "status": "resolved",
-      "title": "对文章提出修改建议后，原版本文章仍存在未被覆盖",
-      "description": "对已生成文章的内容提出修改建议并重新生成后，原版本的文章依然保留在列表中，没有被新版本覆盖替换。",
+      "title": "文章生成时设置 2 张图，实际只生成 1 张图",
+      "description": "在文章生成配置中设置了生成 2 张配图，但最终生成的文章里只出现 1 张图片，配图数量与设置不符。",
       "articleUrl": "",
       "images": [],
-      "solution": "",
-      "verifyResult": ""
-    },
-    {
-      "id": "ART-08",
-      "date": "2026-12-07",
-      "assignee": "周游",
-      "planDate": "2026-12-10 下午",
-      "actualDate": "2026-12-10 下午",
-      "verifier": "",
-      "verifyDate": "",
-      "status": "resolved",
-      "title": "把辅助信息当作主要信息来宣传（例如知识库中提到的「猴哥」）",
-      "description": "文章生成时未能区分主次重点，把知识库里仅作辅助提及的信息当成核心卖点/主要信息大篇幅宣传，例如知识库中提到的「猴哥」。",
-      "articleUrl": "",
-      "images": [],
-      "solution": "",
-      "verifyResult": ""
-    },
-    {
-      "id": "ART-09",
-      "date": "2026-12-07",
-      "assignee": "周游",
-      "planDate": "2026-12-10 下午",
-      "actualDate": "2026-12-10 下午",
-      "verifier": "",
-      "verifyDate": "",
-      "status": "resolved",
-      "title": "文章存在主观推断，不同文章对同一问题口径矛盾（推荐上水/下水冲突）",
-      "description": "生成的文章存在明显的主观推断且口径不统一：一篇文章中写「老人孩子更适合下水节奏」，另一篇文章却写「老人优先上水 5 天 4 晚」，导致同类内容自相矛盾。",
-      "articleUrl": "",
-      "images": [
-        {
-          "src": "images/art-10-01.jpg",
-          "caption": "对比图 1 · 推荐老人适合「下水」"
-        },
-        {
-          "src": "images/art-10-02.jpg",
-          "caption": "对比图 2 · 推荐老人优先「上水」"
-        }
-      ],
-      "solution": "",
-      "verifyResult": ""
+      "solution": ""
     }
   ],
   "systemIssues": [
@@ -636,27 +657,6 @@
       "images": [
         {
           "src": "images/up-sys-22-1796968749773-1.png",
-          "caption": "问题截图"
-        }
-      ],
-      "solution": "",
-      "techNote": ""
-    },
-    {
-      "id": "SYS-21",
-      "date": "2026-12-11",
-      "assignee": "余洪",
-      "planDate": "2026-12-12 下午",
-      "actualDate": "",
-      "verifier": "",
-      "verifyDate": "",
-      "status": "unresolved",
-      "title": "文章生成的主题  跟文章实际生成的标题不一样，生成后的内容很不科学",
-      "description": "文章生成的主题 跟文章实际生成的标题不一样  生成后的内容很不科学",
-      "articleUrl": "",
-      "images": [
-        {
-          "src": "images/up-sys-21-1796968545126-1.png",
           "caption": "问题截图"
         }
       ],
