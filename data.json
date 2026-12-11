@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-11",
   "articleIssues": [
     {
       "id": "ART-14",
@@ -270,6 +270,27 @@
     }
   ],
   "systemIssues": [
+    {
+      "id": "SYS-16",
+      "date": "2026-12-11",
+      "assignee": "余洪",
+      "planDate": "2026-12-12 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "智能生成探测题库问题与衍生词全0关联且问题不合理",
+      "description": "智能生成探测题库问题与衍生词全0关联且问题不合理",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-16-1796958214850-1.jpg",
+          "caption": "截图圈出来的展示"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
     {
       "id": "SYS-15",
       "date": "2026-12-10",
