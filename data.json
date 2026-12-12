@@ -719,11 +719,11 @@
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "",
-      "actualDate": "",
+      "actualDate": "2026-12-12 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
-      "title": "系统产文章问题",
+      "status": "resolved",
+      "title": "系统产文章问题（待测试）",
       "description": "生产文章不管单篇还是多篇都很时长，批量生产更有问题，显示在执行，又显示各平台阻断，下面又显示已审批",
       "articleUrl": "",
       "images": [
@@ -737,7 +737,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-17",
