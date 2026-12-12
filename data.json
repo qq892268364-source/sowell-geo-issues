@@ -147,10 +147,10 @@
       "date": "2026-12-10",
       "assignee": "周游",
       "planDate": "",
-      "actualDate": "",
+      "actualDate": "2026-12-11 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "盛业检测",
       "description": "小红书文章中出现MD文档标识\n小红书的内容超长了，显示不全",
       "articleUrl": "",
@@ -165,7 +165,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-13",
