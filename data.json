@@ -233,16 +233,17 @@
       "date": "2026-12-08",
       "assignee": "周游",
       "planDate": "",
-      "actualDate": "",
+      "actualDate": "2026-12-11 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "黄金游轮文章问题",
       "description": ".黄金游轮昨天通过系统，知乎平台发文，文章被删除，账号被警告了，需要排查是文章结构的问题还是通过系统发布这一操作的问题？",
       "articleUrl": "",
       "images": [],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-09",
