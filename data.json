@@ -626,10 +626,10 @@
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-12 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "同一时间出现了两条记录，两篇文章内容一致",
       "description": "同一时间出现了两条记录，两篇文章内容一致",
       "articleUrl": "",
@@ -644,7 +644,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-22",
