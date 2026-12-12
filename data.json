@@ -48,10 +48,10 @@
       "date": "2026-12-11",
       "assignee": "周游",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-11 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "鼎辉国际文章出现游轮AI图。",
       "description": "鼎辉国际文章出现游轮AI图。",
       "articleUrl": "",
@@ -62,7 +62,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-17",
