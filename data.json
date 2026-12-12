@@ -27,10 +27,10 @@
       "date": "2026-12-11",
       "assignee": "周游",
       "planDate": "",
-      "actualDate": "",
+      "actualDate": "2026-12-11 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "黄金游轮",
       "description": "这些信息都在FAQ中出现了的，结果合规检查的时候说没有信息来源。",
       "articleUrl": "",
@@ -41,7 +41,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-18",
