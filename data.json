@@ -436,11 +436,11 @@
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "",
-      "actualDate": "",
+      "actualDate": "2026-12-12 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
-      "title": "批量生产文章不能生产出来",
+      "status": "resolved",
+      "title": "批量生产文章不能生产出来（待充值后测试）",
       "description": "批量生产文章不能生产出来",
       "articleUrl": "",
       "images": [
@@ -450,7 +450,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-30",
