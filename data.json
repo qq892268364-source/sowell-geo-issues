@@ -533,10 +533,10 @@
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-12 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "AI配图删除后，质检通过后，配图又出来了。",
       "description": "AI配图删除后，质检通过后，配图又出来了。",
       "articleUrl": "",
@@ -551,7 +551,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-26",
