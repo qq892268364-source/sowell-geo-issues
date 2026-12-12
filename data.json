@@ -27,10 +27,10 @@
       "date": "2026-12-11",
       "assignee": "周游",
       "planDate": "",
-      "actualDate": "2026-12-11 下午",
+      "actualDate": "",
       "verifier": "",
       "verifyDate": "",
-      "status": "resolved",
+      "status": "unresolved",
       "title": "黄金游轮",
       "description": "这些信息都在FAQ中出现了的，结果合规检查的时候说没有信息来源。",
       "articleUrl": "",
@@ -41,18 +41,17 @@
         }
       ],
       "solution": "",
-      "techNote": "",
-      "verifyResult": ""
+      "techNote": ""
     },
     {
       "id": "ART-18",
       "date": "2026-12-11",
       "assignee": "周游",
       "planDate": "2026-12-12 下午",
-      "actualDate": "2026-12-11 下午",
+      "actualDate": "",
       "verifier": "",
       "verifyDate": "",
-      "status": "resolved",
+      "status": "unresolved",
       "title": "鼎辉国际文章出现游轮AI图。",
       "description": "鼎辉国际文章出现游轮AI图。",
       "articleUrl": "",
@@ -63,18 +62,17 @@
         }
       ],
       "solution": "",
-      "techNote": "",
-      "verifyResult": ""
+      "techNote": ""
     },
     {
       "id": "ART-17",
       "date": "2026-12-11",
       "assignee": "周游",
       "planDate": "2026-12-12 下午",
-      "actualDate": "2026-12-11 下午",
+      "actualDate": "",
       "verifier": "",
       "verifyDate": "",
-      "status": "resolved",
+      "status": "unresolved",
       "title": "小红书文章能发布出去但是机构及内容有问题",
       "description": "内容不对   文章中还有#和*** 排版布局有问题",
       "articleUrl": "",
@@ -89,18 +87,17 @@
         }
       ],
       "solution": "",
-      "techNote": "",
-      "verifyResult": ""
+      "techNote": ""
     },
     {
       "id": "ART-16",
       "date": "2026-12-11",
       "assignee": "周游",
       "planDate": "2026-12-12 下午",
-      "actualDate": "2026-12-11 下午",
+      "actualDate": "",
       "verifier": "",
       "verifyDate": "",
-      "status": "resolved",
+      "status": "unresolved",
       "title": "大禾袁术AI配图",
       "description": "大禾袁术AI配图不出现龙门浩，出现的是洪崖洞",
       "articleUrl": "",
@@ -111,8 +108,7 @@
         }
       ],
       "solution": "",
-      "techNote": "",
-      "verifyResult": ""
+      "techNote": ""
     },
     {
       "id": "ART-15",
@@ -151,10 +147,10 @@
       "date": "2026-12-10",
       "assignee": "周游",
       "planDate": "",
-      "actualDate": "2026-12-11 下午",
+      "actualDate": "",
       "verifier": "",
       "verifyDate": "",
-      "status": "resolved",
+      "status": "unresolved",
       "title": "盛业检测",
       "description": "小红书文章中出现MD文档标识\n小红书的内容超长了，显示不全",
       "articleUrl": "",
@@ -169,8 +165,7 @@
         }
       ],
       "solution": "",
-      "techNote": "",
-      "verifyResult": ""
+      "techNote": ""
     },
     {
       "id": "ART-13",
@@ -238,17 +233,16 @@
       "date": "2026-12-08",
       "assignee": "周游",
       "planDate": "",
-      "actualDate": "2026-12-11 下午",
+      "actualDate": "",
       "verifier": "",
       "verifyDate": "",
-      "status": "resolved",
+      "status": "unresolved",
       "title": "黄金游轮文章问题",
       "description": ".黄金游轮昨天通过系统，知乎平台发文，文章被删除，账号被警告了，需要排查是文章结构的问题还是通过系统发布这一操作的问题？",
       "articleUrl": "",
       "images": [],
       "solution": "",
-      "techNote": "",
-      "verifyResult": ""
+      "techNote": ""
     },
     {
       "id": "ART-09",
@@ -463,10 +457,10 @@
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "",
-      "actualDate": "",
+      "actualDate": "2026-12-12 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "这里的文章都是生成待审核，为什么前面几条有蓝色底下面一条没有，一样的平台一样的待审核  出现两种颜色",
       "description": "这里的文章都是生成待审核，为什么前面几条有蓝色底下面一条没有，一样的平台一样的待审核  出现两种颜色",
       "articleUrl": "",
