@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-12",
+  "lastUpdated": "2026-12-13",
   "articleIssues": [
     {
       "id": "ART-20",
@@ -877,12 +877,12 @@
     {
       "id": "SYS-11",
       "date": "2026-12-10",
-      "assignee": "余洪",
+      "assignee": "周游",
       "planDate": "",
-      "actualDate": "",
+      "actualDate": "2026-12-13 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "文章生产",
       "description": "冻结分发的没有这么多实际文章可发 生产中的也没有9篇文章 待人工审核的页面点进去页面对不上",
       "articleUrl": "",
@@ -893,7 +893,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-10",
