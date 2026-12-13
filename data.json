@@ -27,7 +27,7 @@
       "date": "2026-12-11",
       "assignee": "周游",
       "planDate": "",
-      "actualDate": "",
+      "actualDate": "2026-12-12 下午",
       "verifier": "",
       "verifyDate": "",
       "status": "unresolved",
@@ -41,7 +41,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-18",
