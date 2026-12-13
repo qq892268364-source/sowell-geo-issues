@@ -743,12 +743,12 @@
     {
       "id": "SYS-17",
       "date": "2026-12-11",
-      "assignee": "余洪",
+      "assignee": "周游",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-13 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "生成文章根据AI提示的修改后只需要在原稿上修改生成，不需要单独在生成了",
       "description": "生成文章根据AI提示的修改后只需要在原稿上修改生成，不需要单独在生成了",
       "articleUrl": "",
@@ -763,7 +763,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-16",
