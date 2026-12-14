@@ -645,12 +645,12 @@
     {
       "id": "SYS-25",
       "date": "2026-12-11",
-      "assignee": "余洪",
+      "assignee": "周启彬",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-14 下午",
-      "status": "unresolved",
+      "actualDate": "2026-12-14 下午",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "resolved",
       "title": "删除衍生词",
       "description": "删除衍生词  删除有问题",
       "articleUrl": "",
@@ -662,7 +662,7 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "rejected",
+      "verifyResult": "",
       "retestHistory": [
         {
           "round": 1,
