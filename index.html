@@ -2936,6 +2936,8 @@
             <option value="">请选择账号</option>
             <option value="石子平">石子平 · 管理员（全部板块 + 录入/删除）</option>
             <option value="周启兵">周启兵 · 全域操作（全部板块 + 录入/删除）</option>
+            <option value="王涛">王涛 · 全域操作（全部板块 + 录入/删除）</option>
+            <option value="罗辉">罗辉 · 全域操作（全部板块 + 录入/删除）</option>
             <option value="余洪">余洪 · 执行人（仅 GEO 系统问题）</option>
             <option value="周游">周游 · 执行人（仅写文章问题）</option>
           </select>
@@ -2956,20 +2958,7 @@
           <div class="gh-guide" style="margin-bottom:10px;">
             给执行人设置访问口令（令牌加密后写入线上，页面与仓库里都看不到明文；留空表示不修改该人）
           </div>
-          <div class="field-grid">
-            <div class="field">
-              <label for="passZhouqb">周启兵 的口令（全域）</label>
-              <input type="text" id="passZhouqb" placeholder="至少 10 位，如 qibing2026geo" />
-            </div>
-            <div class="field">
-              <label for="passYu">余洪 的口令</label>
-              <input type="text" id="passYu" placeholder="至少 10 位，如 hong2026geo" />
-            </div>
-            <div class="field">
-              <label for="passZhou">周游 的口令</label>
-              <input type="text" id="passZhou" placeholder="至少 10 位，如 zhou2026geo" />
-            </div>
-          </div>
+          <div class="field-grid" id="passSetupFields"></div>
           <button type="button" class="btn-secondary" onclick="savePassSetup()" style="width:100%;margin-top:8px;">加密并写入线上</button>
           <p id="passSetupState" style="font-size:12px;color:var(--text-3,#888);margin:8px 0 0;"></p>
         </div>
@@ -4548,6 +4537,8 @@
     const AUTH_USERS = {
       "石子平": { role: "admin", pass: false, label: "管理员 · 全部板块 + 录入/删除/验收" },
       "周启兵": { role: "admin", pass: true, label: "全域操作 · 全部板块 + 录入/删除/验收" },
+      "王涛": { role: "admin", pass: true, label: "全域操作 · 全部板块 + 录入/删除/验收" },
+      "罗辉": { role: "admin", pass: true, label: "全域操作 · 全部板块 + 录入/删除/验收" },
       "余洪": { role: "system", pass: true, label: "执行人 · 仅可标注 GEO 系统问题" },
       "周游": { role: "article", pass: true, label: "执行人 · 仅可标注写文章问题" }
     };
@@ -4725,7 +4716,10 @@
       document.getElementById("logoutBtn").style.display = auth ? "inline-block" : "none";
       const setupBox = document.getElementById("passSetupBox");
       if (setupBox) setupBox.style.display = (auth && auth.role === "admin") ? "block" : "none";
-      if (setupBox && auth && auth.role === "admin") refreshPassSetupState();
+      if (setupBox && auth && auth.role === "admin") {
+        renderPassSetupFields();
+        refreshPassSetupState();
+      }
       onAuthUserChange();
       document.getElementById("adminModal").classList.add("open");
       document.body.style.overflow = "hidden";
@@ -4902,15 +4896,32 @@
       }
     }
 
+    function renderPassSetupFields() {
+      const box = document.getElementById("passSetupFields");
+      if (!box) return;
+      const users = Object.keys(AUTH_USERS).filter(u => AUTH_USERS[u].pass === true);
+      box.innerHTML = users.map(u => {
+        const isGlobal = AUTH_USERS[u].role === "admin";
+        return `
+          <div class="field">
+            <label>${esc(u)} 的口令${isGlobal ? "（全域）" : ""}</label>
+            <input type="text" data-pass-user="${esc(u)}" placeholder="至少 10 位，如 ${esc(u)}2026geo" />
+          </div>
+        `;
+      }).join("");
+    }
+
     async function savePassSetup() {
       const auth = getAdminAuth();
       if (!auth || auth.role !== "admin") { showToast("仅管理员可设置执行人口令"); return; }
-      const qb = document.getElementById("passZhouqb").value.trim();
-      const yu = document.getElementById("passYu").value.trim();
-      const zhou = document.getElementById("passZhou").value.trim();
-      if (!yu && !zhou && !qb) { showToast("请至少填写一个人的口令"); return; }
-      if ((qb && qb.length < 10) || (yu && yu.length < 10) || (zhou && zhou.length < 10)) {
-        showToast("口令请至少 10 位（建议字母+数字+符号混合），否则密文可能被猜到");
+      const inputs = Array.from(document.querySelectorAll("#passSetupFields input[data-pass-user]"));
+      const pairs = inputs
+        .map(el => ({ user: el.dataset.passUser, pass: el.value.trim(), el }))
+        .filter(x => x.pass);
+      if (!pairs.length) { showToast("请至少填写一个人的口令"); return; }
+      const tooShort = pairs.find(x => x.pass.length < 10);
+      if (tooShort) {
+        showToast(`${tooShort.user} 的口令请至少 10 位（建议字母+数字+符号混合）`);
         return;
       }
       const stateEl = document.getElementById("passSetupState");
@@ -4918,24 +4929,19 @@
         stateEl.textContent = "加密并写入线上…";
         const store = (await loadPassEntries()) || { entries: [] };
         const entries = Array.isArray(store.entries) ? store.entries.slice() : [];
-        const upsert = async (user, pass) => {
-          if (!pass) return;
-          const enc = await encryptTokenWithPass(auth.token, pass);
-          const rec = Object.assign({ user, updatedAt: getTodayStr() }, enc);
-          const i = entries.findIndex(e => e.user === user);
+        for (const item of pairs) {
+          stateEl.textContent = `加密中：${item.user}…`;
+          const enc = await encryptTokenWithPass(auth.token, item.pass);
+          const rec = Object.assign({ user: item.user, updatedAt: getTodayStr() }, enc);
+          const i = entries.findIndex(e => e.user === item.user);
           if (i >= 0) entries[i] = rec; else entries.push(rec);
-        };
-        await upsert("周启兵", qb);
-        await upsert("余洪", yu);
-        await upsert("周游", zhou);
+        }
         const body = { updatedAt: new Date().toISOString(), note: "口令加密存放，仅本人可解密", entries };
-        await ghPutFile(AUTH_KEY_PATH, utf8ToBase64(JSON.stringify(body, null, 2)), "石子平更新执行人口令");
-        document.getElementById("passZhouqb").value = "";
-        document.getElementById("passYu").value = "";
-        document.getElementById("passZhou").value = "";
+        await ghPutFile(AUTH_KEY_PATH, utf8ToBase64(JSON.stringify(body, null, 2)), `石子平更新口令（${pairs.map(p => p.user).join("、")}）`);
+        pairs.forEach(x => { x.el.value = ""; });
         const names = entries.map(e => e.user).join("、");
         stateEl.textContent = `已写入线上（已设置：${names}）。约 10 秒后生效，可让本人试登录。`;
-        showToast("口令已加密写入线上，约 10 秒生效");
+        showToast(`已为 ${pairs.map(p => p.user).join("、")} 设置口令，约 10 秒生效`);
       } catch (err) {
         stateEl.textContent = "保存失败：" + (err.message || "请检查网络或重新登录");
         showToast(err.message || "保存失败");
