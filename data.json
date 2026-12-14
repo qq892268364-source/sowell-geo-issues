@@ -720,10 +720,10 @@
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
-      "actualDate": "2026-12-14 下午",
-      "verifier": "",
-      "verifyDate": "",
-      "status": "resolved",
+      "actualDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-14 下午",
+      "status": "unresolved",
       "title": "单篇文章写的时候仍然有选择生成篇数",
       "description": "生成单篇文章任然后选择生成篇数，要不写死为1，要么直接去掉这个空",
       "articleUrl": "",
@@ -735,7 +735,22 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "rejected",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "rejected",
+          "verifier": "石子平",
+          "date": "2026-12-14 下午",
+          "note": "仍然可以选择篇数，要不就写死为1，要不就去掉这个空",
+          "images": [
+            {
+              "src": "images/rt-sys-19-1797231665732-1.png",
+              "caption": ""
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "SYS-18",
