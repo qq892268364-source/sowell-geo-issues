@@ -7,15 +7,15 @@
       "assignee": "周游",
       "planDate": "2026-12-15 下午",
       "actualDate": "",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "王涛",
+      "verifyDate": "2026-12-14 下午",
       "status": "unresolved",
-      "title": "文章标题与文章内容不相符合；如标题是销量第一、原料真实；内容是坚果吐司，厚切，坚果是否整颗等；多篇标题生产文章，问题相似。",
-      "description": "文章标题与文章内容不相符合；如标题是销量第一、原料真实；内容是坚果吐司，厚切，坚果是否整颗等；多篇标题生产文章，问题相似。",
+      "title": "AI监测问题出错",
+      "description": "AI监测问题出错，问题对不上",
       "articleUrl": "",
       "images": [
         {
-          "src": "images/up-art-21-1797238658154-1.png",
+          "src": "images/up-art-21-1797238724352-1.png",
           "caption": "问题截图"
         }
       ],
