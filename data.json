@@ -804,12 +804,12 @@
     {
       "id": "SYS-19",
       "date": "2026-12-11",
-      "assignee": "余洪",
+      "assignee": "周启彬",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-14 下午",
-      "status": "unresolved",
+      "actualDate": "2026-12-14 下午",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "resolved",
       "title": "单篇文章写的时候仍然有选择生成篇数",
       "description": "生成单篇文章任然后选择生成篇数，要不写死为1，要么直接去掉这个空",
       "articleUrl": "",
@@ -821,7 +821,7 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "rejected",
+      "verifyResult": "",
       "retestHistory": [
         {
           "round": 1,
