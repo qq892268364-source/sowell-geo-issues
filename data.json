@@ -2,6 +2,27 @@
   "lastUpdated": "2026-12-14",
   "articleIssues": [
     {
+      "id": "ART-21",
+      "date": "2026-12-14",
+      "assignee": "周游",
+      "planDate": "2026-12-15 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "文章标题与文章内容不相符合；如标题是销量第一、原料真实；内容是坚果吐司，厚切，坚果是否整颗等；多篇标题生产文章，问题相似。",
+      "description": "文章标题与文章内容不相符合；如标题是销量第一、原料真实；内容是坚果吐司，厚切，坚果是否整颗等；多篇标题生产文章，问题相似。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-art-21-1797238658154-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "ART-20",
       "date": "2026-12-11",
       "assignee": "余洪",
