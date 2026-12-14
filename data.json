@@ -732,10 +732,10 @@
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
-      "actualDate": "2026-12-11 下午",
-      "verifier": "",
-      "verifyDate": "",
-      "status": "resolved",
+      "actualDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-14 下午",
+      "status": "unresolved",
       "title": "文章列表弹框问题",
       "description": "已进入文章列表有有弹框，切换也有弹框",
       "articleUrl": "",
@@ -747,7 +747,22 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "rejected",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "rejected",
+          "verifier": "石子平",
+          "date": "2026-12-14 下午",
+          "note": "点击企业列表和GEO项目依然弹窗",
+          "images": [
+            {
+              "src": "images/rt-sys-22-1797241635435-1.png",
+              "caption": ""
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "SYS-20",
