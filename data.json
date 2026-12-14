@@ -4,12 +4,12 @@
     {
       "id": "ART-20",
       "date": "2026-12-11",
-      "assignee": "余洪",
+      "assignee": "周游",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-14 下午",
-      "status": "unresolved",
+      "actualDate": "2026-12-14 下午",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "resolved",
       "title": "文章生成的主题  跟文章实际生成的标题不一样，生成后的内容很不科学",
       "description": "文章生成的主题 跟文章实际生成的标题不一样  生成后的内容很不科学",
       "articleUrl": "",
@@ -21,22 +21,7 @@
       ],
       "solution": "",
       "techNote": "",
-      "retestHistory": [
-        {
-          "round": 1,
-          "result": "rejected",
-          "verifier": "石子平",
-          "date": "2026-12-14 下午",
-          "note": "单篇生成仍然可以选择多篇，要不就写死为1，要不就去掉这个空",
-          "images": [
-            {
-              "src": "images/rt-art-20-1797231580255-1.png",
-              "caption": ""
-            }
-          ]
-        }
-      ],
-      "verifyResult": "rejected"
+      "verifyResult": ""
     },
     {
       "id": "ART-19",
@@ -720,12 +705,12 @@
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-14 下午",
-      "status": "unresolved",
-      "title": "单篇文章写的时候仍然有选择生成篇数",
-      "description": "生成单篇文章任然后选择生成篇数，要不写死为1，要么直接去掉这个空",
+      "actualDate": "2026-12-11 下午",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "resolved",
+      "title": "单篇文章写的时候任然有选择生成篇数",
+      "description": "生成单篇文章任然后选择生成篇数",
       "articleUrl": "",
       "images": [
         {
@@ -735,22 +720,7 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "rejected",
-      "retestHistory": [
-        {
-          "round": 1,
-          "result": "rejected",
-          "verifier": "石子平",
-          "date": "2026-12-14 下午",
-          "note": "仍然可以选择篇数，要不就写死为1，要不就去掉这个空",
-          "images": [
-            {
-              "src": "images/rt-sys-19-1797231665732-1.png",
-              "caption": ""
-            }
-          ]
-        }
-      ]
+      "verifyResult": ""
     },
     {
       "id": "SYS-18",
@@ -1203,8 +1173,8 @@
       "assignee": "余洪",
       "planDate": "2026-12-09 下午",
       "actualDate": "2026-12-09 下午",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-14 下午",
+      "verifier": "",
+      "verifyDate": "",
       "status": "resolved",
       "title": "知识库上传资料切换企业时，出现其他企业的信息",
       "description": "在「知识与内容 → 知识库」上传资料并切换企业时，列表短暂串出其他企业的资料（并提示「品牌不属于所选企业」）；来回切换企业后该异常信息不再出现。",
@@ -1215,18 +1185,7 @@
           "caption": "切换企业串出其他企业资料"
         }
       ],
-      "techNote": "",
-      "retestHistory": [
-        {
-          "round": 1,
-          "result": "passed",
-          "verifier": "石子平",
-          "date": "2026-12-14 下午",
-          "note": "",
-          "images": []
-        }
-      ],
-      "verifyResult": "passed"
+      "techNote": ""
     }
   ]
 }
