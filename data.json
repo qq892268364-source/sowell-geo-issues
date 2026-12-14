@@ -7,8 +7,8 @@
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
       "actualDate": "",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-14 下午",
       "status": "unresolved",
       "title": "文章生成的主题  跟文章实际生成的标题不一样，生成后的内容很不科学",
       "description": "文章生成的主题 跟文章实际生成的标题不一样  生成后的内容很不科学",
@@ -20,7 +20,23 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "rejected",
+          "verifier": "石子平",
+          "date": "2026-12-14 下午",
+          "note": "单篇生成仍然可以选择多篇，要不就写死为1，要不就去掉这个空",
+          "images": [
+            {
+              "src": "images/rt-art-20-1797231580255-1.png",
+              "caption": ""
+            }
+          ]
+        }
+      ],
+      "verifyResult": "rejected"
     },
     {
       "id": "ART-19",
