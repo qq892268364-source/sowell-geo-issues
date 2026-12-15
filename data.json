@@ -29,7 +29,7 @@
       "planDate": "2026-12-12 下午",
       "actualDate": "2026-12-15 上午",
       "verifier": "石子平",
-      "verifyDate": "2026-12-14 下午",
+      "verifyDate": "2026-12-15 上午",
       "status": "resolved",
       "title": "文章生成的主题  跟文章实际生成的标题不一样，生成后的内容很不科学",
       "description": "文章生成的主题 跟文章实际生成的标题不一样  生成后的内容很不科学",
@@ -44,6 +44,14 @@
       "techNote": "",
       "retestHistory": [
         {
+          "round": 2,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-15 上午",
+          "note": "验收通过",
+          "images": []
+        },
+        {
           "round": 1,
           "result": "rejected",
           "verifier": "石子平",
@@ -57,7 +65,7 @@
           ]
         }
       ],
-      "verifyResult": "rejected"
+      "verifyResult": "passed"
     },
     {
       "id": "ART-19",
@@ -396,10 +404,10 @@
       "date": "2026-12-07",
       "assignee": "周游",
       "planDate": "2026-12-09 下午",
-      "actualDate": "2026-12-11 下午",
+      "actualDate": "",
       "verifier": "石子平",
       "verifyDate": "2026-12-11 下午",
-      "status": "resolved",
+      "status": "unresolved",
       "title": "文章内出现错码的制表符",
       "description": "生成的文章正文中出现未正确渲染的 Markdown 表格制表符源码（如 |---|---|），直接暴露在正文中影响阅读与排版。",
       "articleUrl": "",
