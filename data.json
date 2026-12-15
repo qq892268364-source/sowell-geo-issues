@@ -522,8 +522,8 @@
       "assignee": "余洪",
       "planDate": "",
       "actualDate": "2026-12-12 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-15 上午",
       "status": "resolved",
       "title": "这里的文章都是生成待审核，为什么前面几条有蓝色底下面一条没有，一样的平台一样的待审核  出现两种颜色",
       "description": "这里的文章都是生成待审核，为什么前面几条有蓝色底下面一条没有，一样的平台一样的待审核  出现两种颜色",
@@ -536,7 +536,17 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "passed",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-15 上午",
+          "note": "",
+          "images": []
+        }
+      ]
     },
     {
       "id": "SYS-29",
