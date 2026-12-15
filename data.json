@@ -2,6 +2,31 @@
   "lastUpdated": "2026-12-15",
   "articleIssues": [
     {
+      "id": "ART-28",
+      "date": "2026-12-15",
+      "assignee": "周游",
+      "planDate": "2026-12-16 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "黄金游轮文章",
+      "description": "黄金游轮老人突发急病，能临时靠岸送医吗？通篇内容都是在讲上水5天，下水4天，沿途不能保证肯定会停靠就医之类的；实际知识库没描述：游轮随时和沿岸各地医院及海事部门保持密切联系，若遇游客突发身体疾病，会立即请海事部门、急救医院协助，就近送医。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-art-28-1797315066695-1.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-art-28-1797315066695-2.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "ART-27",
       "date": "2026-12-15",
       "assignee": "周游",
