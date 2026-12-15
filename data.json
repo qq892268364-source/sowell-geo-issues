@@ -27,10 +27,10 @@
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-15 上午",
       "verifier": "石子平",
       "verifyDate": "2026-12-14 下午",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "文章生成的主题  跟文章实际生成的标题不一样，生成后的内容很不科学",
       "description": "文章生成的主题 跟文章实际生成的标题不一样  生成后的内容很不科学",
       "articleUrl": "",
@@ -522,8 +522,8 @@
       "assignee": "余洪",
       "planDate": "",
       "actualDate": "2026-12-12 下午",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-15 上午",
+      "verifier": "",
+      "verifyDate": "",
       "status": "resolved",
       "title": "这里的文章都是生成待审核，为什么前面几条有蓝色底下面一条没有，一样的平台一样的待审核  出现两种颜色",
       "description": "这里的文章都是生成待审核，为什么前面几条有蓝色底下面一条没有，一样的平台一样的待审核  出现两种颜色",
@@ -536,17 +536,7 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "passed",
-      "retestHistory": [
-        {
-          "round": 1,
-          "result": "passed",
-          "verifier": "石子平",
-          "date": "2026-12-15 上午",
-          "note": "",
-          "images": []
-        }
-      ]
+      "verifyResult": ""
     },
     {
       "id": "SYS-29",
@@ -655,12 +645,12 @@
     {
       "id": "SYS-25",
       "date": "2026-12-11",
-      "assignee": "余洪",
+      "assignee": "周启彬",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-14 下午",
-      "status": "unresolved",
+      "actualDate": "2026-12-14 下午",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "resolved",
       "title": "删除衍生词",
       "description": "删除衍生词  删除有问题",
       "articleUrl": "",
@@ -672,7 +662,7 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "rejected",
+      "verifyResult": "",
       "retestHistory": [
         {
           "round": 1,
@@ -740,12 +730,12 @@
     {
       "id": "SYS-22",
       "date": "2026-12-11",
-      "assignee": "余洪",
+      "assignee": "周启彬",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-14 下午",
-      "status": "unresolved",
+      "actualDate": "2026-12-14 下午",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "resolved",
       "title": "文章列表弹框问题",
       "description": "已进入文章列表有有弹框，切换也有弹框",
       "articleUrl": "",
@@ -757,7 +747,7 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "rejected",
+      "verifyResult": "",
       "retestHistory": [
         {
           "round": 1,
@@ -784,7 +774,7 @@
       "verifyDate": "2026-12-14 下午",
       "status": "unresolved",
       "title": "系统生产文章一直显示0%，完成后就到了审批到了66%",
-      "description": "系统生产文章一直显示0%，完成回就到了审批到了66%",
+      "description": "系统生产文章一直显示0%，完成回就到了审批到了66%\n\n备注： 这个合规没有通过所以显示66%   周启彬",
       "articleUrl": "",
       "images": [
         {
@@ -814,12 +804,12 @@
     {
       "id": "SYS-19",
       "date": "2026-12-11",
-      "assignee": "余洪",
+      "assignee": "周启彬",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-14 下午",
-      "status": "unresolved",
+      "actualDate": "2026-12-14 下午",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "resolved",
       "title": "单篇文章写的时候仍然有选择生成篇数",
       "description": "生成单篇文章任然后选择生成篇数，要不写死为1，要么直接去掉这个空",
       "articleUrl": "",
@@ -831,7 +821,7 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "rejected",
+      "verifyResult": "",
       "retestHistory": [
         {
           "round": 1,
@@ -1195,8 +1185,8 @@
       "assignee": "余洪",
       "planDate": "2026-12-09 下午",
       "actualDate": "2026-12-11 下午",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-15 上午",
+      "verifier": "",
+      "verifyDate": "",
       "status": "resolved",
       "title": "刚绑定的账号容易掉线，导致授权失败与分发失败",
       "description": "在「分发执行 → 账号管理 / 分发任务」中，刚完成绑定的平台账号（如 douyin，Playwright 浏览器路径）极易掉线并出现授权失败，导致分发任务执行失败（如活动 DC-20261207-7BC4F97A 发布/验证 0/0，状态显示失败）。",
@@ -1209,14 +1199,6 @@
       ],
       "techNote": "",
       "retestHistory": [
-        {
-          "round": 2,
-          "result": "passed",
-          "verifier": "石子平",
-          "date": "2026-12-15 上午",
-          "note": "",
-          "images": []
-        },
         {
           "round": 1,
           "result": "rejected",
@@ -1239,7 +1221,7 @@
           ]
         }
       ],
-      "verifyResult": "passed"
+      "verifyResult": ""
     },
     {
       "id": "SYS-04",
