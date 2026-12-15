@@ -864,8 +864,8 @@
       "assignee": "周启彬",
       "planDate": "2026-12-12 下午",
       "actualDate": "2026-12-14 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-15 上午",
       "status": "resolved",
       "title": "单篇文章写的时候仍然有选择生成篇数",
       "description": "生成单篇文章任然后选择生成篇数，要不写死为1，要么直接去掉这个空",
@@ -878,8 +878,16 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "",
+      "verifyResult": "passed",
       "retestHistory": [
+        {
+          "round": 2,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-15 上午",
+          "note": "",
+          "images": []
+        },
         {
           "round": 1,
           "result": "rejected",
