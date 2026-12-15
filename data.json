@@ -2,6 +2,39 @@
   "lastUpdated": "2026-12-15",
   "articleIssues": [
     {
+      "id": "ART-22",
+      "date": "2026-12-15",
+      "assignee": "周游",
+      "planDate": "2026-12-16 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "文章问题",
+      "description": "比如说这一篇文章，完全没有提到工厂相关的标准内容。\n比如这一篇，苹果茉莉吐司，出来了坚果是否整颗等内容，知识库没有坚果内容；\n第三，每一篇文章几乎都是以“收货破损变质怎么办”来做结尾",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-art-22-1797298863559-1.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-art-22-1797298863559-2.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-art-22-1797298863559-3.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-art-22-1797298863559-4.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "ART-21",
       "date": "2026-12-14",
       "assignee": "周游",
