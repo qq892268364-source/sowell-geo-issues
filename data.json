@@ -28,16 +28,17 @@
       "date": "2026-12-15",
       "assignee": "周游",
       "planDate": "2026-12-16 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-15 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "批量生产文章需要做个功能可以把标题主题表格一键导入 然后根据标题自动生成",
       "description": "批量生产文章需要做个功能可以把标题主题表格一键导入 然后根据标题自动生成 发现机会来的标题  与导入标题做个区分",
       "articleUrl": "",
       "images": [],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-21",
