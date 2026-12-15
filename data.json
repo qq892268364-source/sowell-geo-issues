@@ -2,6 +2,27 @@
   "lastUpdated": "2026-12-15",
   "articleIssues": [
     {
+      "id": "ART-25",
+      "date": "2026-12-15",
+      "assignee": "周游",
+      "planDate": "2026-12-16 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "盛业监测的文章，全部判违规，网易不显示。",
+      "description": "盛业监测的文章，全部判违规，网易不显示。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-art-25-1797304854104-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "ART-24",
       "date": "2026-12-15",
       "assignee": "周游",
