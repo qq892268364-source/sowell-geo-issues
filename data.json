@@ -918,8 +918,8 @@
       "assignee": "周启彬",
       "planDate": "2026-12-12 下午",
       "actualDate": "2026-12-14 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-15 下午",
       "status": "resolved",
       "title": "文章列表弹框问题",
       "description": "已进入文章列表有有弹框，切换也有弹框",
@@ -932,8 +932,16 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "",
+      "verifyResult": "passed",
       "retestHistory": [
+        {
+          "round": 2,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-15 下午",
+          "note": "",
+          "images": []
+        },
         {
           "round": 1,
           "result": "rejected",
