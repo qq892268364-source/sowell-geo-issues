@@ -928,10 +928,10 @@
       "date": "2026-12-11",
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-15 上午",
       "verifier": "石子平",
-      "verifyDate": "2026-12-14 下午",
-      "status": "unresolved",
+      "verifyDate": "2026-12-15 上午",
+      "status": "resolved",
       "title": "系统生产文章一直显示0%，完成后就到了审批到了66%",
       "description": "系统生产文章一直显示0%，完成回就到了审批到了66%\n\n备注： 这个合规没有通过所以显示66%   周启彬",
       "articleUrl": "",
@@ -943,8 +943,16 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "rejected",
+      "verifyResult": "passed",
       "retestHistory": [
+        {
+          "round": 2,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-15 上午",
+          "note": "",
+          "images": []
+        },
         {
           "round": 1,
           "result": "rejected",
