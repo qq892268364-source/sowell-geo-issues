@@ -2,52 +2,6 @@
   "lastUpdated": "2026-12-15",
   "articleIssues": [
     {
-      "id": "ART-27",
-      "date": "2026-12-15",
-      "assignee": "余洪",
-      "planDate": "2026-12-16 下午",
-      "actualDate": "",
-      "verifier": "",
-      "verifyDate": "",
-      "status": "unresolved",
-      "title": "黄金游轮",
-      "description": "他的质量检测中的问题，第一，儿童票费用说明；第二，退费规则；第三，第五天早上9点到朝天门码头；第四，黄金系列的相关设施，都是知识库中存在的，但是实际质量检查的时候，显示缺乏依据。",
-      "articleUrl": "",
-      "images": [
-        {
-          "src": "images/up-art-27-1797305003082-1.jpg",
-          "caption": "问题截图"
-        }
-      ],
-      "solution": "",
-      "techNote": ""
-    },
-    {
-      "id": "ART-26",
-      "date": "2026-12-15",
-      "assignee": "余洪",
-      "planDate": "2026-12-16 下午",
-      "actualDate": "",
-      "verifier": "",
-      "verifyDate": "",
-      "status": "unresolved",
-      "title": "第一，这个质量修复的展示密密麻麻的是不是可以调整优化一下；第二，这种事实库中有的，儿童票价信息，在这里也被判断成没有。同样的，另一篇文章中，退票费用也是在事实库中有的，文章质量判断的时候，识别成没有依据来源。",
-      "description": "第一，这个质量修复的展示密密麻麻的是不是可以调整优化一下；第二，这种事实库中有的，儿童票价信息，在这里也被判断成没有。同样的，另一篇文章中，退票费用也是在事实库中有的，文章质量判断的时候，识别成没有依据来源。",
-      "articleUrl": "",
-      "images": [
-        {
-          "src": "images/up-art-26-1797304892951-1.png",
-          "caption": "问题截图"
-        },
-        {
-          "src": "images/up-art-26-1797304892951-2.png",
-          "caption": "问题截图"
-        }
-      ],
-      "solution": "",
-      "techNote": ""
-    },
-    {
       "id": "ART-25",
       "date": "2026-12-15",
       "assignee": "周游",
@@ -69,31 +23,6 @@
       "techNote": ""
     },
     {
-      "id": "ART-24",
-      "date": "2026-12-15",
-      "assignee": "余洪",
-      "planDate": "2026-12-16 下午",
-      "actualDate": "",
-      "verifier": "",
-      "verifyDate": "",
-      "status": "unresolved",
-      "title": "第一，船票没有无损退费；第二，文章自己都知道退费规则是黄金游轮船票的，结果标题把规则写给了自费项目的退费上。总体来说，文章每一篇还是要我们人工审核和修改，这个工作量不小。",
-      "description": "第一，船票没有无损退费；第二，文章自己都知道退费规则是黄金游轮船票的，结果标题把规则写给了自费项目的退费上。总体来说，文章每一篇还是要我们人工审核和修改，这个工作量不小。",
-      "articleUrl": "",
-      "images": [
-        {
-          "src": "images/up-art-24-1797304803767-1.png",
-          "caption": "问题截图"
-        },
-        {
-          "src": "images/up-art-24-1797304803767-2.png",
-          "caption": "问题截图"
-        }
-      ],
-      "solution": "",
-      "techNote": ""
-    },
-    {
       "id": "ART-23",
       "date": "2026-12-15",
       "assignee": "周游",
@@ -106,39 +35,6 @@
       "description": "批量生产文章需要做个功能可以把标题主题表格一键导入 然后根据标题自动生成 发现机会来的标题  与导入标题做个区分",
       "articleUrl": "",
       "images": [],
-      "solution": "",
-      "techNote": ""
-    },
-    {
-      "id": "ART-22",
-      "date": "2026-12-15",
-      "assignee": "余洪",
-      "planDate": "2026-12-16 下午",
-      "actualDate": "",
-      "verifier": "",
-      "verifyDate": "",
-      "status": "unresolved",
-      "title": "文章问题",
-      "description": "比如说这一篇文章，完全没有提到工厂相关的标准内容。\n比如这一篇，苹果茉莉吐司，出来了坚果是否整颗等内容，知识库没有坚果内容；\n第三，每一篇文章几乎都是以“收货破损变质怎么办”来做结尾",
-      "articleUrl": "",
-      "images": [
-        {
-          "src": "images/up-art-22-1797298863559-1.png",
-          "caption": "问题截图"
-        },
-        {
-          "src": "images/up-art-22-1797298863559-2.png",
-          "caption": "问题截图"
-        },
-        {
-          "src": "images/up-art-22-1797298863559-3.png",
-          "caption": "问题截图"
-        },
-        {
-          "src": "images/up-art-22-1797298863559-4.png",
-          "caption": "问题截图"
-        }
-      ],
       "solution": "",
       "techNote": ""
     },
@@ -633,6 +529,110 @@
     }
   ],
   "systemIssues": [
+    {
+      "id": "SYS-35",
+      "date": "2026-12-15",
+      "assignee": "余洪",
+      "planDate": "2026-12-16 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "文章问题",
+      "description": "比如说这一篇文章，完全没有提到工厂相关的标准内容。\n比如这一篇，苹果茉莉吐司，出来了坚果是否整颗等内容，知识库没有坚果内容；\n第三，每一篇文章几乎都是以“收货破损变质怎么办”来做结尾",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-35-1797298863559-1.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-sys-35-1797298863559-2.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-sys-35-1797298863559-3.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-sys-35-1797298863559-4.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
+      "id": "SYS-34",
+      "date": "2026-12-15",
+      "assignee": "余洪",
+      "planDate": "2026-12-16 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "第一，船票没有无损退费；第二，文章自己都知道退费规则是黄金游轮船票的，结果标题把规则写给了自费项目的退费上。总体来说，文章每一篇还是要我们人工审核和修改，这个工作量不小。",
+      "description": "第一，船票没有无损退费；第二，文章自己都知道退费规则是黄金游轮船票的，结果标题把规则写给了自费项目的退费上。总体来说，文章每一篇还是要我们人工审核和修改，这个工作量不小。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-34-1797304803767-1.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-sys-34-1797304803767-2.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
+      "id": "SYS-33",
+      "date": "2026-12-15",
+      "assignee": "余洪",
+      "planDate": "2026-12-16 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "第一，这个质量修复的展示密密麻麻的是不是可以调整优化一下；第二，这种事实库中有的，儿童票价信息，在这里也被判断成没有。同样的，另一篇文章中，退票费用也是在事实库中有的，文章质量判断的时候，识别成没有依据来源。",
+      "description": "第一，这个质量修复的展示密密麻麻的是不是可以调整优化一下；第二，这种事实库中有的，儿童票价信息，在这里也被判断成没有。同样的，另一篇文章中，退票费用也是在事实库中有的，文章质量判断的时候，识别成没有依据来源。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-33-1797304892951-1.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-sys-33-1797304892951-2.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
+      "id": "SYS-32",
+      "date": "2026-12-15",
+      "assignee": "余洪",
+      "planDate": "2026-12-16 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "黄金游轮",
+      "description": "他的质量检测中的问题，第一，儿童票费用说明；第二，退费规则；第三，第五天早上9点到朝天门码头；第四，黄金系列的相关设施，都是知识库中存在的，但是实际质量检查的时候，显示缺乏依据。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-32-1797305003082-1.jpg",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
     {
       "id": "SYS-31",
       "date": "2026-12-11",
