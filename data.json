@@ -2,6 +2,27 @@
   "lastUpdated": "2026-12-15",
   "articleIssues": [
     {
+      "id": "ART-27",
+      "date": "2026-12-15",
+      "assignee": "周游",
+      "planDate": "2026-12-16 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "黄金游轮",
+      "description": "他的质量检测中的问题，第一，儿童票费用说明；第二，退费规则；第三，第五天早上9点到朝天门码头；第四，黄金系列的相关设施，都是知识库中存在的，但是实际质量检查的时候，显示缺乏依据。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-art-27-1797305003082-1.jpg",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "ART-26",
       "date": "2026-12-15",
       "assignee": "周游",
