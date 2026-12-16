@@ -1456,8 +1456,8 @@
       "assignee": "余洪",
       "planDate": "2026-12-10 下午",
       "actualDate": "2026-12-10 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-16 下午",
       "status": "resolved",
       "title": "森伟科技（第一个名称）",
       "description": "在生产文章单篇生成后 质检合格 但系统不能把质检合格的内容推送到，分发链接板块",
@@ -1474,7 +1474,17 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "passed",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        }
+      ]
     },
     {
       "id": "SYS-12",
