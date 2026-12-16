@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15",
+  "lastUpdated": "2026-12-16",
   "articleIssues": [
     {
       "id": "ART-25",
@@ -540,6 +540,31 @@
     }
   ],
   "systemIssues": [
+    {
+      "id": "SYS-36",
+      "date": "2026-12-16",
+      "assignee": "余洪",
+      "planDate": "2026-12-17 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "美味壹客2月15日晚上生成的文章",
+      "description": "这是以前旧的知识库的内容，品牌方更新了，知识库也更新了，但是本批次生产还有这些内容；会不会存在，前端删除了，但是数据库还有残留，依旧被用来生产的风险？",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-36-1797384444129-1.png",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-sys-36-1797384444129-2.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
     {
       "id": "SYS-35",
       "date": "2026-12-15",
