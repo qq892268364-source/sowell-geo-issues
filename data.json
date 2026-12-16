@@ -541,6 +541,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-37",
+      "date": "2026-12-16",
+      "assignee": "余洪",
+      "planDate": "2026-12-17 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "文章生成列表板块增加一个归档【方便把各类进行gu归档处理】",
+      "description": "这些内容，是我们和技术测试用的，如果为了保留这个文章，下一步建议加一个归档的按钮，把现在不需要，但仍要保留的内容，保存在另一个页面。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-37-1797386388192-1.jpg",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-36",
       "date": "2026-12-16",
       "assignee": "余洪",
