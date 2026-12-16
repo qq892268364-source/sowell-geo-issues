@@ -906,8 +906,8 @@
       "assignee": "余洪",
       "planDate": "",
       "actualDate": "2026-12-12 下午",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-16 下午",
+      "verifier": "",
+      "verifyDate": "",
       "status": "resolved",
       "title": "这里的文章都是生成待审核，为什么前面几条有蓝色底下面一条没有，一样的平台一样的待审核  出现两种颜色",
       "description": "这里的文章都是生成待审核，为什么前面几条有蓝色底下面一条没有，一样的平台一样的待审核  出现两种颜色",
@@ -920,17 +920,7 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "passed",
-      "retestHistory": [
-        {
-          "round": 1,
-          "result": "passed",
-          "verifier": "石子平",
-          "date": "2026-12-16 下午",
-          "note": "",
-          "images": []
-        }
-      ]
+      "verifyResult": ""
     },
     {
       "id": "SYS-29",
@@ -988,6 +978,14 @@
       "techNote": "",
       "verifyResult": "passed",
       "retestHistory": [
+        {
+          "round": 2,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        },
         {
           "round": 1,
           "result": "passed",
@@ -1147,8 +1145,8 @@
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
       "actualDate": "2026-12-12 下午",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-16 下午",
+      "verifier": "",
+      "verifyDate": "",
       "status": "resolved",
       "title": "同一时间出现了两条记录，两篇文章内容一致",
       "description": "同一时间出现了两条记录，两篇文章内容一致",
@@ -1165,17 +1163,7 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "passed",
-      "retestHistory": [
-        {
-          "round": 1,
-          "result": "passed",
-          "verifier": "石子平",
-          "date": "2026-12-16 下午",
-          "note": "",
-          "images": []
-        }
-      ]
+      "verifyResult": ""
     },
     {
       "id": "SYS-22",
@@ -1344,8 +1332,8 @@
       "assignee": "周游",
       "planDate": "2026-12-12 下午",
       "actualDate": "2026-12-13 下午",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-16 下午",
+      "verifier": "",
+      "verifyDate": "",
       "status": "resolved",
       "title": "生成文章根据AI提示的修改后只需要在原稿上修改生成，不需要单独在生成了",
       "description": "生成文章根据AI提示的修改后只需要在原稿上修改生成，不需要单独在生成了",
@@ -1362,17 +1350,7 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "passed",
-      "retestHistory": [
-        {
-          "round": 1,
-          "result": "passed",
-          "verifier": "石子平",
-          "date": "2026-12-16 下午",
-          "note": "",
-          "images": []
-        }
-      ]
+      "verifyResult": ""
     },
     {
       "id": "SYS-16",
@@ -1402,8 +1380,8 @@
       "assignee": "余洪",
       "planDate": "2026-12-10 下午",
       "actualDate": "2026-12-10 下午",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-16 下午",
+      "verifier": "",
+      "verifyDate": "",
       "status": "resolved",
       "title": "系统操作问题",
       "description": "生产内容已经选好了对应的企业 在切换或者操作其他栏目的时候遇到了 把选择企业直接清除的情况 又要选择一道",
@@ -1416,17 +1394,7 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "passed",
-      "retestHistory": [
-        {
-          "round": 1,
-          "result": "passed",
-          "verifier": "石子平",
-          "date": "2026-12-16 下午",
-          "note": "",
-          "images": []
-        }
-      ]
+      "verifyResult": ""
     },
     {
       "id": "SYS-14",
@@ -1456,8 +1424,8 @@
       "assignee": "余洪",
       "planDate": "2026-12-10 下午",
       "actualDate": "2026-12-10 下午",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-16 下午",
+      "verifier": "",
+      "verifyDate": "",
       "status": "resolved",
       "title": "森伟科技（第一个名称）",
       "description": "在生产文章单篇生成后 质检合格 但系统不能把质检合格的内容推送到，分发链接板块",
@@ -1474,17 +1442,7 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "passed",
-      "retestHistory": [
-        {
-          "round": 1,
-          "result": "passed",
-          "verifier": "石子平",
-          "date": "2026-12-16 下午",
-          "note": "",
-          "images": []
-        }
-      ]
+      "verifyResult": ""
     },
     {
       "id": "SYS-12",
@@ -1509,8 +1467,8 @@
       "assignee": "周游",
       "planDate": "",
       "actualDate": "2026-12-13 下午",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-16 下午",
+      "verifier": "",
+      "verifyDate": "",
       "status": "resolved",
       "title": "文章生产",
       "description": "冻结分发的没有这么多实际文章可发 生产中的也没有9篇文章 待人工审核的页面点进去页面对不上",
@@ -1523,17 +1481,7 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "passed",
-      "retestHistory": [
-        {
-          "round": 1,
-          "result": "passed",
-          "verifier": "石子平",
-          "date": "2026-12-16 下午",
-          "note": "",
-          "images": []
-        }
-      ]
+      "verifyResult": ""
     },
     {
       "id": "SYS-10",
@@ -1619,8 +1567,8 @@
       "assignee": "余洪",
       "planDate": "2026-12-10 下午",
       "actualDate": "2026-12-10 下午",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-16 下午",
+      "verifier": "",
+      "verifyDate": "",
       "status": "resolved",
       "title": "知识库上传图片没有入口了",
       "description": "上传企业知识库没有入口了 需要程序检查",
@@ -1633,17 +1581,7 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "passed",
-      "retestHistory": [
-        {
-          "round": 1,
-          "result": "passed",
-          "verifier": "石子平",
-          "date": "2026-12-16 下午",
-          "note": "",
-          "images": []
-        }
-      ]
+      "verifyResult": ""
     },
     {
       "id": "SYS-07",
@@ -1651,8 +1589,8 @@
       "assignee": "余洪",
       "planDate": "2026-12-10 下午",
       "actualDate": "2026-12-10 下午",
-      "verifier": "石子平",
-      "verifyDate": "2026-12-16 下午",
+      "verifier": "",
+      "verifyDate": "",
       "status": "resolved",
       "title": "洞察分析中的日期选择展示不对 没有展示全",
       "description": "需要根据选择日期具体选择",
@@ -1669,17 +1607,7 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": "passed",
-      "retestHistory": [
-        {
-          "round": 1,
-          "result": "passed",
-          "verifier": "石子平",
-          "date": "2026-12-16 下午",
-          "note": "",
-          "images": []
-        }
-      ]
+      "verifyResult": ""
     },
     {
       "id": "SYS-06",
