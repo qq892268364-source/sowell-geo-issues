@@ -151,8 +151,8 @@
       "assignee": "周游",
       "planDate": "",
       "actualDate": "2026-12-12 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-16 下午",
       "status": "resolved",
       "title": "黄金游轮",
       "description": "这些信息都在FAQ中出现了的，结果合规检查的时候说没有信息来源。",
@@ -165,7 +165,17 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "passed",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        }
+      ]
     },
     {
       "id": "ART-18",
