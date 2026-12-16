@@ -351,8 +351,8 @@
       "assignee": "周游",
       "planDate": "2026-12-09 下午",
       "actualDate": "2026-12-09 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-16 下午",
       "status": "resolved",
       "title": "内容创作中增加【增加】功能",
       "description": "内容创作增加一个【增加】的功能，拿现在编辑的界面改，把编辑内容区域换成在线编辑器",
@@ -360,7 +360,17 @@
       "images": [],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "passed",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        }
+      ]
     },
     {
       "id": "ART-12",
