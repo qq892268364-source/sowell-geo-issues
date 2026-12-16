@@ -504,15 +504,25 @@
       "assignee": "周游",
       "planDate": "2026-12-10 下午",
       "actualDate": "2026-12-10 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-16 下午",
       "status": "resolved",
       "title": "把辅助信息当作主要信息来宣传（例如知识库中提到的「猴哥」）",
       "description": "文章生成时未能区分主次重点，把知识库里仅作辅助提及的信息当成核心卖点/主要信息大篇幅宣传，例如知识库中提到的「猴哥」。",
       "articleUrl": "",
       "images": [],
       "solution": "",
-      "verifyResult": ""
+      "verifyResult": "passed",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        }
+      ]
     },
     {
       "id": "ART-07",
