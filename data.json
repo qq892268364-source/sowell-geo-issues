@@ -769,10 +769,10 @@
       "date": "2026-12-15",
       "assignee": "余洪",
       "planDate": "2026-12-16 下午",
-      "actualDate": "2026-12-16 下午",
+      "actualDate": "",
       "verifier": "",
       "verifyDate": "",
-      "status": "resolved",
+      "status": "unresolved",
       "title": "文章问题",
       "description": "比如说这一篇文章，完全没有提到工厂相关的标准内容。\n比如这一篇，苹果茉莉吐司，出来了坚果是否整颗等内容，知识库没有坚果内容；\n第三，每一篇文章几乎都是以“收货破损变质怎么办”来做结尾",
       "articleUrl": "",
@@ -795,18 +795,17 @@
         }
       ],
       "solution": "",
-      "techNote": "",
-      "verifyResult": ""
+      "techNote": ""
     },
     {
       "id": "SYS-34",
       "date": "2026-12-15",
       "assignee": "余洪",
       "planDate": "2026-12-16 下午",
-      "actualDate": "2026-12-16 下午",
+      "actualDate": "",
       "verifier": "",
       "verifyDate": "",
-      "status": "resolved",
+      "status": "unresolved",
       "title": "第一，船票没有无损退费；第二，文章自己都知道退费规则是黄金游轮船票的，结果标题把规则写给了自费项目的退费上。总体来说，文章每一篇还是要我们人工审核和修改，这个工作量不小。",
       "description": "第一，船票没有无损退费；第二，文章自己都知道退费规则是黄金游轮船票的，结果标题把规则写给了自费项目的退费上。总体来说，文章每一篇还是要我们人工审核和修改，这个工作量不小。",
       "articleUrl": "",
@@ -821,8 +820,7 @@
         }
       ],
       "solution": "",
-      "techNote": "",
-      "verifyResult": ""
+      "techNote": ""
     },
     {
       "id": "SYS-33",
@@ -908,8 +906,8 @@
       "assignee": "余洪",
       "planDate": "",
       "actualDate": "2026-12-12 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-16 下午",
       "status": "resolved",
       "title": "这里的文章都是生成待审核，为什么前面几条有蓝色底下面一条没有，一样的平台一样的待审核  出现两种颜色",
       "description": "这里的文章都是生成待审核，为什么前面几条有蓝色底下面一条没有，一样的平台一样的待审核  出现两种颜色",
@@ -922,7 +920,17 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "passed",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        }
+      ]
     },
     {
       "id": "SYS-29",
@@ -1344,8 +1352,8 @@
       "assignee": "周游",
       "planDate": "2026-12-12 下午",
       "actualDate": "2026-12-13 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-16 下午",
       "status": "resolved",
       "title": "生成文章根据AI提示的修改后只需要在原稿上修改生成，不需要单独在生成了",
       "description": "生成文章根据AI提示的修改后只需要在原稿上修改生成，不需要单独在生成了",
@@ -1362,7 +1370,17 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "passed",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        }
+      ]
     },
     {
       "id": "SYS-16",
