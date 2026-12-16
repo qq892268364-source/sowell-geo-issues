@@ -1915,7 +1915,7 @@
       "planDate": "2026-12-09 下午",
       "actualDate": "2026-12-09 下午",
       "verifier": "石子平",
-      "verifyDate": "2026-12-14 下午",
+      "verifyDate": "2026-12-16 下午",
       "status": "resolved",
       "title": "知识库上传资料切换企业时，出现其他企业的信息",
       "description": "在「知识与内容 → 知识库」上传资料并切换企业时，列表短暂串出其他企业的资料（并提示「品牌不属于所选企业」）；来回切换企业后该异常信息不再出现。",
@@ -1928,6 +1928,14 @@
       ],
       "techNote": "",
       "retestHistory": [
+        {
+          "round": 2,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        },
         {
           "round": 1,
           "result": "passed",
