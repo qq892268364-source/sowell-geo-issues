@@ -1402,8 +1402,8 @@
       "assignee": "余洪",
       "planDate": "2026-12-10 下午",
       "actualDate": "2026-12-10 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-16 下午",
       "status": "resolved",
       "title": "系统操作问题",
       "description": "生产内容已经选好了对应的企业 在切换或者操作其他栏目的时候遇到了 把选择企业直接清除的情况 又要选择一道",
@@ -1416,7 +1416,17 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "passed",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        }
+      ]
     },
     {
       "id": "SYS-14",
