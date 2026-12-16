@@ -6,10 +6,10 @@
       "date": "2026-12-15",
       "assignee": "周游",
       "planDate": "2026-12-16 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-15 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "盛业监测的文章，全部判违规，网易不显示。",
       "description": "盛业监测的文章，全部判违规，网易不显示。",
       "articleUrl": "",
@@ -20,7 +20,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-23",
