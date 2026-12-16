@@ -99,7 +99,7 @@
       "planDate": "2026-12-12 下午",
       "actualDate": "2026-12-15 上午",
       "verifier": "石子平",
-      "verifyDate": "2026-12-15 上午",
+      "verifyDate": "2026-12-16 下午",
       "status": "resolved",
       "title": "文章生成的主题  跟文章实际生成的标题不一样，生成后的内容很不科学",
       "description": "文章生成的主题 跟文章实际生成的标题不一样  生成后的内容很不科学",
@@ -113,6 +113,14 @@
       "solution": "",
       "techNote": "",
       "retestHistory": [
+        {
+          "round": 3,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        },
         {
           "round": 2,
           "result": "passed",
