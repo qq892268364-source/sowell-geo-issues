@@ -803,10 +803,10 @@
       "date": "2026-12-15",
       "assignee": "余洪",
       "planDate": "2026-12-16 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-16 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "第一，船票没有无损退费；第二，文章自己都知道退费规则是黄金游轮船票的，结果标题把规则写给了自费项目的退费上。总体来说，文章每一篇还是要我们人工审核和修改，这个工作量不小。",
       "description": "第一，船票没有无损退费；第二，文章自己都知道退费规则是黄金游轮船票的，结果标题把规则写给了自费项目的退费上。总体来说，文章每一篇还是要我们人工审核和修改，这个工作量不小。",
       "articleUrl": "",
@@ -821,7 +821,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-33",
