@@ -614,7 +614,7 @@
       "planDate": "2026-12-09 下午",
       "actualDate": "2026-12-09 下午",
       "verifier": "石子平",
-      "verifyDate": "2026-12-11 下午",
+      "verifyDate": "2026-12-16 下午",
       "status": "resolved",
       "title": "文章内出现错码的制表符",
       "description": "生成的文章正文中出现未正确渲染的 Markdown 表格制表符源码（如 |---|---|），直接暴露在正文中影响阅读与排版。",
@@ -627,6 +627,14 @@
       ],
       "solution": "",
       "retestHistory": [
+        {
+          "round": 2,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        },
         {
           "round": 1,
           "result": "rejected",
@@ -645,7 +653,7 @@
           ]
         }
       ],
-      "verifyResult": "rejected"
+      "verifyResult": "passed"
     },
     {
       "id": "ART-03",
