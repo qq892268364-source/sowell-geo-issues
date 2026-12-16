@@ -55,10 +55,10 @@
       "date": "2026-12-14",
       "assignee": "周游",
       "planDate": "2026-12-15 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-15 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "文章标题与文章内容不相符合；如标题是销量第一、原料真实；内容是坚果吐司，厚切，坚果是否整颗等；多篇标题生产文章，问题相似。",
       "description": "文章标题与文章内容不相符合；如标题是销量第一、原料真实；内容是坚果吐司，厚切，坚果是否整颗等；多篇标题生产文章，问题相似。",
       "articleUrl": "",
@@ -69,7 +69,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-20",
