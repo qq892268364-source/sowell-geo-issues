@@ -1641,8 +1641,8 @@
       "assignee": "余洪",
       "planDate": "2026-12-10 下午",
       "actualDate": "2026-12-10 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-16 下午",
       "status": "resolved",
       "title": "洞察分析中的日期选择展示不对 没有展示全",
       "description": "需要根据选择日期具体选择",
@@ -1659,7 +1659,17 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "passed",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        }
+      ]
     },
     {
       "id": "SYS-06",
