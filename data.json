@@ -7,8 +7,8 @@
       "assignee": "周游",
       "planDate": "2026-12-16 下午",
       "actualDate": "2026-12-15 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-16 下午",
       "status": "resolved",
       "title": "盛业监测的文章，全部判违规，网易不显示。",
       "description": "盛业监测的文章，全部判违规，网易不显示。",
@@ -21,7 +21,17 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "passed",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        }
+      ]
     },
     {
       "id": "ART-23",
