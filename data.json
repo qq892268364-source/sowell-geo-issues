@@ -1147,8 +1147,8 @@
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
       "actualDate": "2026-12-12 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-16 下午",
       "status": "resolved",
       "title": "同一时间出现了两条记录，两篇文章内容一致",
       "description": "同一时间出现了两条记录，两篇文章内容一致",
@@ -1165,7 +1165,17 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "passed",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        }
+      ]
     },
     {
       "id": "SYS-22",
