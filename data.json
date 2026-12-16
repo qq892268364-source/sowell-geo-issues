@@ -1368,8 +1368,8 @@
       "assignee": "余洪",
       "planDate": "2026-12-12 下午",
       "actualDate": "2026-12-12 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-16 下午",
       "status": "resolved",
       "title": "智能生成探测题库问题与衍生词全0关联且问题不合理",
       "description": "智能生成探测题库问题与衍生词全0关联且问题不合理",
@@ -1382,7 +1382,17 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "passed",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        }
+      ]
     },
     {
       "id": "SYS-15",
