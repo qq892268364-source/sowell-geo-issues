@@ -1532,8 +1532,8 @@
       "assignee": "余洪",
       "planDate": "2026-12-10 下午",
       "actualDate": "2026-12-10 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-16 下午",
       "status": "resolved",
       "title": "文章生产系统问题",
       "description": "现在内容列表中，卡着生产进度的文章，实际部分已经发布，卡着看不到时间。分不清什么时候生成或发布的。",
@@ -1541,7 +1541,17 @@
       "images": [],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "passed",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        }
+      ]
     },
     {
       "id": "SYS-11",
