@@ -1344,8 +1344,8 @@
       "assignee": "周游",
       "planDate": "2026-12-12 下午",
       "actualDate": "2026-12-13 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-16 下午",
       "status": "resolved",
       "title": "生成文章根据AI提示的修改后只需要在原稿上修改生成，不需要单独在生成了",
       "description": "生成文章根据AI提示的修改后只需要在原稿上修改生成，不需要单独在生成了",
@@ -1362,7 +1362,17 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "passed",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        }
+      ]
     },
     {
       "id": "SYS-16",
