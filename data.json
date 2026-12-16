@@ -183,8 +183,8 @@
       "assignee": "周游",
       "planDate": "2026-12-12 下午",
       "actualDate": "2026-12-12 下午",
-      "verifier": "",
-      "verifyDate": "",
+      "verifier": "石子平",
+      "verifyDate": "2026-12-16 下午",
       "status": "resolved",
       "title": "鼎辉国际文章出现游轮AI图。",
       "description": "鼎辉国际文章出现游轮AI图。",
@@ -197,7 +197,17 @@
       ],
       "solution": "",
       "techNote": "",
-      "verifyResult": ""
+      "verifyResult": "passed",
+      "retestHistory": [
+        {
+          "round": 1,
+          "result": "passed",
+          "verifier": "石子平",
+          "date": "2026-12-16 下午",
+          "note": "",
+          "images": []
+        }
+      ]
     },
     {
       "id": "ART-17",
