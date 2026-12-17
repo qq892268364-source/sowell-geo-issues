@@ -723,10 +723,10 @@
       "date": "2026-12-17",
       "assignee": "余洪",
       "planDate": "2026-12-18 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-17 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "龙门浩文章",
       "description": "生产内容跟标题没有任何关系 需要重新设置下规则，生成的文章每篇都带 龙门浩位置在哪里  ？不合适",
       "articleUrl": "",
@@ -737,7 +737,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-37",
