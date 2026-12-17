@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16",
+  "lastUpdated": "2026-12-17",
   "articleIssues": [
     {
       "id": "ART-25",
@@ -769,10 +769,10 @@
       "date": "2026-12-15",
       "assignee": "余洪",
       "planDate": "2026-12-16 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-17 上午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "文章问题",
       "description": "比如说这一篇文章，完全没有提到工厂相关的标准内容。\n比如这一篇，苹果茉莉吐司，出来了坚果是否整颗等内容，知识库没有坚果内容；\n第三，每一篇文章几乎都是以“收货破损变质怎么办”来做结尾",
       "articleUrl": "",
@@ -795,7 +795,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-34",
