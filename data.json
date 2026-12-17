@@ -719,6 +719,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-38",
+      "date": "2026-12-17",
+      "assignee": "余洪",
+      "planDate": "2026-12-18 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "龙门浩文章",
+      "description": "生产内容跟标题没有任何关系 需要重新设置下规则，生成的文章每篇都带 龙门浩位置在哪里  ？不合适",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-38-1797498895710-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-37",
       "date": "2026-12-16",
       "assignee": "余洪",
