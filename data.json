@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17",
+  "lastUpdated": "2026-12-18",
   "articleIssues": [
     {
       "id": "ART-25",
@@ -718,6 +718,22 @@
     }
   ],
   "systemIssues": [
+    {
+      "id": "SYS-39",
+      "date": "2026-12-18",
+      "assignee": "余洪",
+      "planDate": "2026-12-19 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "文章问题",
+      "description": "系统生成文章 驳回后 质检非常的耗人耗时 需要在12月19日之内解决下",
+      "articleUrl": "",
+      "images": [],
+      "solution": "",
+      "techNote": ""
+    },
     {
       "id": "SYS-38",
       "date": "2026-12-17",
