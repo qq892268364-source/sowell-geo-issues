@@ -719,6 +719,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-40",
+      "date": "2026-12-18",
+      "assignee": "余洪",
+      "planDate": "2026-12-19 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "文章生成问题",
+      "description": "生成一个就有一个提醒， 新加一个 就会覆盖之前的失败提醒",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-40-1797564105803-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-39",
       "date": "2026-12-18",
       "assignee": "余洪",
