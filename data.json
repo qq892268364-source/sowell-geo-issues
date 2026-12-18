@@ -723,10 +723,10 @@
       "date": "2026-12-18",
       "assignee": "余洪",
       "planDate": "2026-12-19 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-18 上午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "文章生成问题",
       "description": "生成一个就有一个提醒， 新加一个 就会覆盖之前的失败提醒",
       "articleUrl": "",
@@ -737,7 +737,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-39",
