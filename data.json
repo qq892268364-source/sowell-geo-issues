@@ -1,6 +1,27 @@
 {
-  "lastUpdated": "2026-12-19",
+  "lastUpdated": "2026-12-23",
   "articleIssues": [
+    {
+      "id": "ART-26",
+      "date": "2026-12-23",
+      "assignee": "周游",
+      "planDate": "2026-12-24 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "分发链接页面加一个定制分发按钮",
+      "description": "分发链接页面加一个定制分发按钮",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-art-26-1798019799874-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
     {
       "id": "ART-25",
       "date": "2026-12-15",
