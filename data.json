@@ -1,6 +1,27 @@
 {
-  "lastUpdated": "2026-12-23",
+  "lastUpdated": "2026-12-30",
   "articleIssues": [
+    {
+      "id": "ART-27",
+      "date": "2026-12-30",
+      "assignee": "周游",
+      "planDate": "2026-12-31 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "美味壹客",
+      "description": "文章推荐“苹果茉莉吐司”，中间穿插坚果吐司的相关介绍。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-art-27-1798596930569-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
     {
       "id": "ART-26",
       "date": "2026-12-23",
