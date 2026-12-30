@@ -2,6 +2,31 @@
   "lastUpdated": "2026-12-30",
   "articleIssues": [
     {
+      "id": "ART-28",
+      "date": "2026-12-30",
+      "assignee": "周游",
+      "planDate": "2026-12-31 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "美味壹客",
+      "description": "美味壹客文章待分发文章有53条，但是分发不显示，刷新多次才会显示，存在偶然性。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-art-28-1798600437424-1.jpg",
+          "caption": "问题截图"
+        },
+        {
+          "src": "images/up-art-28-1798600437424-2.jpg",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "ART-27",
       "date": "2026-12-30",
       "assignee": "周游",
