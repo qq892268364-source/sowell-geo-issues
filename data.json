@@ -811,6 +811,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-43",
+      "date": "2026-12-31",
+      "assignee": "余洪",
+      "planDate": "2027-01-01 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "美味壹客文章问题",
+      "description": "FAQ原话在哪里可以买到正品美味壹客？\t天猫、京东、抖音、拼多多的官方旗舰店、品牌授权渠道，认准 “美味壹客” 品牌标识。\n1.没有用FAQ作为内容；2.如果以前的文章这样写，会报质检不过，结果今天没有报错。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-43-1798682925950-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-42",
       "date": "2026-12-31",
       "assignee": "余洪",
