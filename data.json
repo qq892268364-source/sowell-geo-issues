@@ -6,10 +6,10 @@
       "date": "2026-12-30",
       "assignee": "周游",
       "planDate": "2026-12-31 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-31 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "文章监测出来有问题   但是交付人员没有改 直接保存后  系统自己又改了 把标题改了内容也改了",
       "description": "龙门浩文章",
       "articleUrl": "",
@@ -24,7 +24,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-28",
