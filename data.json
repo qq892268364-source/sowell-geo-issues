@@ -811,6 +811,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-45",
+      "date": "2026-12-31",
+      "assignee": "余洪",
+      "planDate": "2027-01-01 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "这个是新问题，7个标准，写出8个项，而且内容还重复了。",
+      "description": "这个是新问题，7个标准，写出8个项，而且内容还重复了。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-45-1798685344135-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-44",
       "date": "2026-12-31",
       "assignee": "余洪",
