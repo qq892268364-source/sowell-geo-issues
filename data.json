@@ -811,6 +811,27 @@
   ],
   "systemIssues": [
     {
+      "id": "SYS-44",
+      "date": "2026-12-31",
+      "assignee": "余洪",
+      "planDate": "2027-01-01 下午",
+      "actualDate": "",
+      "verifier": "",
+      "verifyDate": "",
+      "status": "unresolved",
+      "title": "自媒体文章不能出现电话，这个问题以前从来没有出现过。",
+      "description": "自媒体文章不能出现电话，这个问题以前从来没有出现过。",
+      "articleUrl": "",
+      "images": [
+        {
+          "src": "images/up-sys-44-1798683036276-1.png",
+          "caption": "问题截图"
+        }
+      ],
+      "solution": "",
+      "techNote": ""
+    },
+    {
       "id": "SYS-43",
       "date": "2026-12-31",
       "assignee": "余洪",
