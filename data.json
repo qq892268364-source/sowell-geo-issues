@@ -80,10 +80,10 @@
       "date": "2026-12-23",
       "assignee": "周游",
       "planDate": "2026-12-24 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-31 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "分发链接页面加一个定制分发按钮",
       "description": "分发链接页面加一个定制分发按钮",
       "articleUrl": "",
@@ -94,7 +94,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "ART-25",
