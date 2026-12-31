@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30",
+  "lastUpdated": "2026-12-31",
   "articleIssues": [
     {
       "id": "ART-29",
@@ -815,16 +815,17 @@
       "date": "2026-12-30",
       "assignee": "余洪",
       "planDate": "2026-12-31 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-31 上午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "文章质检",
       "description": "文章质检问题",
       "articleUrl": "",
       "images": [],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-40",
