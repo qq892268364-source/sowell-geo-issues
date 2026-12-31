@@ -882,10 +882,10 @@
       "date": "2026-12-31",
       "assignee": "余洪",
       "planDate": "2027-01-01 下午",
-      "actualDate": "",
+      "actualDate": "2026-12-31 下午",
       "verifier": "",
       "verifyDate": "",
-      "status": "unresolved",
+      "status": "resolved",
       "title": "美味壹客文章质检问题",
       "description": "有两个问题，1.标题是孩子带餐，内容是减脂控重；2.第二稿把第二段没有错误的修改了，但是第一稿识别出来的问题，在第二稿没有修改，而且质检还通过了。",
       "articleUrl": "",
@@ -900,7 +900,8 @@
         }
       ],
       "solution": "",
-      "techNote": ""
+      "techNote": "",
+      "verifyResult": ""
     },
     {
       "id": "SYS-41",
